@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>12월 특수학급 시간표</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="인천미송초 특수학급 12월 주간 시간표 — 도움1~4반 학생 배치와 교사별 수업 확인용">
+<meta property="og:type" content="website">
+<meta property="og:title" content="12월 특수학급 시간표">
+<meta property="og:description" content="월~금 특수학급 시간표 · 도움1~4반 · 교사별 수업시수 확인">
+<meta name="theme-color" content="#1f4d3a">
+<style>
+  :root {
+    --bg: #f4f6f4;
+    --card: #ffffff;
+    --head: #1f4d3a;
+    --head-text: #ffffff;
+    --text: #18201c;
+    --muted: #64706a;
+    --border: #dde3df;
+    --accent: #1f4d3a;
+    --accent-soft: #e6f0eb;
+    --c1-bg: #fde2db; --c1-tx: #7c2d1d; --c1-bd: #f5b9aa;
+    --c2-bg: #dcebff; --c2-tx: #1b437a; --c2-bd: #adcdf7;
+    --c3-bg: #eadfff; --c3-tx: #4b267a; --c3-bd: #cbb3f5;
+    --c4-bg: #daf2dc; --c4-tx: #1b5624; --c4-bd: #a9deb0;
+    --lunch-bg: #eef2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111412;
+      --card: #1a1f1c;
+      --head: #193b2d;
+      --head-text: #eef5f1;
+      --text: #edf2ef;
+      --muted: #93a199;
+      --border: #2c3530;
+      --accent: #3d8b68;
+      --accent-soft: #1d3228;
+      --c1-bg: #4c261f; --c1-tx: #ffd5cb; --c1-bd: #73392e;
+      --c2-bg: #1e3352; --c2-tx: #cfe2ff; --c2-bd: #2e4e7a;
+      --c3-bg: #35234f; --c3-tx: #e6d8ff; --c3-bd: #513678;
+      --c4-bg: #1c3d23; --c4-tx: #cdeed2; --c4-bd: #2b5c36;
+      --lunch-bg: #202723;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--head);
+    color: var(--head-text);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .tbtn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .tbtn:disabled { opacity: 0.4; }
+  .toolbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .row-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: center;
+  }
+  .row-scroll::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .sync-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-left: auto;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .main {
+    padding: 10px 10px 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .subbar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 10px;
+  }
+  .subbar::-webkit-scrollbar { display: none; }
+  .teacher-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  .grid-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 100%;
+  }
+  table.wide-table {
+    min-width: 920px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+    padding: 7px 5px;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  thead th {
+    background: var(--head);
+    color: var(--head-text);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    padding: 7px 4px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .th-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  .time-col {
+    width: 64px;
+    background: var(--card);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  thead .time-col {
+    background: var(--head);
+    color: var(--head-text);
+    z-index: 3;
+  }
+  .time-sub {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  td.cell {
+    height: 54px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  td.cell.is-lunch {
+    background: var(--lunch-bg);
+  }
+  td.cell.editing {
+    background: var(--accent-soft);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .lunch-tag {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .cell-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 24px;
+    align-items: center;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .chip.c1 { background: var(--c1-bg); color: var(--c1-tx); border-color: var(--c1-bd); }
+  .chip.c2 { background: var(--c2-bg); color: var(--c2-tx); border-color: var(--c2-bd); }
+  .chip.c3 { background: var(--c3-bg); color: var(--c3-tx); border-color: var(--c3-bd); }
+  .chip.c4 { background: var(--c4-bg); color: var(--c4-tx); border-color: var(--c4-bd); }
+  .single-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .period-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    cursor: pointer;
+  }
+  .period-card.is-lunch { background: var(--lunch-bg); }
+  .period-card.editing {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .period-time {
+    width: 68px;
+    flex-shrink: 0;
+  }
+  .period-time strong { display: block; font-size: 13px; }
+  .period-time span { font-size: 11px; color: var(--muted); }
+  .period-body {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .empty-hint {
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0,0,0,0.35);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    width: 100%;
+    max-width: 640px;
+    max-height: 78vh;
+    background: var(--card);
+    border-radius: 20px 20px 0 0;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    box-shadow: 0 -8px 28px rgba(0,0,0,0.2);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sheet-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .sheet-close {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .lunch-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lunch-toggle.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .grp-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .grp-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .grp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pick-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pick-chip.on.c1 { background: var(--c1-bg); color: var(--c1-tx); border-color: var(--c1-bd); }
+  .pick-chip.on.c2 { background: var(--c2-bg); color: var(--c2-tx); border-color: var(--c2-bd); }
+  .pick-chip.on.c3 { background: var(--c3-bg); color: var(--c3-tx); border-color: var(--c3-bd); }
+  .pick-chip.on.c4 { background: var(--c4-bg); color: var(--c4-tx); border-color: var(--c4-bd); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>12월 특수학급 시간표</h1>
+  <button class="tbtn" id="undoBtn" type="button" disabled>되돌리기</button>
+</div>
+
+<div class="toolbar">
+  <div class="row-scroll" id="dayTabs"></div>
+  <div class="row-scroll">
+    <div id="viewTabs" style="display:flex;gap:6px;"></div>
+    <label class="sync-chk">
+      <input type="checkbox" id="allDaysChk">
+      <span>월~금 동시</span>
+    </label>
+  </div>
+</div>
+
+<div class="main">
+  <div class="subbar" id="subBar"></div>
+  <div id="board"></div>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="sheet" id="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="sheetTitle"></div>
+      <button class="sheet-close" id="sheetClose" type="button">완료</button>
+    </div>
+    <button class="lunch-toggle" id="lunchToggleBtn" type="button">
+      <span>🍚 점심시간 (수업시수 제외)</span>
+      <span id="lunchToggleState">꺼짐</span>
+    </button>
+    <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+</div>
+
+<script>
+const DAYS = ["월", "화", "수", "목", "금"];
+const PERIODS = [
+  { id: 0, time: "9:00", label: "1교시" },
+  { id: 1, time: "9:50", label: "2교시" },
+  { id: 2, time: "10:40", label: "3교시" },
+  { id: 3, time: "11:30", label: "4교시·점심" },
+  { id: 4, time: "12:10", label: "점심·4·5교시" },
+  { id: 5, time: "13:00", label: "5교시·점심" },
+  { id: 6, time: "13:50", label: "6교시" }
+];
+
+const TEACHERS = [
+  { id: "t0", name: "백성호", role: "교사", cls: "도움1", grp: 1 },
+  { id: "t1", name: "손선자", role: "실무사", cls: "도움1·2", grp: 1 },
+  { id: "t2", name: "성미정", role: "봉사", cls: "도움1", grp: 1 },
+  { id: "t3", name: "강채원", role: "교사", cls: "도움2", grp: 2 },
+  { id: "t4", name: "황오영", role: "봉사", cls: "도움2", grp: 2 },
+  { id: "t5", name: "이목화", role: "봉사", cls: "도움2", grp: 2 },
+  { id: "t6", name: "박나연", role: "교사", cls: "도움3", grp: 3 },
+  { id: "t7", name: "이현주", role: "봉사", cls: "도움3", grp: 3 },
+  { id: "t8", name: "오정인", role: "협력교사", cls: "도움3", grp: 3 },
+  { id: "t9", name: "임언미", role: "교사", cls: "도움4", grp: 4 },
+  { id: "t10", name: "김영희", role: "실무사", cls: "도움3·4", grp: 4 },
+  { id: "t11", name: "모경아", role: "봉사", cls: "도움4", grp: 4 }
+];
+
+const STUDENTS = [
+  { id: "강태현", name: "태현", full: "강태현 3-4", grp: 1 },
+  { id: "남소율", name: "소율", full: "남소율 4-1", grp: 1 },
+  { id: "김라윤", name: "라윤", full: "김라윤 4-6", grp: 1 },
+  { id: "제하윤", name: "하윤", full: "제하윤 4-7", grp: 1 },
+  { id: "김이안", name: "이안", full: "김이안 4-10", grp: 1 },
+
+  { id: "정하율", name: "하율", full: "정하율 1-2", grp: 2 },
+  { id: "김도빈", name: "도빈", full: "김도빈 1-4", grp: 2 },
+  { id: "유시현", name: "시현", full: "유시현 3-3", grp: 2 },
+  { id: "박시안", name: "시안", full: "박시안 3-6", grp: 2 },
+  { id: "정은우", name: "은우", full: "정은우 3-7", grp: 2 },
+  { id: "김하준", name: "하준", full: "김하준 3-8", grp: 2 },
+
+  { id: "구지효", name: "지효", full: "구지효 5-4", grp: 3 },
+  { id: "김주아", name: "주아", full: "김주아 5-7", grp: 3 },
+  { id: "오하늘", name: "하늘", full: "오하늘 5-8", grp: 3 },
+  { id: "이민호", name: "민호", full: "이민호 6-3", grp: 3 },
+  { id: "이해종", name: "해종", full: "이해종 6-4", grp: 3 },
+
+  { id: "소지연", name: "지연", full: "소지연 2-1", grp: 4 },
+  { id: "장요한", name: "요한", full: "장요한 2-2", grp: 4 },
+  { id: "고아라", name: "아라", full: "고아라 2-3", grp: 4 },
+  { id: "이찬유", name: "찬유", full: "이찬유 2-5", grp: 4 },
+  { id: "김로이", name: "로이", full: "김로이 2-6", grp: 4 },
+  { id: "한시아", name: "시아", full: "한시아 2-9", grp: 4 }
+];
+
+const STUDENT_BY_NAME = {};
+STUDENTS.forEach(s => { STUDENT_BY_NAME[s.name] = s; STUDENT_BY_NAME[s.id] = s; });
+
+const BASE_WEEKDAY = {
+  "0": {
+    "t1": ["하윤"], "t2": ["이안"], "t3": ["도빈", "하율", "시현"], "t5": ["은우"],
+    "t6": ["지효", "해종", "하늘"], "t7": ["민호"], "t8": ["도빈", "하율"],
+    "t9": ["로이", "요한", "지연"], "t10": ["찬유"], "t11": ["아라"]
+  },
+  "1": {
+    "t0": ["라윤", "태현"], "t1": ["이안"], "t2": ["소율"], "t3": ["도빈", "하율", "시현"],
+    "t5": ["시안"], "t6": ["지효", "해종", "하늘"], "t7": ["민호"], "t8": ["로이", "지연"],
+    "t9": ["로이", "요한", "지연"], "t10": ["아라"], "t11": ["찬유"]
+  },
+  "2": {
+    "t0": ["소율", "하윤", "이안"], "t1": ["하율"], "t2": ["도빈"], "t3": ["하준", "은우", "시안"],
+    "t4": ["시현"], "t5": ["요한"], "t6": ["민호", "지효"], "t7": ["하늘"], "t8": ["하준"],
+    "t9": ["시아", "아라", "찬유"], "t10": ["지연"], "t11": ["로이"]
+  },
+  "3": {
+    "t0": ["소율", "하윤", "이안"], "t1": ["태현"], "t2": ["도빈"], "t3": ["하준", "은우", "시안"],
+    "t4": ["시현"], "t6": ["민호"], "t7": ["지효"], "t8": ["하늘"],
+    "t9": ["찬유", "요한"], "t10": ["지연"], "t11": ["로이"]
+  },
+  "4": {
+    "t0": ["하윤", "이안"], "t1": ["시현"], "t2": ["도빈"], "t3": ["은우", "시현", "시안"],
+    "t4": ["요한"], "t6": ["민호", "지효"], "t8": ["민호"],
+    "t9": ["시아", "아라", "찬유"], "t10": ["지연"], "t11": ["로이"]
+  },
+  "5": {
+    "t0": ["태현"], "t4": ["도빈"], "t6": ["지효"], "t9": ["지연", "로이"], "t10": ["요한"]
+  },
+  "6": {}
+};
+
+function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
+
+const INITIAL_DAYS = (() => {
+  const mon = cloneObj(BASE_WEEKDAY);
+  const tue = cloneObj(BASE_WEEKDAY);
+  tue["5"]["t10"] = ["요한"];
+  const wed = cloneObj(BASE_WEEKDAY);
+  wed["5"]["t10"] = ["시현"];
+  const thu = cloneObj(BASE_WEEKDAY);
+  thu["5"]["t10"] = ["시현"];
+  thu["5"]["t11"] = ["도빈"];
+  thu["6"]["t1"] = ["이안"];
+  const fri = cloneObj(BASE_WEEKDAY);
+  fri["5"]["t10"] = ["시현"];
+  return [mon, tue, wed, thu, fri];
+})();
+
+const DEFAULT_LUNCH = {
+  "3": ["t2", "t9", "t10", "t11"],
+  "4": ["t0", "t1", "t3", "t5", "t8"],
+  "5": ["t6", "t7"]
+};
+
+function dayKey(dayIdx) { return "sp_sched_v2_d" + dayIdx; }
+function lunchKey(dayIdx) { return "sp_lunch_v2_d" + dayIdx; }
+
+function loadDay(dayIdx) {
+  const raw = localStorage.getItem(dayKey(dayIdx));
+  if (raw !== null) {
+    try { return JSON.parse(raw); } catch {}
+  }
+  return cloneObj(INITIAL_DAYS[dayIdx] || {});
+}
+function saveDay(dayIdx, data) {
+  localStorage.setItem(dayKey(dayIdx), JSON.stringify(data));
+}
+
+function loadLunch(dayIdx) {
+  const raw = localStorage.getItem(lunchKey(dayIdx));
+  if (raw !== null) {
+    try { return JSON.parse(raw); } catch {}
+  }
+  return cloneObj(DEFAULT_LUNCH);
+}
+function saveLunch(dayIdx, data) {
+  localStorage.setItem(lunchKey(dayIdx), JSON.stringify(data));
+}
+
+function isLunchCell(lunchData, pId, tId) {
+  const arr = lunchData[String(pId)] || [];
+  return arr.includes(tId);
+}
+
+function calcWeeklyHours(tId) {
+  let total = 0;
+  for (let d = 0; d < 5; d++) {
+    const data = loadDay(d);
+    const lData = loadLunch(d);
+    for (let p = 0; p < PERIODS.length; p++) {
+      if (isLunchCell(lData, p, tId)) continue;
+      const arr = (data[String(p)] && data[String(p)][tId]) || [];
+      if (arr.length > 0) total += 1;
+    }
+  }
+  return total;
+}
+
+let curDay = 0;
+let curView = "group";
+let curGroup = 1;
+let curTeacher = "t0";
+let curStudent = "태현";
+let editingCell = null;
+let undoStack = [];
+
+const dayTabsEl = document.getElementById("dayTabs");
+const viewTabsEl = document.getElementById("viewTabs");
+const subBarEl = document.getElementById("subBar");
+const boardEl = document.getElementById("board");
+const undoBtn = document.getElementById("undoBtn");
+const allDaysChk = document.getElementById("allDaysChk");
+const backdropEl = document.getElementById("backdrop");
+const sheetTitleEl = document.getElementById("sheetTitle");
+const sheetBodyEl = document.getElementById("sheetBody");
+const sheetCloseEl = document.getElementById("sheetClose");
+const lunchToggleBtn = document.getElementById("lunchToggleBtn");
+const lunchToggleState = document.getElementById("lunchToggleState");
+
+function pushUndo() {
+  const snap = { d: {}, l: {} };
+  for (let d = 0; d < 5; d++) {
+    snap.d[d] = loadDay(d);
+    snap.l[d] = loadLunch(d);
+  }
+  undoStack.push(JSON.stringify(snap));
+  if (undoStack.length > 20) undoStack.shift();
+  undoBtn.disabled = false;
+}
+
+undoBtn.onclick = () => {
+  if (!undoStack.length) return;
+  const snap = JSON.parse(undoStack.pop());
+  for (let d = 0; d < 5; d++) {
+    saveDay(d, snap.d[d] || {});
+    saveLunch(d, snap.l[d] || {});
+  }
+  undoBtn.disabled = undoStack.length === 0;
+  renderBoard();
+  if (editingCell) renderSheet();
+};
+
+function getCell(data, pId, tId) {
+  return (data[String(pId)] && data[String(pId)][tId]) || [];
+}
+
+function toggleStudentInCell(pId, tId, stName) {
+  pushUndo();
+  const dataNow = loadDay(curDay);
+  const exists = getCell(dataNow, pId, tId).includes(stName);
+  const days = allDaysChk.checked ? [0,1,2,3,4] : [curDay];
+  days.forEach(d => {
+    const data = loadDay(d);
+    if (!data[String(pId)]) data[String(pId)] = {};
+    const arr = data[String(pId)][tId] || [];
+    if (exists) {
+      data[String(pId)][tId] = arr.filter(n => n !== stName);
+    } else if (!arr.includes(stName)) {
+      data[String(pId)][tId] = [...arr, stName];
+    }
+    saveDay(d, data);
+  });
+  renderBoard();
+  renderSheet();
+}
+
+lunchToggleBtn.onclick = () => {
+  if (!editingCell) return;
+  const { pId, tId } = editingCell;
+  pushUndo();
+  const curLunch = isLunchCell(loadLunch(curDay), pId, tId);
+  const days = allDaysChk.checked ? [0,1,2,3,4] : [curDay];
+  days.forEach(d => {
+    const lData = loadLunch(d);
+    const arr = lData[String(pId)] || [];
+    if (curLunch) {
+      lData[String(pId)] = arr.filter(id => id !== tId);
+    } else if (!arr.includes(tId)) {
+      lData[String(pId)] = [...arr, tId];
+    }
+    saveLunch(d, lData);
+  });
+  renderBoard();
+  renderSheet();
+};
+
+function makeChip(stName) {
+  const st = STUDENT_BY_NAME[stName] || { grp: 1, name: stName };
+  const el = document.createElement("span");
+  el.className = "chip c" + st.grp;
+  el.textContent = st.name;
+  return el;
+}
+
+function openEditor(pId, tId) {
+  editingCell = { pId, tId };
+  renderBoard();
+  renderSheet();
+  backdropEl.classList.add("open");
+}
+
+function closeEditor() {
+  editingCell = null;
+  backdropEl.classList.remove("open");
+  renderBoard();
+}
+
+sheetCloseEl.onclick = closeEditor;
+backdropEl.onclick = (e) => {
+  if (e.target === backdropEl) closeEditor();
+};
+
+function renderSheet() {
+  if (!editingCell) return;
+  const { pId, tId } = editingCell;
+  const p = PERIODS.find(x => x.id === pId);
+  const t = TEACHERS.find(x => x.id === tId);
+  sheetTitleEl.textContent = `${DAYS[curDay]}요일 · ${p.label} (${p.time}) · ${t.name}`;
+
+  const isLunch = isLunchCell(loadLunch(curDay), pId, tId);
+  lunchToggleBtn.className = "lunch-toggle" + (isLunch ? " on" : "");
+  lunchToggleState.textContent = isLunch ? "켜짐 (제외)" : "꺼짐";
+
+  const data = loadDay(curDay);
+  const current = getCell(data, pId, tId);
+  sheetBodyEl.innerHTML = "";
+
+  [1, 2, 3, 4].forEach(g => {
+    const block = document.createElement("div");
+    block.className = "grp-block";
+    const lbl = document.createElement("div");
+    lbl.className = "grp-label";
+    lbl.textContent = "도움" + g + "반";
+    const chips = document.createElement("div");
+    chips.className = "grp-chips";
+
+    STUDENTS.filter(s => s.grp === g).forEach(s => {
+      const on = current.includes(s.name);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pick-chip c" + g + (on ? " on" : "");
+      btn.textContent = (on ? "✓ " : "") + s.full;
+      btn.onclick = () => toggleStudentInCell(pId, tId, s.name);
+      chips.appendChild(btn);
+    });
+
+    block.appendChild(lbl);
+    block.appendChild(chips);
+    sheetBodyEl.appendChild(block);
+  });
+}
+
+function renderTopControls() {
+  dayTabsEl.innerHTML = "";
+  DAYS.forEach((d, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill" + (curDay === idx ? " active" : "");
+    b.textContent = d + "요일";
+    b.onclick = () => { curDay = idx; renderAll(); };
+    dayTabsEl.appendChild(b);
+  });
+
+  const views = [
+    { id: "group", label: "반별(3명)" },
+    { id: "teacher", label: "선생님별" },
+    { id: "all", label: "12명 전체" },
+    { id: "student", label: "학생별" }
+  ];
+  viewTabsEl.innerHTML = "";
+  views.forEach(v => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill" + (curView === v.id ? " active" : "");
+    b.textContent = v.label;
+    b.onclick = () => { curView = v.id; renderAll(); };
+    viewTabsEl.appendChild(b);
+  });
+
+  subBarEl.innerHTML = "";
+  if (curView === "group") {
+    [1,2,3,4].forEach(g => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (curGroup === g ? " active" : "");
+      b.textContent = "도움" + g + "반";
+      b.onclick = () => { curGroup = g; renderAll(); };
+      subBarEl.appendChild(b);
+    });
+  } else if (curView === "teacher") {
+    TEACHERS.forEach(t => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (curTeacher === t.id ? " active" : "");
+      b.textContent = t.name;
+      b.onclick = () => { curTeacher = t.id; renderAll(); };
+      subBarEl.appendChild(b);
+    });
+  } else if (curView === "student") {
+    STUDENTS.forEach(s => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (curStudent === s.name ? " active" : "");
+      b.textContent = s.name;
+      b.onclick = () => { curStudent = s.name; renderAll(); };
+      subBarEl.appendChild(b);
+    });
+  }
+}
+
+function renderTable(teacherList, wide) {
+  const data = loadDay(curDay);
+  const lData = loadLunch(curDay);
+  const wrap = document.createElement("div");
+  wrap.className = "grid-wrap";
+  const tbl = document.createElement("table");
+  if (wide) tbl.className = "wide-table";
+
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+  const th0 = document.createElement("th");
+  th0.className = "time-col";
+  th0.textContent = "시간";
+  hr.appendChild(th0);
+
+  teacherList.forEach(t => {
+    const hrs = calcWeeklyHours(t.id);
+    const th = document.createElement("th");
+    const nameDiv = document.createElement("div");
+    nameDiv.textContent = t.name;
+    const sub = document.createElement("span");
+    sub.className = "th-sub";
+    sub.textContent = `${t.role}(${hrs})`;
+    th.appendChild(nameDiv);
+    th.appendChild(sub);
+    hr.appendChild(th);
+  });
+  thead.appendChild(hr);
+  tbl.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  PERIODS.forEach(p => {
+    const tr = document.createElement("tr");
+    const tdTime = document.createElement("td");
+    tdTime.className = "time-col";
+    const tMain = document.createElement("div");
+    tMain.textContent = p.time;
+    const tSub = document.createElement("span");
+    tSub.className = "time-sub";
+    tSub.textContent = p.label;
+    tdTime.appendChild(tMain);
+    tdTime.appendChild(tSub);
+    tr.appendChild(tdTime);
+
+    teacherList.forEach(t => {
+      const td = document.createElement("td");
+      const isEditing = editingCell && editingCell.pId === p.id && editingCell.tId === t.id;
+      const isLunch = isLunchCell(lData, p.id, t.id);
+      td.className = "cell" + (isLunch ? " is-lunch" : "") + (isEditing ? " editing" : "");
+      td.onclick = () => openEditor(p.id, t.id);
+
+      if (isLunch) {
+        const lt = document.createElement("span");
+        lt.className = "lunch-tag";
+        lt.textContent = "점심";
+        td.appendChild(lt);
+      }
+
+      const box = document.createElement("div");
+      box.className = "cell-chips";
+      getCell(data, p.id, t.id).forEach(stName => box.appendChild(makeChip(stName)));
+      td.appendChild(box);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  tbl.appendChild(tbody);
+  wrap.appendChild(tbl);
+  boardEl.innerHTML = "";
+  boardEl.appendChild(wrap);
+}
+
+function renderTeacherSingle() {
+  const data = loadDay(curDay);
+  const lData = loadLunch(curDay);
+  const t = TEACHERS.find(x => x.id === curTeacher);
+  const hrs = calcWeeklyHours(curTeacher);
+
+  const frag = document.createDocumentFragment();
+  const sum = document.createElement("div");
+  sum.className = "teacher-summary";
+  const left = document.createElement("strong");
+  left.textContent = `${t.name} · ${t.role} (${t.cls})`;
+  const right = document.createElement("span");
+  right.textContent = `주간 ${hrs}시간 (점심 제외)`;
+  sum.appendChild(left);
+  sum.appendChild(right);
+  frag.appendChild(sum);
+
+  const list = document.createElement("div");
+  list.className = "single-list";
+
+  PERIODS.forEach(p => {
+    const card = document.createElement("div");
+    const isEditing = editingCell && editingCell.pId === p.id && editingCell.tId === curTeacher;
+    const isLunch = isLunchCell(lData, p.id, curTeacher);
+    card.className = "period-card" + (isLunch ? " is-lunch" : "") + (isEditing ? " editing" : "");
+    card.onclick = () => openEditor(p.id, curTeacher);
+
+    const pt = document.createElement("div");
+    pt.className = "period-time";
+    const s1 = document.createElement("strong");
+    s1.textContent = p.time;
+    const s2 = document.createElement("span");
+    s2.textContent = p.label + (isLunch ? " · 점심" : "");
+    pt.appendChild(s1);
+    pt.appendChild(s2);
+
+    const body = document.createElement("div");
+    body.className = "period-body";
+    const arr = getCell(data, p.id, curTeacher);
+    if (!arr.length) {
+      const em = document.createElement("span");
+      em.className = "empty-hint";
+      em.textContent = isLunch ? "점심시간 (터치해 수정)" : "터치해서 학생 선택";
+      body.appendChild(em);
+    } else {
+      arr.forEach(stName => body.appendChild(makeChip(stName)));
+    }
+
+    card.appendChild(pt);
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+  frag.appendChild(list);
+  boardEl.innerHTML = "";
+  boardEl.appendChild(frag);
+}
+
+function renderStudentSingle() {
+  const data = loadDay(curDay);
+  const list = document.createElement("div");
+  list.className = "single-list";
+
+  PERIODS.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "period-card";
+    const pt = document.createElement("div");
+    pt.className = "period-time";
+    const s1 = document.createElement("strong");
+    s1.textContent = p.time;
+    const s2 = document.createElement("span");
+    s2.textContent = p.label;
+    pt.appendChild(s1);
+    pt.appendChild(s2);
+
+    const body = document.createElement("div");
+    body.className = "period-body";
+    const matches = [];
+    TEACHERS.forEach(t => {
+      if (getCell(data, p.id, t.id).includes(curStudent)) matches.push(t);
+    });
+    if (!matches.length) {
+      const em = document.createElement("span");
+      em.className = "empty-hint";
+      em.textContent = "배정 없음";
+      body.appendChild(em);
+    } else {
+      matches.forEach(t => {
+        const badge = document.createElement("span");
+        badge.className = "pill active";
+        badge.textContent = t.name + " (" + t.cls + ")";
+        body.appendChild(badge);
+      });
+    }
+    card.appendChild(pt);
+    card.appendChild(body);
+    list.appendChild(card);
+  });
+  boardEl.innerHTML = "";
+  boardEl.appendChild(list);
+}
+
+function renderBoard() {
+  if (curView === "group") {
+    renderTable(TEACHERS.filter(t => t.grp === curGroup), false);
+  } else if (curView === "all") {
+    renderTable(TEACHERS, true);
+  } else if (curView === "teacher") {
+    renderTeacherSingle();
+  } else {
+    renderStudentSingle();
+  }
+}
+
+function renderAll() {
+  renderTopControls();
+  renderBoard();
+}
+
+renderAll();
+</script>
+</body>
+</html>
