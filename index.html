@@ -659,28 +659,14 @@
   }
   .att-defeditor {
     display: flex;
-    align-items: flex-end;
-    gap: 5px;
+    flex-direction: column;
     min-width: 0;
   }
-  .att-defeditor .att-field input[type="time"] {
-    font-size: 14px;
-    padding: 6px 3px;
-  }
-  .att-defeditor .att-btn {
-    flex: 0 0 auto;
-    padding: 8px 10px;
-    font-size: 13px;
-  }
   .att-defeditor .att-btn.cancel {
-    flex: 0 0 auto;
+    flex: 1 1 0;
     background: var(--bg);
     color: var(--muted);
     border-color: var(--border);
-    padding: 8px 9px;
-  }
-  @media (max-width: 360px) {
-    .att-defeditor .att-btn.cancel { display: none; }
   }
   .att-dow {
     display: grid;
@@ -1825,11 +1811,19 @@ function renderAttDefEditor() {
   cancelBtn.textContent = "취소";
   cancelBtn.onclick = () => { attDefEditing = false; renderAttDefBar(); };
 
-  wrap.appendChild(sf.f);
-  wrap.appendChild(tilde);
-  wrap.appendChild(ef.f);
-  wrap.appendChild(saveBtn);
-  wrap.appendChild(cancelBtn);
+  const times = document.createElement("div");
+  times.className = "att-times";
+  times.appendChild(sf.f);
+  times.appendChild(tilde);
+  times.appendChild(ef.f);
+
+  const actions = document.createElement("div");
+  actions.className = "att-actions";
+  actions.appendChild(saveBtn);
+  actions.appendChild(cancelBtn);
+
+  wrap.appendChild(times);
+  wrap.appendChild(actions);
   attDefCardEl.appendChild(wrap);
 }
 
