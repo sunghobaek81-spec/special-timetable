@@ -4056,7 +4056,11 @@ function iepPlanHTML(p) {
     ? '<div class="iep-goal"><div class="iep-goal-t">장기목표' + (p.과정 ? " · " + msEsc(p.과정) + " 과정" : "") + "</div><ul>" +
       p.장기목표.map(g => "<li>" + msEsc(g) + "</li>").join("") + "</ul></div>"
     : "";
-  const months = (p.월별 || []).slice().sort((a, b) => (a.월 || 0) - (b.월 || 0)).reverse().map(m => {
+  const list = p.월별 || [];
+  const order = [];
+  list.forEach(m => { if (order.indexOf(m.월) < 0) order.push(m.월); });
+  order.sort((a, b) => b - a);
+  const months = order.map(mo => list.filter(m => m.월 === mo).map(m => {
     const now = m.월 === 12;
     const cont = Array.isArray(m.내용) ? m.내용.join(" · ") : (m.내용 || "");
     return '<div class="iep-mc' + (now ? " now" : "") + '">' +
@@ -4066,7 +4070,7 @@ function iepPlanHTML(p) {
         (m.단기목표 ? '<div class="iep-mg">' + msEsc(m.단기목표) + '</div>' : "") +
         (cont ? '<div class="iep-mt">' + msEsc(cont) + '</div>' : "") +
       '</div></div>';
-  }).join("");
+  }).join("")).join("");
   return goal + (months ? '<div class="iep-months">' + months + "</div>" : "");
 }
 
