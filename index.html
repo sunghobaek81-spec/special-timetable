@@ -1983,13 +1983,13 @@
 
 <div class="topbar">
   <div class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
+    <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
     <button class="tab active" id="tabTimetable" type="button" role="tab" aria-selected="true" aria-controls="timetableView">시간표</button>
     <button class="tab" id="tabStatus" type="button" role="tab" aria-selected="false" aria-controls="statusView">현황</button>
-    <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
-    <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v2.0</span>
+    <span class="version-tag">v2.1</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -3175,11 +3175,11 @@ function shiftAttMonth(delta) {
 
 /* ===== 미송 탭 (v1.5) — 시정표 · 층별 안내 · 학사일정 ===== */
 const MS_SUBS = [
+  { id: "meal", label: "식단" },
+  { id: "calendar", label: "일정" },
   { id: "schedule", label: "시정표" },
   { id: "floor", label: "층별" },
-  { id: "calendar", label: "학사" },
-  { id: "contacts", label: "연락처" },
-  { id: "meal", label: "식단" }
+  { id: "contacts", label: "연락처" }
 ];
 
 /* 일일시정표 (원본: IMG_4519) — [활동내용, 시정, 비고, 점심여부] */
@@ -3419,7 +3419,7 @@ const MS_PHOTO = {
   calendar: { title: "2026학년도 학사일정", src: "assets/academic-calendar.jpg", alt: "2026학년도 미송초 학사일정 달력" }
 };
 
-let msSub = "schedule";
+let msSub = "meal";
 let msGrade = "g12";
 let msFloor = "1f";
 let msQuery = "";
