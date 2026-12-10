@@ -1014,7 +1014,7 @@
     z-index: 55;
     display: flex;
     flex-direction: column;
-    background: rgba(8, 12, 10, 0.965);
+    background: rgba(8, 12, 10, 0.985);
     color: #eef5f1;
     -webkit-user-select: none;
     user-select: none;
@@ -2450,7 +2450,9 @@ function msApply() {
   msVZoomEl.textContent = Math.round(ms.scale * 100) + "%";
   msVOutEl.disabled = ms.scale <= MS_MIN + 0.001;
   msVInEl.disabled = ms.scale >= MS_MAX - 0.001;
-  msVResetEl.textContent = ms.scale > 1.02 ? "맞춤" : "1:1";
+  const atFit = ms.scale <= MS_MIN + 0.02;
+  msVResetEl.disabled = atFit;
+  msVResetEl.textContent = atFit ? "1:1" : "맞춤";
 }
 
 function msClamp() {
