@@ -27,6 +27,7 @@
     --c3-bg: #eadfff; --c3-tx: #4b267a; --c3-bd: #cbb3f5;
     --c4-bg: #daf2dc; --c4-tx: #1b5624; --c4-bd: #a9deb0;
     --lunch-bg: #eef2ef;
+    --status-head: #f0f4f1;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -44,7 +45,16 @@
       --c3-bg: #35234f; --c3-tx: #e6d8ff; --c3-bd: #513678;
       --c4-bg: #1c3d23; --c4-tx: #cdeed2; --c4-bd: #2b5c36;
       --lunch-bg: #202723;
+      --status-head: #202723;
     }
+    .tab { color: #9dbfae; }
+    .tab.active { background: #eef5f1; color: #193b2d; }
+    .status-table tr.band-blue td { background: #1e3352; }
+    .status-table tr.band-pink td { background: #41263a; }
+    .status-table tr.band-blue td.nm { color: #cfe2ff; }
+    .status-table tr.band-pink td.nm { color: #f4c9e3; }
+    .status-count { color: #a9dcc4; }
+    .status-pill { box-shadow: none; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -78,13 +88,55 @@
     gap: 8px;
     flex-shrink: 0;
   }
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: #a8c7b8;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.12s, color 0.12s;
+  }
+  .tab.active {
+    background: #ffffff;
+    color: #1f4d3a;
+  }
   .live-status {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 17px;
     line-height: 1;
     white-space: nowrap;
+    border: 0;
+    background: transparent;
+    padding: 3px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  .live-status:active { transform: scale(0.9); }
+  .version-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    opacity: 0.78;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    line-height: 1;
   }
   .toolbar {
     background: var(--card);
@@ -328,25 +380,186 @@
   .pick-chip.on.c2 { background: var(--c2-bg); color: var(--c2-tx); border-color: var(--c2-bd); }
   .pick-chip.on.c3 { background: var(--c3-bg); color: var(--c3-tx); border-color: var(--c3-bd); }
   .pick-chip.on.c4 { background: var(--c4-bg); color: var(--c4-tx); border-color: var(--c4-bd); }
+
+  /* ===== 읽기 전용 / 수정 모드 ===== */
+  [hidden] { display: none !important; }
+  body:not(.edit-mode) td.cell { cursor: default; }
+
+  /* ===== 현황 뷰 ===== */
+  .status-bar {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 9px 12px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .status-bar::-webkit-scrollbar { display: none; }
+  .status-pill {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(16, 32, 24, 0.06);
+  }
+  .status-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: none;
+  }
+  .status-main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 12px 13px calc(20px + env(safe-area-inset-bottom));
+  }
+  .status-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .status-card-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    line-height: 1.25;
+  }
+  .status-card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: -0.2px;
+  }
+  .status-count {
+    flex-shrink: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status-table-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .status-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  .status-table thead th {
+    background: var(--status-head);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    padding: 9px 2px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    position: static;
+    letter-spacing: -0.3px;
+  }
+  .status-table td {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 8px 2px;
+    font-size: 13.5px;
+    vertical-align: middle;
+    letter-spacing: -0.3px;
+  }
+  .status-table tr:last-child td { border-bottom: none; }
+  .status-table tr.band-blue td { background: #e4eefb; }
+  .status-table tr.band-pink td { background: #f7e2f1; }
+  .status-table td.nm { font-weight: 700; }
+  .status-table tr.band-blue td.nm { color: #1b437a; }
+  .status-table tr.band-pink td.nm { color: #7a205c; }
+  .status-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    padding-left: 2px;
+    letter-spacing: -0.2px;
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(26px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    z-index: 60;
+    background: rgba(20, 28, 24, 0.92);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <h1>시간표</h1>
+  <div class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab active" id="tabTimetable" type="button" role="tab" aria-selected="true" aria-controls="timetableView">시간표</button>
+    <button class="tab" id="tabStatus" type="button" role="tab" aria-selected="false" aria-controls="statusView">현황</button>
+  </div>
   <div class="topbar-right">
-    <span class="live-status" id="liveStatus" role="img" aria-label="실시간 공유 상태" title="실시간 공유 연결 중">⚪</span>
+    <span class="version-tag">v1.0</span>
+    <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
 
-<div class="toolbar">
+<div id="timetableView">
+<div class="toolbar" id="timetableToolbar">
   <div class="row-scroll" id="dayTabs"></div>
 </div>
 
-<div class="main">
+<div class="main" id="timetableMain">
   <div class="subbar" id="subBar"></div>
   <div id="board"></div>
 </div>
+</div>
+
+<div class="status-view" id="statusView" hidden>
+  <div class="status-bar" id="statusBar"></div>
+  <div class="status-main">
+    <div class="status-card">
+      <div>
+        <div class="status-card-title" id="statusTitle"></div>
+        <div class="status-card-sub" id="statusSub"></div>
+      </div>
+      <div class="status-count" id="statusCount"></div>
+    </div>
+    <div class="status-table-wrap">
+      <table class="status-table" id="statusTable"></table>
+    </div>
+    <div class="status-hint">· 도움1~4반 탭을 눌러 반별 현황을 바로 전환할 수 있어요</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="backdrop" id="backdrop">
   <div class="sheet" id="sheet">
@@ -422,6 +635,65 @@ const STUDENTS = [
 const STUDENT_BY_NAME = {};
 STUDENTS.forEach(s => { STUDENT_BY_NAME[s.name] = s; STUDENT_BY_NAME[s.id] = s; });
 
+/* ===== 현황(특수학급 현황) 데이터 — 2026.09.01. 기준 =====
+   band: "blue" = 학습도움반 소속, "pink" = 그 외(지원 대상) */
+const STATUS_CLASSES = [
+  {
+    id: 1, label: "도움1반", teacher: "백성호", grade: "4학년",
+    rows: [
+      { band: "blue", gradeClass: "3-4", homeroom: "이선형", sex: "남", name: "강태현" },
+      { band: "blue", gradeClass: "4-1", homeroom: "강혜정", sex: "여", name: "남소율" },
+      { band: "blue", gradeClass: "4-6", homeroom: "이유진", sex: "남", name: "김라윤" },
+      { band: "blue", gradeClass: "4-7", homeroom: "신수민", sex: "여", name: "제하윤" },
+      { band: "blue", gradeClass: "4-10", homeroom: "유미형", sex: "남", name: "김이안" },
+      { band: "pink", gradeClass: "1-6", homeroom: "방선영", sex: "여", name: "김하닉" },
+      { band: "pink", gradeClass: "2-4", homeroom: "이지영", sex: "여", name: "김다예" },
+      { band: "pink", gradeClass: "2-8", homeroom: "홍은혜", sex: "남", name: "이서율" }
+    ]
+  },
+  {
+    id: 2, label: "도움2반", teacher: "강채원", grade: "3학년",
+    rows: [
+      { band: "blue", gradeClass: "1-2", homeroom: "박지윤", sex: "남", name: "정하율" },
+      { band: "blue", gradeClass: "1-4", homeroom: "이혜정", sex: "남", name: "김도빈" },
+      { band: "blue", gradeClass: "3-3", homeroom: "박은혜", sex: "남", name: "유시현" },
+      { band: "blue", gradeClass: "3-6", homeroom: "조주희", sex: "남", name: "박시안" },
+      { band: "blue", gradeClass: "3-7", homeroom: "김신형", sex: "남", name: "정은우" },
+      { band: "blue", gradeClass: "3-8", homeroom: "김주나", sex: "남", name: "김하준" },
+      { band: "pink", gradeClass: "3-9", homeroom: "허영애", sex: "남", name: "정지후" },
+      { band: "pink", gradeClass: "4-5", homeroom: "신혜정", sex: "여", name: "전지유" },
+      { band: "pink", gradeClass: "4-9", homeroom: "최태순", sex: "남", name: "박용환" }
+    ]
+  },
+  {
+    id: 3, label: "도움3반", teacher: "박나연", grade: "5학년",
+    rows: [
+      { band: "blue", gradeClass: "5-4", homeroom: "이수경", sex: "여", name: "구지효" },
+      { band: "blue", gradeClass: "5-7", homeroom: "김태연", sex: "여", name: "김주아" },
+      { band: "blue", gradeClass: "5-8", homeroom: "김영표", sex: "여", name: "오하늘" },
+      { band: "blue", gradeClass: "6-3", homeroom: "이지우", sex: "남", name: "이민호" },
+      { band: "blue", gradeClass: "6-4", homeroom: "조혜영", sex: "남", name: "이해종" },
+      { band: "pink", gradeClass: "1-3", homeroom: "강승희", sex: "여", name: "김도연" },
+      { band: "pink", gradeClass: "4-8", homeroom: "신현희", sex: "남", name: "김도윤" },
+      { band: "pink", gradeClass: "5-2", homeroom: "강은구", sex: "남", name: "오민석" },
+      { band: "pink", gradeClass: "5-11", homeroom: "박근영", sex: "여", name: "송은재" }
+    ]
+  },
+  {
+    id: 4, label: "도움4반", teacher: "임언미", grade: "2학년",
+    rows: [
+      { band: "blue", gradeClass: "2-1", homeroom: "최지영", sex: "여", name: "소지연" },
+      { band: "blue", gradeClass: "2-2", homeroom: "박소현", sex: "남", name: "장요한" },
+      { band: "blue", gradeClass: "2-3", homeroom: "전진희", sex: "여", name: "고아라" },
+      { band: "blue", gradeClass: "2-5", homeroom: "신미선", sex: "남", name: "이찬유" },
+      { band: "blue", gradeClass: "2-6", homeroom: "김경신", sex: "남", name: "김로이" },
+      { band: "blue", gradeClass: "2-9", homeroom: "남해진", sex: "여", name: "한시아" },
+      { band: "pink", gradeClass: "2-7", homeroom: "강현주", sex: "여", name: "박태연" },
+      { band: "pink", gradeClass: "1-5", homeroom: "이우진", sex: "남", name: "윤서준" }
+    ]
+  }
+];
+
 const BASE_WEEKDAY = {
   "0": {
     "t1": ["하윤"], "t2": ["이안"], "t3": ["도빈", "하율", "시현"], "t5": ["은우"],
@@ -490,25 +762,50 @@ const firebaseConfig = {
 
 const DAY_IDX = [0, 1, 2, 3, 4];
 const liveStatusEl = document.getElementById("liveStatus");
+const toastEl = document.getElementById("toast");
 
-function setLive(kind) {
+/* ===== 읽기 전용 / 수정 모드 (기본: 읽기 전용) ===== */
+let editMode = false;
+let connState = "init";
+let readonlyHintShown = false;
+
+function connIcon() {
+  if (connState === "live") return ["🟢", "실시간 공유 중 — 모든 기기에 바로 반영됩니다"];
+  if (connState === "off") return ["⚪", "오프라인 — 연결되면 자동으로 동기화됩니다"];
+  if (connState === "err") return ["⚠️", "실시간 공유에 연결하지 못했습니다 — 이 기기에만 저장됩니다"];
+  return ["⚪", "실시간 공유 연결 중"];
+}
+
+function renderLiveIcon() {
   if (!liveStatusEl) return;
-  liveStatusEl.classList.remove("on", "err");
   let icon, label;
-  if (kind === "live") {
-    icon = "🟢"; label = "실시간 공유 중 — 모든 기기에 바로 반영됩니다";
-    liveStatusEl.classList.add("on");
-  } else if (kind === "off") {
-    icon = "⚪"; label = "오프라인 — 연결되면 자동으로 동기화됩니다";
-  } else if (kind === "err") {
-    icon = "⚠️"; label = "실시간 공유에 연결하지 못했습니다 — 이 기기에만 저장됩니다";
-    liveStatusEl.classList.add("err");
+  if (editMode) {
+    const c = connIcon();
+    icon = c[0];
+    label = "수정 모드 · " + c[1] + " (눌러서 읽기 전용으로)";
   } else {
-    icon = "⚪"; label = "실시간 공유 연결 중";
+    icon = "🔒";
+    label = "읽기 전용 (눌러서 수정 모드 전환)";
   }
   liveStatusEl.textContent = icon;
   liveStatusEl.title = label;
   liveStatusEl.setAttribute("aria-label", label);
+  liveStatusEl.setAttribute("aria-pressed", editMode ? "true" : "false");
+  document.body.classList.toggle("edit-mode", editMode);
+}
+
+function setLive(kind) {
+  connState = kind;
+  renderLiveIcon();
+}
+
+let toastTimer = null;
+function showToast(msg, ms) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.classList.remove("show"); }, ms || 1500);
 }
 
 /* 화면은 이 메모리 상태를 그린다 (실시간 데이터가 오면 이 값이 갱신된다) */
@@ -720,6 +1017,7 @@ function makeChip(stName) {
 }
 
 function openEditor(pId, tId) {
+  if (!editMode) return;
   editingCell = { pId, tId };
   renderBoard();
   renderSheet();
@@ -847,7 +1145,16 @@ function renderTable(teacherList) {
       const isEditing = editingCell && editingCell.pId === p.id && editingCell.tId === t.id;
       const isLunch = isLunchCell(lData, p.id, t.id);
       td.className = "cell" + (isLunch ? " is-lunch" : "") + (isEditing ? " editing" : "");
-      td.onclick = () => openEditor(p.id, t.id);
+      td.onclick = () => {
+        if (!editMode) {
+          if (!readonlyHintShown) {
+            readonlyHintShown = true;
+            showToast("읽기 전용 모드 — 🔒를 누르면 수정할 수 있어요", 2200);
+          }
+          return;
+        }
+        openEditor(p.id, t.id);
+      };
 
       if (isLunch) {
         const lt = document.createElement("span");
@@ -879,7 +1186,81 @@ function renderAll() {
   renderBoard();
 }
 
+/* ===== 시간표 / 현황 뷰 전환 ===== */
+let curView = "timetable";
+let curStatus = 1;
+const tabTimetableEl = document.getElementById("tabTimetable");
+const tabStatusEl = document.getElementById("tabStatus");
+const timetableViewEl = document.getElementById("timetableView");
+const statusViewEl = document.getElementById("statusView");
+const statusBarEl = document.getElementById("statusBar");
+const statusTitleEl = document.getElementById("statusTitle");
+const statusSubEl = document.getElementById("statusSub");
+const statusCountEl = document.getElementById("statusCount");
+const statusTableEl = document.getElementById("statusTable");
+
+function renderStatusBar() {
+  statusBarEl.innerHTML = "";
+  STATUS_CLASSES.forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const on = curStatus === c.id;
+    b.className = "pill status-pill" + (on ? " active" : "");
+    b.textContent = c.label;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.onclick = () => { curStatus = c.id; renderStatus(); };
+    statusBarEl.appendChild(b);
+  });
+}
+
+function renderStatus() {
+  renderStatusBar();
+  const c = STATUS_CLASSES.find(x => x.id === curStatus) || STATUS_CLASSES[0];
+  statusTitleEl.textContent = "학습" + c.label + " · " + c.teacher;
+  statusSubEl.textContent = "동학년: " + c.grade + " · 2026.09.01. 기준";
+  const male = c.rows.filter(r => r.sex === "남").length;
+  statusCountEl.textContent = c.rows.length + "명 (남" + male + "/여" + (c.rows.length - male) + ")";
+
+  let html = '<colgroup><col style="width:12%"><col style="width:19%"><col style="width:25%"><col style="width:13%"><col style="width:31%"></colgroup>';
+  html += "<thead><tr><th>번호</th><th>학년반</th><th>담임교사</th><th>성별</th><th>아동명</th></tr></thead><tbody>";
+  let bn = 0, pn = 0;
+  c.rows.forEach(r => {
+    const n = r.band === "blue" ? ++bn : ++pn;
+    html += '<tr class="band-' + r.band + '"><td>' + n + '</td><td>' + r.gradeClass +
+      '</td><td>' + r.homeroom + '</td><td>' + r.sex + '</td><td class="nm">' + r.name + '</td></tr>';
+  });
+  html += "</tbody>";
+  statusTableEl.innerHTML = html;
+}
+
+function setView(v) {
+  if (v === curView) return;
+  curView = v;
+  const isStatus = v === "status";
+  if (isStatus && editingCell) closeEditor();
+  timetableViewEl.hidden = isStatus;
+  statusViewEl.hidden = !isStatus;
+  tabTimetableEl.classList.toggle("active", !isStatus);
+  tabStatusEl.classList.toggle("active", isStatus);
+  tabTimetableEl.setAttribute("aria-selected", isStatus ? "false" : "true");
+  tabStatusEl.setAttribute("aria-selected", isStatus ? "true" : "false");
+  if (isStatus) renderStatus();
+  window.scrollTo(0, 0);
+}
+
+tabTimetableEl.onclick = () => setView("timetable");
+tabStatusEl.onclick = () => setView("status");
+
+liveStatusEl.onclick = () => {
+  editMode = !editMode;
+  if (!editMode && editingCell) closeEditor();
+  renderLiveIcon();
+  showToast(editMode ? "수정 모드 켜짐" : "읽기 전용 모드");
+};
+
+renderLiveIcon();
 renderAll();
+renderStatus();
 initSync();
 </script>
 </body>
