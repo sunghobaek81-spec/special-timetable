@@ -99,11 +99,11 @@
     background: transparent;
     color: #a8c7b8;
     font-family: inherit;
-    font-size: 16.5px;
+    font-size: 15.5px;
     font-weight: 700;
     letter-spacing: -0.3px;
     line-height: 1.2;
-    padding: 6px 14px;
+    padding: 6px 11px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
@@ -518,6 +518,292 @@
     text-overflow: ellipsis;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ===== 출근부 ===== */
+  .att-view {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 10px 10px calc(22px + env(safe-area-inset-bottom));
+  }
+  .att-people {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .att-person {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 2px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .att-person.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .att-monthbar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .att-nav {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .att-nav:active { background: var(--accent-soft); }
+  .att-monthlabel {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+  }
+  .att-sumtop {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 6px 9px;
+  }
+  .att-cal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 7px 9px;
+  }
+  .att-dow {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-bottom: 5px;
+  }
+  .att-dow .sun { color: #d1495b; }
+  .att-dow .sat { color: #3d6ea8; }
+  .att-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .att-day {
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 4px 0 3px;
+    font-family: inherit;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .att-day.empty { visibility: hidden; pointer-events: none; }
+  .att-day .dnum {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .att-day.sun .dnum { color: #d1495b; }
+  .att-day.sat .dnum { color: #3d6ea8; }
+  .att-day.has { background: var(--bg); }
+  .att-day.has .dnum { font-weight: 700; }
+  .att-day.today { border-color: var(--accent); }
+  .att-day.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .att-dur {
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 5px;
+    padding: 2px 4px;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .att-day.sel .att-dur { background: var(--card); }
+  body:not(.edit-mode) .att-day { cursor: default; }
+  .att-sumcard {
+    margin-top: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .att-sumrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 22px;
+  }
+  .att-sumrow + .att-sumrow {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--border);
+  }
+  .att-sumrow .k {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .att-sumrow .v {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .att-sumrow.all .k {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .att-sumrow.all .v { color: var(--accent); }
+  .att-panel {
+    margin-top: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px 12px;
+  }
+  .att-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .att-panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .att-auto {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .att-auto.off { color: var(--muted); background: var(--bg); }
+  .att-times {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .att-field {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .att-field label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--muted);
+    padding-left: 3px;
+  }
+  .att-field input[type="time"] {
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 4px;
+    text-align: center;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .att-field input[type="time"]::-webkit-date-and-time-value { text-align: center; }
+  .att-tilde {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: var(--muted);
+    padding-bottom: 10px;
+  }
+  .att-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+  }
+  .att-btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    border-radius: 9px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .att-btn.save { flex: 2 1 0; background: var(--accent); color: #fff; }
+  .att-btn.del { flex: 1 1 0; background: #fdeceb; color: #b3261e; border-color: #f6c9c5; }
+  .att-hint {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: -0.3px;
+    color: var(--muted);
+  }
+  @media (prefers-color-scheme: dark) {
+    .att-sumtop, .att-sumrow.all .v, .att-dur, .att-auto { color: #a9dcc4; }
+    .att-auto.off { color: var(--muted); }
+    .att-btn.del { background: #3a2220; color: #ffb4ab; border-color: #5c2f2b; }
+    .att-day.sun .dnum { color: #ef7d8a; }
+    .att-day.sat .dnum { color: #7ea9d8; }
+  }
 </style>
 </head>
 <body>
@@ -526,9 +812,10 @@
   <div class="tabs" role="tablist" aria-label="화면 전환">
     <button class="tab active" id="tabTimetable" type="button" role="tab" aria-selected="true" aria-controls="timetableView">시간표</button>
     <button class="tab" id="tabStatus" type="button" role="tab" aria-selected="false" aria-controls="statusView">현황</button>
+    <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v1.1</span>
+    <span class="version-tag">v1.2</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -559,6 +846,33 @@
     </div>
     <div class="status-hint">· 도움1~4반 탭을 눌러 반별 현황을 바로 전환할 수 있어요</div>
   </div>
+</div>
+
+<div class="att-view" id="attendanceView" hidden>
+  <div class="att-people" id="attPeople" role="group" aria-label="출근부 대상자 선택"></div>
+  <div class="att-monthbar">
+    <button class="att-nav" id="attPrev" type="button" aria-label="이전 달">◀</button>
+    <div class="att-monthlabel" id="attMonthLabel"></div>
+    <button class="att-nav" id="attNext" type="button" aria-label="다음 달">▶</button>
+    <div class="att-sumtop" id="attSumTop"></div>
+  </div>
+  <div class="att-cal">
+    <div class="att-dow">
+      <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+    </div>
+    <div class="att-grid" id="attGrid"></div>
+  </div>
+  <div class="att-sumcard">
+    <div class="att-sumrow">
+      <span class="k" id="attSumPersonKey"></span>
+      <span class="v" id="attSumPersonVal"></span>
+    </div>
+    <div class="att-sumrow all">
+      <span class="k">5명 전체 합계</span>
+      <span class="v" id="attSumAllVal"></span>
+    </div>
+  </div>
+  <div id="attPanelWrap"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -937,6 +1251,18 @@ function initSync() {
     console.warn("[timetable] 실시간 구독 오류", err);
     setLive("err");
   });
+
+  /* 출근부: /timetable/attendance/{YYYY-MM}/{이름}/{YYYY-MM-DD} = { start, end } */
+  attRef = db.ref("timetable/attendance");
+  attRef.on("value", snap => {
+    const v = snap.val();
+    attData = (v && typeof v === "object") ? v : {};
+    lsWrite("sp_att_v1", attData);
+    renderAttendance();
+  }, err => {
+    console.warn("[attendance] 실시간 구독 오류", err);
+    setLive("err");
+  });
 }
 
 function isLunchCell(lunchData, pId, tId) {
@@ -1188,13 +1514,341 @@ function renderAll() {
   renderBoard();
 }
 
+/* ===== 출근부 (봉사자 출근·퇴근 기록) ===== */
+const ATT_PEOPLE = ["성미정", "황오영", "이목화", "이현주", "모경아"];
+const ATT_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+function attNowMonth() {
+  const n = new Date();
+  return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0");
+}
+
+let attMonth = attNowMonth();
+let attPerson = ATT_PEOPLE[0];
+let attSelected = null;
+let attData = (() => { const c = lsRead("sp_att_v1"); return (c && typeof c === "object") ? c : {}; })();
+let attRef = null;
+
+const attPeopleEl = document.getElementById("attPeople");
+const attMonthLabelEl = document.getElementById("attMonthLabel");
+const attSumTopEl = document.getElementById("attSumTop");
+const attGridEl = document.getElementById("attGrid");
+const attSumPersonKeyEl = document.getElementById("attSumPersonKey");
+const attSumPersonValEl = document.getElementById("attSumPersonVal");
+const attSumAllValEl = document.getElementById("attSumAllVal");
+const attPanelWrapEl = document.getElementById("attPanelWrap");
+const attPrevEl = document.getElementById("attPrev");
+const attNextEl = document.getElementById("attNext");
+
+function attPersonData(month, person) {
+  const m = attData[month];
+  if (!m || typeof m !== "object") return {};
+  const p = m[person];
+  return (p && typeof p === "object") ? p : {};
+}
+
+function recMinutes(rec) {
+  if (!rec || !rec.start || !rec.end) return 0;
+  const a = String(rec.start).split(":");
+  const b = String(rec.end).split(":");
+  const s = Number(a[0]) * 60 + Number(a[1] || 0);
+  const e = Number(b[0]) * 60 + Number(b[1] || 0);
+  if (!isFinite(s) || !isFinite(e)) return 0;
+  return e > s ? e - s : 0;
+}
+
+function durText(min) {
+  if (min <= 0) return "0시간";
+  const h = Math.floor(min / 60), m = min % 60;
+  if (!m) return h + "시간";
+  if (!h) return m + "분";
+  return h + "시간 " + m + "분";
+}
+
+function cellText(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  if (!m) return h + "시간";
+  return h + ":" + String(m).padStart(2, "0");
+}
+
+function attPersonTotals(month, person) {
+  const d = attPersonData(month, person);
+  let minutes = 0, days = 0;
+  Object.keys(d).forEach(k => {
+    const m = recMinutes(d[k]);
+    if (m > 0) { minutes += m; days += 1; }
+  });
+  return { minutes, days };
+}
+
+function attGrandTotal(month) {
+  let minutes = 0, days = 0;
+  ATT_PEOPLE.forEach(p => {
+    const t = attPersonTotals(month, p);
+    minutes += t.minutes; days += t.days;
+  });
+  return { minutes, days };
+}
+
+function attKey(y, mo, d) {
+  return y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+}
+
+function renderAttPeople() {
+  if (!attPeopleEl) return;
+  attPeopleEl.innerHTML = "";
+  ATT_PEOPLE.forEach(name => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const on = attPerson === name;
+    b.className = "att-person" + (on ? " active" : "");
+    b.textContent = name;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.onclick = () => { attPerson = name; renderAttendance(); };
+    attPeopleEl.appendChild(b);
+  });
+}
+
+function renderAttCalendar() {
+  if (!attGridEl) return;
+  const parts = attMonth.split("-");
+  const y = Number(parts[0]), mo = Number(parts[1]);
+  const firstDow = new Date(y, mo - 1, 1).getDay();
+  const lastDay = new Date(y, mo, 0).getDate();
+  const data = attPersonData(attMonth, attPerson);
+  const now = new Date();
+  const todayKey = attKey(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+  attGridEl.innerHTML = "";
+  for (let i = 0; i < firstDow; i++) {
+    const sp = document.createElement("div");
+    sp.className = "att-day empty";
+    attGridEl.appendChild(sp);
+  }
+  for (let d = 1; d <= lastDay; d++) {
+    const key = attKey(y, mo, d);
+    const dow = new Date(y, mo - 1, d).getDay();
+    const min = recMinutes(data[key]);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "att-day" +
+      (dow === 0 ? " sun" : dow === 6 ? " sat" : "") +
+      (min > 0 ? " has" : "") +
+      (key === todayKey ? " today" : "") +
+      (key === attSelected ? " sel" : "");
+    b.setAttribute("aria-label", mo + "월 " + d + "일 (" + ATT_DOW[dow] + ")" + (min > 0 ? " " + durText(min) : " 기록 없음"));
+    const num = document.createElement("span");
+    num.className = "dnum";
+    num.textContent = d;
+    b.appendChild(num);
+    if (min > 0) {
+      const pill = document.createElement("span");
+      pill.className = "att-dur";
+      pill.textContent = cellText(min);
+      b.appendChild(pill);
+    }
+    b.onclick = () => onAttDayTap(key, y, mo, d, dow, min);
+    attGridEl.appendChild(b);
+  }
+}
+
+function onAttDayTap(key, y, mo, d, dow, min) {
+  attSelected = key;
+  if (!editMode) {
+    renderAttCalendar();
+    const label = mo + "월 " + d + "일 (" + ATT_DOW[dow] + ")";
+    showToast(min > 0
+      ? label + " · " + durText(min) + " (읽기 전용)"
+      : label + " · 기록 없음 (읽기 전용)", 2000);
+    return;
+  }
+  renderAttendance();
+}
+
+function renderAttSummary() {
+  const parts = attMonth.split("-");
+  const mo = Number(parts[1]);
+  const t = attPersonTotals(attMonth, attPerson);
+  const g = attGrandTotal(attMonth);
+  attMonthLabelEl.textContent = parts[0] + "년 " + mo + "월";
+  attSumTopEl.textContent = "총 " + durText(t.minutes) + " · " + t.days + "일";
+  attSumPersonKeyEl.textContent = attPerson + " " + mo + "월 합계";
+  attSumPersonValEl.textContent = "총 " + durText(t.minutes) + " · " + t.days + "일";
+  attSumAllValEl.textContent = "총 " + durText(g.minutes);
+}
+
+function attSaveRecord(dateKey, start, end) {
+  if (!attData[attMonth]) attData[attMonth] = {};
+  if (!attData[attMonth][attPerson]) attData[attMonth][attPerson] = {};
+  attData[attMonth][attPerson][dateKey] = { start, end };
+  lsWrite("sp_att_v1", attData);
+  renderAttendanceSummaryAndCalendar();
+  renderAttPanel();
+  showToast(attMonth.split("-")[1].replace(/^0/, "") + "월 " + Number(dateKey.slice(8)) + "일 " + durText(recMinutes({ start, end })) + " 저장했어요");
+  if (attRef) {
+    attRef.child(attMonth).child(attPerson).child(dateKey).set({ start, end }).catch(err => {
+      console.warn("[attendance] 저장 실패", err);
+      setLive("err");
+      showToast("저장에 실패했어요 — 연결을 확인해 주세요", 2400);
+    });
+  }
+}
+
+function attRemoveRecord(dateKey) {
+  const p = attData[attMonth] && attData[attMonth][attPerson];
+  if (!p || !p[dateKey]) return;
+  delete p[dateKey];
+  if (!Object.keys(p).length) delete attData[attMonth][attPerson];
+  lsWrite("sp_att_v1", attData);
+  renderAttendanceSummaryAndCalendar();
+  renderAttPanel();
+  showToast("삭제했어요");
+  if (attRef) {
+    attRef.child(attMonth).child(attPerson).child(dateKey).remove().catch(err => {
+      console.warn("[attendance] 삭제 실패", err);
+      setLive("err");
+      showToast("삭제에 실패했어요 — 연결을 확인해 주세요", 2400);
+    });
+  }
+}
+
+function renderAttPanel() {
+  if (!attPanelWrapEl) return;
+  attPanelWrapEl.innerHTML = "";
+  if (!editMode) return;
+  const parts = attMonth.split("-");
+  const y = Number(parts[0]), mo = Number(parts[1]);
+
+  if (!attSelected) {
+    const hint = document.createElement("div");
+    hint.className = "att-hint";
+    hint.textContent = "날짜를 눌러 출근·퇴근 시각을 입력해요";
+    attPanelWrapEl.appendChild(hint);
+    return;
+  }
+
+  const d = Number(attSelected.slice(8));
+  const dow = new Date(y, mo - 1, d).getDay();
+  const rec = attPersonData(attMonth, attPerson)[attSelected] || null;
+
+  const panel = document.createElement("div");
+  panel.className = "att-panel";
+
+  const head = document.createElement("div");
+  head.className = "att-panel-head";
+  const title = document.createElement("div");
+  title.className = "att-panel-title";
+  title.textContent = mo + "월 " + d + "일 (" + ATT_DOW[dow] + ") · " + attPerson;
+  const badge = document.createElement("div");
+  badge.className = "att-auto";
+  head.appendChild(title);
+  head.appendChild(badge);
+
+  const times = document.createElement("div");
+  times.className = "att-times";
+
+  function makeField(labelText, id, val) {
+    const f = document.createElement("div");
+    f.className = "att-field";
+    const lb = document.createElement("label");
+    lb.textContent = labelText;
+    lb.htmlFor = id;
+    const ip = document.createElement("input");
+    ip.type = "time";
+    ip.id = id;
+    ip.value = val;
+    ip.step = 60;
+    f.appendChild(lb);
+    f.appendChild(ip);
+    return { f, ip };
+  }
+
+  const sf = makeField("출근", "attStart", (rec && rec.start) ? rec.start : "09:00");
+  const ef = makeField("퇴근", "attEnd", (rec && rec.end) ? rec.end : "12:00");
+  const tilde = document.createElement("div");
+  tilde.className = "att-tilde";
+  tilde.textContent = "~";
+
+  times.appendChild(sf.f);
+  times.appendChild(tilde);
+  times.appendChild(ef.f);
+
+  const actions = document.createElement("div");
+  actions.className = "att-actions";
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "att-btn save";
+  saveBtn.textContent = "저장";
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "att-btn del";
+  delBtn.textContent = "삭제";
+  actions.appendChild(saveBtn);
+  actions.appendChild(delBtn);
+
+  function refreshBadge() {
+    const m = recMinutes({ start: sf.ip.value, end: ef.ip.value });
+    badge.textContent = m > 0 ? "자동 " + durText(m) : "자동 —";
+    badge.classList.toggle("off", m <= 0);
+  }
+  ["input", "change"].forEach(ev => {
+    sf.ip.addEventListener(ev, refreshBadge);
+    ef.ip.addEventListener(ev, refreshBadge);
+  });
+  refreshBadge();
+
+  saveBtn.onclick = () => {
+    const s = sf.ip.value, e = ef.ip.value;
+    if (!s || !e) { showToast("출근과 퇴근 시각을 모두 넣어 주세요"); return; }
+    if (recMinutes({ start: s, end: e }) <= 0) { showToast("퇴근 시각이 출근보다 늦어야 해요"); return; }
+    attSaveRecord(attSelected, s, e);
+  };
+
+  delBtn.onclick = () => {
+    const cur = attPersonData(attMonth, attPerson)[attSelected];
+    if (!cur) { showToast("이 날짜에는 기록이 없어요"); return; }
+    attRemoveRecord(attSelected);
+  };
+
+  panel.appendChild(head);
+  panel.appendChild(times);
+  panel.appendChild(actions);
+  attPanelWrapEl.appendChild(panel);
+}
+
+/* 입력 중인 패널은 다시 그리지 않는다 (타이핑이 지워지지 않도록) */
+function renderAttendanceSummaryAndCalendar() {
+  renderAttPeople();
+  renderAttSummary();
+  renderAttCalendar();
+}
+
+function renderAttendance() {
+  renderAttendanceSummaryAndCalendar();
+  const ae = document.activeElement;
+  if (!(attPanelWrapEl && attPanelWrapEl.contains(ae))) renderAttPanel();
+}
+
+attPrevEl.onclick = () => shiftAttMonth(-1);
+attNextEl.onclick = () => shiftAttMonth(1);
+
+function shiftAttMonth(delta) {
+  const parts = attMonth.split("-");
+  const dt = new Date(Number(parts[0]), Number(parts[1]) - 1 + delta, 1);
+  attMonth = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
+  attSelected = null;
+  renderAttendance();
+}
+
 /* ===== 시간표 / 현황 뷰 전환 ===== */
 let curView = "timetable";
 let curStatus = 1;
 const tabTimetableEl = document.getElementById("tabTimetable");
 const tabStatusEl = document.getElementById("tabStatus");
+const tabAttendanceEl = document.getElementById("tabAttendance");
 const timetableViewEl = document.getElementById("timetableView");
 const statusViewEl = document.getElementById("statusView");
+const attendanceViewEl = document.getElementById("attendanceView");
 const statusBarEl = document.getElementById("statusBar");
 const statusTitleEl = document.getElementById("statusTitle");
 const statusSubEl = document.getElementById("statusSub");
@@ -1239,30 +1893,38 @@ function setView(v) {
   if (v === curView) return;
   curView = v;
   const isStatus = v === "status";
-  if (isStatus && editingCell) closeEditor();
-  timetableViewEl.hidden = isStatus;
+  const isAtt = v === "attendance";
+  if (editingCell) closeEditor();
+  timetableViewEl.hidden = isStatus || isAtt;
   statusViewEl.hidden = !isStatus;
-  tabTimetableEl.classList.toggle("active", !isStatus);
+  attendanceViewEl.hidden = !isAtt;
+  tabTimetableEl.classList.toggle("active", v === "timetable");
   tabStatusEl.classList.toggle("active", isStatus);
-  tabTimetableEl.setAttribute("aria-selected", isStatus ? "false" : "true");
+  tabAttendanceEl.classList.toggle("active", isAtt);
+  tabTimetableEl.setAttribute("aria-selected", v === "timetable" ? "true" : "false");
   tabStatusEl.setAttribute("aria-selected", isStatus ? "true" : "false");
+  tabAttendanceEl.setAttribute("aria-selected", isAtt ? "true" : "false");
   if (isStatus) renderStatus();
+  if (isAtt) renderAttendance();
   window.scrollTo(0, 0);
 }
 
 tabTimetableEl.onclick = () => setView("timetable");
 tabStatusEl.onclick = () => setView("status");
+tabAttendanceEl.onclick = () => setView("attendance");
 
 liveStatusEl.onclick = () => {
   editMode = !editMode;
   if (!editMode && editingCell) closeEditor();
   renderLiveIcon();
+  if (curView === "attendance") renderAttendance();
   showToast(editMode ? "수정 모드 켜짐" : "읽기 전용 모드");
 };
 
 renderLiveIcon();
 renderAll();
 renderStatus();
+renderAttendance();
 initSync();
 </script>
 </body>
