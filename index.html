@@ -1414,61 +1414,6 @@
   }
   .msc-sumline a b { font-weight: 800; font-variant-numeric: tabular-nums; }
 
-  /* 잠금 화면 */
-  .msc-lockbox { text-align: center; padding: 12px 4px 8px; }
-  .msc-lockicon { font-size: 30px; line-height: 1; }
-  .msc-lockttl { margin: 11px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.6px; }
-  .msc-locksub {
-    margin: 7px 8px 0;
-    font-size: 11.5px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: -0.2px;
-    line-height: 1.55;
-  }
-  .msc-pinrow { display: flex; gap: 7px; margin-top: 15px; }
-  .msc-pin {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: 100%;
-    -webkit-appearance: none;
-    appearance: none;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 11px;
-    text-align: center;
-    padding: 11px 6px 11px 15px;
-    border-radius: 12px;
-    line-height: 1.25;
-  }
-  .msc-pin::placeholder { letter-spacing: -0.2px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  .msc-pin:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-  .msc-pinbtn {
-    flex: 0 0 auto;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-    padding: 0 15px;
-    border-radius: 12px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .msc-pinbtn:active { opacity: 0.85; }
-  .msc-pinerr { min-height: 15px; margin-top: 9px; font-size: 11.5px; font-weight: 700; color: #b3261e; letter-spacing: -0.2px; line-height: 1.4; }
-  .msc-lockbox.shake .msc-pinrow { animation: mscShake 0.34s ease-in-out 1; }
-  @keyframes mscShake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    75% { transform: translateX(5px); }
-  }
   /* 검색 */
   .msc-srow { display: flex; gap: 6px; margin-top: 11px; }
   .msc-sfield { position: relative; flex: 1 1 auto; min-width: 0; }
@@ -1608,28 +1553,175 @@
     white-space: nowrap;
   }
   .msc-cbtn.tel { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .msc-locknow {
-    display: block;
-    width: 100%;
-    margin-top: 13px;
-    padding: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-    border-radius: 12px;
-    cursor: pointer;
-  }
   @media (prefers-color-scheme: dark) {
-    .msc-pinerr { color: #ff9a90; }
+  @media (prefers-color-scheme: dark) {
     .msc-sumline a { color: #a9dcc4; }
     .msc-cpill, .msc-cname mark, .msc-cpill mark { background: #22392e; color: #a9dcc4; }
     .msc-cbtn.tel { color: #08211a; }
-    .msc-pinbtn, .msc-sbtn { color: #08211a; }
+    .msc-sbtn { color: #08211a; }
     .msc-pill.active { color: #08211a; }
+  }
+
+
+  /* ===== 현황 · 아동명 버튼 + 개별화 상세 카드 (v1.8) ===== */
+  .iep-name {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    max-width: 100%;
+    border: 1px solid #cfe0d7;
+    background: #f1f8f4;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    padding: 4px 8px 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .iep-name .iep-cv { font-size: 8.5px; opacity: 0.7; line-height: 1; }
+  .iep-name.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 1px 3px rgba(16, 32, 24, 0.18); }
+  .iep-name.on .iep-cv { opacity: 0.95; }
+  .iep-name:active { opacity: 0.85; }
+
+  .iep-wrap { margin-top: 12px; }
+  .iep-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px 14px;
+    box-shadow: 0 3px 14px rgba(16, 32, 24, 0.06);
+  }
+  .iep-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .iep-name-lg { font-size: 18px; font-weight: 800; letter-spacing: -0.7px; line-height: 1.2; }
+  .iep-hp {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 3px 8px;
+    letter-spacing: -0.2px;
+    line-height: 1.35;
+  }
+  .iep-hp.line { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+  .iep-x {
+    margin-left: auto;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .iep-x:active { opacity: 0.8; }
+
+  .iep-info {
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 11px 9px;
+    background: var(--bg);
+  }
+  .iep-row { display: flex; gap: 8px; padding: 3px 0; font-size: 11.8px; line-height: 1.55; letter-spacing: -0.2px; }
+  .iep-row + .iep-row { border-top: 1px dashed var(--border); }
+  .iep-row .k { flex: 0 0 50px; color: var(--muted); font-weight: 700; }
+  .iep-row .v { flex: 1 1 auto; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .iep-row .v b { font-weight: 800; }
+  .iep-tel {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 7px 2px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .iep-lines { margin: 0; padding: 0; list-style: none; }
+  .iep-lines li { position: relative; padding-left: 7px; }
+  .iep-lines li::before { content: "·"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+
+  .iep-tabs { display: flex; gap: 6px; margin-top: 12px; }
+  .iep-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 3px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    cursor: pointer;
+  }
+  .iep-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .iep-goal { margin-top: 11px; background: var(--accent-soft); border-radius: 12px; padding: 9px 12px 10px; }
+  .iep-goal-t { font-size: 11.3px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+  .iep-goal ul { margin: 4px 0 0; padding-left: 14px; }
+  .iep-goal li { font-size: 11.8px; line-height: 1.55; letter-spacing: -0.2px; }
+
+  .iep-months { margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+  .iep-mc {
+    display: flex;
+    gap: 9px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    background: var(--card);
+  }
+  .iep-mc.now { border-color: var(--accent); background: var(--accent-soft); }
+  .iep-mb {
+    flex: 0 0 auto;
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 4px 7px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+  .iep-mc.now .iep-mb { background: var(--accent); color: #fff; }
+  .iep-mbody { flex: 1 1 auto; min-width: 0; }
+  .iep-mu { font-size: 12.5px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.35; overflow-wrap: anywhere; }
+  .iep-mg { font-size: 11.2px; font-weight: 600; color: var(--muted); margin-top: 2px; letter-spacing: -0.2px; line-height: 1.45; }
+  .iep-mt { font-size: 10.8px; color: var(--muted); margin-top: 3px; line-height: 1.5; letter-spacing: -0.2px; }
+  .iep-empty {
+    margin-top: 10px;
+    padding: 16px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: -0.3px;
+    line-height: 1.5;
+  }
+  .iep-empty span { display: block; font-size: 10.8px; font-weight: 500; margin-top: 3px; }
+  @media (prefers-color-scheme: dark) {
+    .iep-name { background: #22392e; border-color: #2f4b3d; }
+    .iep-name.on { background: var(--accent); border-color: var(--accent); color: #08211a; }
+    .iep-tab.on, .iep-tel, .iep-mc.now .iep-mb { color: #08211a; }
+    .iep-row .v b { color: var(--text); }
   }
 
   /* ===== 사진 확대 뷰어 ===== */
@@ -1747,7 +1839,7 @@
     <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v1.7</span>
+    <span class="version-tag">v1.8</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -1776,7 +1868,8 @@
     <div class="status-table-wrap">
       <table class="status-table" id="statusTable"></table>
     </div>
-    <div class="status-hint">· 도움1~4반 탭을 눌러 반별 현황을 바로 전환할 수 있어요</div>
+    <div class="iep-wrap" id="iepCard" hidden></div>
+    <div class="status-hint">· 아동명이 캡슐 버튼인 학생은 눌러서 개별화교육계획을 볼 수 있어요</div>
   </div>
 </div>
 
@@ -3427,10 +3520,8 @@ function msPhotoFor(key) {
   return MS_PHOTO[key] || null;
 }
 
-/* ===== 미송 · 연락처 (v1.7) — 비밀번호로 여는 암호화 연락처 ===== */
-const MSC_ENC = {"v":1,"iter":100000,"salt":"zPRXNkNJbjHUvrUKq44WrQ==","iv":"S3Ad2glCzahWcVs2","ct":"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"};
-const MSC_AAD = "misong-contacts-v1";
-const MSC_LS_KEY = "set.misong.contacts.key.v1";
+/* ===== 미송 · 연락처 (v1.8) — 잠금 없이 바로 열리는 교직원 연락처 ===== */
+const MSC_DATA = {"v":1,"title":"인천미송초등학교 연락처","src":"직원 비상연락망 · 내선 및 직통 전화번호 (2026. 9. 1.)","summary":[{"k":"대표","tel":"032-509-1000"},{"k":"교무 FAX","tel":"032-509-1007"},{"k":"행정 FAX","tel":"032-509-1015"}],"entries":[{"n":"최정숙","s":"교장실","r":"교장","e":"100","d":"509-1001","m":"010-8884-6530","c":"admin"},{"n":"최민식","s":"교무실","r":"교감","e":"200","d":"509-1003","m":"010-3655-6738","c":"admin"},{"n":"김태선","s":"교무실","r":"교감","e":"300","d":"509-1072","m":"010-2734-9907","c":"admin"},{"n":"백현옥","s":"교무실","r":"교무부장","e":"250","d":"509-1004","m":"010-5372-5955","c":"admin"},{"n":"양유화","s":"교무실","r":"늘봄실장","e":"253","d":"510-7799","m":"010-7197-2322","c":"admin"},{"n":"홍정민","s":"교무실","r":"늘봄행정실무사","e":"251","d":"509-1005","m":"010-4176-9192","c":"admin"},{"n":"유형주","s":"교무실","r":"교무행정실무사","e":"252","d":"509-1006","m":"010-7123-3700","c":"admin"},{"n":"이오현","s":"행정실","r":"행정총괄·예산","e":"150","d":"770-9471","m":"010-3227-2015","c":"admin"},{"n":"이지은","s":"행정실","r":"계약·시설","e":"151","d":"509-1011","m":"010-5610-5875","c":"admin"},{"n":"최현주","s":"행정실","r":"지출·물품 등","e":"152","d":"509-1012","m":"010-7760-7088","c":"admin"},{"n":"장효주","s":"행정실","r":"급여","e":"153","d":"509-1013","m":"010-7611-3481","c":"admin"},{"n":"김소형","s":"행정실","r":"세입·제증명·돌봄지출·기록물","e":"154","d":"509-1014","m":"010-3110-5240","c":"admin"},{"n":"최은재","s":"행정실","r":"사회복무요원","e":"155","d":"510-7797","m":"010-8882-6548","c":"admin"},{"n":"이연호","s":"인쇄실","r":"시설수리·등사","e":"280","d":"509-1074","m":"010-8941-2871","c":"admin"},{"n":"김지은","s":"Wee센터","r":"상담사(전문상담사)","e":"350","d":"510-7792","m":"010-7109-7550","c":"admin"},{"n":"김나연","s":"도서관","r":"사서","e":"260","d":"509-1054","m":"010-2718-4700","c":"admin"},{"n":"이진희","s":"과학준비실","r":"과학실무사","e":"320","d":"455-8680","m":"010-2213-5028","c":"admin"},{"n":"안금순","s":"행정실","r":"청소원","e":"","d":"","m":"010-8885-7027","c":"admin"},{"n":"김경숙","s":"행정실","r":"청소원","e":"","d":"","m":"010-3119-3228","c":"admin"},{"n":"최학원","s":"행정실","r":"당직","e":"","d":"","m":"010-5544-7708","c":"admin"},{"n":"최용식","s":"행정실","r":"당직","e":"","d":"","m":"010-3358-4021","c":"admin"},{"n":"김부환","s":"배움터지킴이실","r":"배움터지킴이(정문 마리나베이쪽)","e":"190","d":"509-1088","m":"010-2529-8452","c":"admin"},{"n":"김태곤","s":"배움터초소","r":"배움터지킴이(주차장앞 초소)","e":"191","d":"770-9472","m":"010-3909-6385","c":"admin"},{"n":"교무실 FAX","s":"","r":"교무실 팩스","e":"","d":"509-1007","m":"","c":"admin"},{"n":"행정실 FAX","s":"","r":"행정실 팩스","e":"","d":"509-1015","m":"","c":"admin"},{"n":"학생긴급전화","s":"행정실앞","r":"학생 긴급전화","e":"799","d":"509-1016","m":"","c":"admin"},{"n":"도서관(1층)","s":"1층","r":"도서관 1층","e":"140","d":"510-7791","m":"","c":"admin"},{"n":"공영익","s":"1-1","r":"아동학대/범죄예방","e":"101","d":"509-1021","m":"010-8409-9102","c":"g1"},{"n":"박지윤","s":"1-2","r":"환경정화","e":"102","d":"509-1022","m":"010-3134-0391","c":"g1"},{"n":"강승희","s":"1-3","r":"교육경비","e":"103","d":"509-1023","m":"010-6229-7155","c":"g1"},{"n":"이혜정","s":"1-4","r":"정보교육2","e":"104","d":"509-1024","m":"010-3617-6706","c":"g1"},{"n":"이유진","s":"1-5","r":"교육연구부장","e":"105","d":"509-1025","m":"010-6231-8457","c":"g1"},{"n":"방선영","s":"1-6","r":"1학년부장","e":"106","d":"509-1026","m":"010-9998-0316","c":"g1"},{"n":"송미란","s":"1-7","r":"일반자료","e":"107","d":"509-1027","m":"010-7318-3020","c":"g1"},{"n":"남윤애","s":"1-8","r":"담임(휴직 윤제영)","e":"108","d":"509-1020","m":"010-6263-9849","c":"g1"},{"n":"1연구실","s":"1학년협의실","r":"","e":"170","d":"509-1030","m":"","c":"g1"},{"n":"최지영","s":"2-1","r":"세계시민교육부장","e":"201","d":"509-1031","m":"010-8537-6527","c":"g2"},{"n":"박소현","s":"2-2","r":"방송2","e":"202","d":"509-1032","m":"010-5034-5629","c":"g2"},{"n":"전진희","s":"2-3","r":"학교폭력2","e":"203","d":"509-1033","m":"010-7477-0663","c":"g2"},{"n":"이지영","s":"2-4","r":"의무교육관리","e":"204","d":"509-1034","m":"010-7720-6281","c":"g2"},{"n":"신미선","s":"2-5","r":"교통안전","e":"205","d":"509-1035","m":"010-2937-3322","c":"g2"},{"n":"김경신","s":"2-6","r":"결석계/체험학습","e":"206","d":"509-1036","m":"010-3257-5651","c":"g2"},{"n":"김미경","s":"2-7","r":"담임(휴직 강현주)","e":"207","d":"509-1037","m":"010-4872-1239","c":"g2"},{"n":"홍은혜","s":"2-8","r":"다문화","e":"208","d":"509-1038","m":"010-2784-7870","c":"g2"},{"n":"남해진","s":"2-9","r":"2학년부장","e":"209","d":"509-1075","m":"010-2432-9703","c":"g2"},{"n":"이현정","s":"전담(창과)","r":"청렴/교과서","e":"270","d":"509-1082","m":"010-2205-7651","c":"g2"},{"n":"2연구실","s":"2학년협의실","r":"","e":"270","d":"509-1082","m":"","c":"g2"},{"n":"강금헌","s":"3-1","r":"민주시민","e":"301","d":"509-1040","m":"010-2270-0612","c":"g3"},{"n":"김응관","s":"3-2","r":"세계시민교육2","e":"302","d":"509-1041","m":"010-7533-8260","c":"g3"},{"n":"박은혜","s":"3-3","r":"과학정보부장","e":"303","d":"509-1042","m":"010-4013-1006","c":"g3"},{"n":"이선형","s":"3-4","r":"진로교육/교육복지","e":"304","d":"509-1043","m":"010-3007-1224","c":"g3"},{"n":"권혜은","s":"3-5","r":"학생생활부장","e":"305","d":"509-1044","m":"010-2578-1328","c":"g3"},{"n":"조주희","s":"3-6","r":"3학년부장","e":"306","d":"509-1045","m":"010-2344-3815","c":"g3"},{"n":"김신형","s":"3-7","r":"상한제","e":"307","d":"509-1046","m":"010-2582-8047","c":"g3"},{"n":"김주나","s":"3-8","r":"정보보안","e":"308","d":"509-1081","m":"010-8819-6569","c":"g3"},{"n":"허영애","s":"3-9","r":"NEIS","e":"309","d":"509-1084","m":"010-8815-7946","c":"g3"},{"n":"김성희","s":"전담(창영)","r":"영어교육","e":"370","d":"509-1059","m":"010-9557-9394","c":"g3"},{"n":"3연구실","s":"3학년 협의회","r":"","e":"370","d":"509-1059","m":"","c":"g3"},{"n":"강혜정","s":"4-1","r":"보결2","e":"401","d":"509-1048","m":"010-6733-2239","c":"g4"},{"n":"홍윤실","s":"4-2","r":"4학년 업무지원","e":"402","d":"509-1049","m":"010-9217-0545","c":"g4"},{"n":"김진아","s":"4-3","r":"4학년부장","e":"403","d":"509-1050","m":"010-6428-1357","c":"g4"},{"n":"도수진","s":"4-4","r":"학교생활기록부","e":"404","d":"509-1051","m":"010-4802-8472","c":"g4"},{"n":"신혜정","s":"4-5","r":"교육홍보","e":"405","d":"509-1052","m":"010-9733-9397","c":"g4"},{"n":"이유진","s":"4-6","r":"정보교육1","e":"406","d":"509-1053","m":"010-5572-9785","c":"g4"},{"n":"신수민","s":"4-7","r":"학교폭력1","e":"407","d":"509-1047","m":"010-7209-5562","c":"g4"},{"n":"신현희","s":"4-8","r":"기초학력1","e":"408","d":"509-1062","m":"010-9597-0521","c":"g4"},{"n":"최태순","s":"4-9","r":"생태환경교육","e":"409","d":"509-1070","m":"010-9556-7537","c":"g4"},{"n":"유미형","s":"4-10","r":"교무업무지원","e":"410","d":"510-7798","m":"010-3707-5792","c":"g4"},{"n":"김가민","s":"전담(도영)","r":"기초학력2","e":"470","d":"509-1083","m":"010-9288-0436","c":"g4"},{"n":"4연구실","s":"4학년 협의회","r":"","e":"470","d":"509-1083","m":"","c":"g4"},{"n":"김소연","s":"5-1","r":"안전교육","e":"501","d":"509-1055","m":"010-3376-9291","c":"g5"},{"n":"강은구","s":"5-2","r":"5학년부장","e":"502","d":"509-1056","m":"010-8485-1891","c":"g5"},{"n":"이윤미","s":"5-3","r":"교내장학","e":"503","d":"509-1057","m":"010-3308-5448","c":"g5"},{"n":"이수경","s":"5-4","r":"방송1","e":"504","d":"509-1058","m":"010-4141-9572","c":"g5"},{"n":"김정미","s":"5-5","r":"학부모교육","e":"505","d":"509-1060","m":"010-8958-3164","c":"g5"},{"n":"김보윤","s":"5-6","r":"학교폭력3","e":"506","d":"509-1061","m":"010-4490-4430","c":"g5"},{"n":"김태연","s":"5-7","r":"학교혁신","e":"507","d":"510-7796","m":"010-3090-4126","c":"g5"},{"n":"김영표","s":"5-8","r":"안전교육부장","e":"508","d":"670-1719","m":"010-5283-8918","c":"g5"},{"n":"이성하","s":"5-9","r":"문화체육부장","e":"509","d":"456-6139","m":"010-8712-6820","c":"g5"},{"n":"윤미화","s":"5-10","r":"교원연수","e":"510","d":"509-1071","m":"010-3687-0986","c":"g5"},{"n":"박근영","s":"5-11","r":"5학년 업무지원","e":"511","d":"510-7795","m":"010-7135-8716","c":"g5"},{"n":"고주분","s":"전담(과)","r":"문예행사","e":"570","d":"509-1087","m":"010-3365-9939","c":"g5"},{"n":"5연구실","s":"5학년 협의회","r":"","e":"570","d":"509-1087","m":"","c":"g5"},{"n":"조아라","s":"6-1","r":"정보기기","e":"601","d":"509-1064","m":"010-8317-8284","c":"g6"},{"n":"박보미","s":"6-2","r":"6학년 업무지원","e":"602","d":"509-1065","m":"010-9116-4552","c":"g6"},{"n":"이지우","s":"6-3","r":"학생자치","e":"603","d":"509-1066","m":"010-2400-0842","c":"g6"},{"n":"조혜영","s":"6-4","r":"스포츠클럽","e":"604","d":"509-1067","m":"010-7935-8740","c":"g6"},{"n":"박선영","s":"6-5","r":"영재교육","e":"605","d":"509-1068","m":"010-2928-3977","c":"g6"},{"n":"이임주","s":"6-6","r":"6학년부장","e":"606","d":"509-1069","m":"010-6637-4717","c":"g6"},{"n":"최성욱","s":"6-7","r":"체육교육","e":"607","d":"455-8683","m":"010-4655-0294","c":"g6"},{"n":"박영숙","s":"6-8","r":"보결1","e":"608","d":"509-1078","m":"010-5575-2966","c":"g6"},{"n":"정종아","s":"6-9","r":"재난안전","e":"609","d":"509-1063","m":"010-6743-2300","c":"g6"},{"n":"김현경","s":"6-10","r":"세계시민교육1","e":"610","d":"509-1039","m":"010-7474-1121","c":"g6"},{"n":"박경숙","s":"전담(도과)","r":"","e":"670","d":"770-9470","m":"010-9801-3758","c":"g6"},{"n":"6연구실","s":"6학년 협의회","r":"","e":"670","d":"770-9470","m":"","c":"g6"},{"n":"백성호","s":"학습도움반1","r":"특수교사·특수교육부장","e":"120","d":"509-1089","m":"010-7232-1668","c":"special"},{"n":"순선자","s":"학습도움반1","r":"특수교육실무사","e":"124","d":"509-1079","m":"010-8281-8145","c":"special"},{"n":"강채원","s":"학습도움반2","r":"특수교사","e":"121","d":"455-8678","m":"010-4279-1319","c":"special"},{"n":"박나연","s":"학습도움반3","r":"특수교사","e":"122","d":"455-8682","m":"010-7291-2897","c":"special"},{"n":"오정인","s":"학습도움반3","r":"특수교사","e":"126","d":"509-1002","m":"010-4009-3549","c":"special"},{"n":"임언미","s":"학습도움반4","r":"특수교사","e":"123","d":"455-8684","m":"010-7925-5663","c":"special"},{"n":"김영희","s":"학습도움반4","r":"특수교육실무사","e":"125","d":"456-6137","m":"010-2235-5851","c":"special"},{"n":"장주경","s":"보건실","r":"보건교사","e":"119","d":"509-1009","m":"010-4601-6029","c":"special"},{"n":"박은숙","s":"보건실","r":"보건교사","e":"129","d":"455-8679","m":"010-2735-4364","c":"special"},{"n":"최은아","s":"전담교사실","r":"체육교구","e":"560","d":"456-6134","m":"010-8912-1758","c":"special"},{"n":"김지은","s":"전담교사실","r":"예술교육","e":"564","d":"520-6626","m":"010-9630-5059","c":"special"},{"n":"권정수","s":"전담교사실","r":"학교폭력예방교육","e":"","d":"","m":"010-5589-3457","c":"special"},{"n":"김유민","s":"전담교사실","r":"평가/교원역량","e":"562","d":"456-6132","m":"010-4377-7527","c":"special"},{"n":"강영희","s":"전담교사실","r":"과학교육·대회","e":"","d":"","m":"010-2538-6362","c":"special"},{"n":"이지은","s":"전담교사실","r":"기초학력2","e":"563","d":"456-6135","m":"010-4552-0520","c":"special"},{"n":"서향원","s":"병설유치원","r":"원감","e":"700","d":"509-1091","m":"010-3320-4104","c":"kinder"},{"n":"김혜경","s":"병설유치원","r":"교무·아름반(만4세)","e":"707","d":"509-1098","m":"010-9948-8041","c":"kinder"},{"n":"김다은","s":"병설유치원","r":"나무반(만4세)","e":"704","d":"509-1095","m":"010-2288-8061","c":"kinder"},{"n":"박진주","s":"병설유치원","r":"나무반 방과후","e":"704","d":"509-1095","m":"010-6333-8658","c":"kinder"},{"n":"신유림","s":"병설유치원","r":"맑은샘반(만3세)·연구부장","e":"701","d":"509-1092","m":"010-4946-8440","c":"kinder"},{"n":"양경진","s":"병설유치원","r":"하늘반(만5세)","e":"706","d":"509-1097","m":"010-2717-0887","c":"kinder"},{"n":"김정화","s":"병설유치원","r":"푸른반(만5세)","e":"708","d":"509-1099","m":"010-7272-4222","c":"kinder"},{"n":"최인경","s":"병설유치원","r":"하늘반 방과후","e":"708","d":"509-1099","m":"010-3897-4638","c":"kinder"},{"n":"서리라","s":"병설유치원","r":"맑은샘반 방과후","e":"703","d":"509-1094","m":"010-4036-1169","c":"kinder"},{"n":"조주영","s":"병설유치원","r":"푸른반 방과후","e":"702","d":"509-1093","m":"010-9043-3811","c":"kinder"},{"n":"강수영","s":"병설유치원","r":"아름반 방과후","e":"705","d":"509-1096","m":"010-5705-7343","c":"kinder"},{"n":"조윤옥","s":"병설유치원","r":"교육실무사","e":"","d":"","m":"010-2899-7735","c":"kinder"},{"n":"탁명이","s":"병설유치원","r":"교육실무사","e":"","d":"","m":"010-9590-3220","c":"kinder"},{"n":"지희경","s":"병설유치원","r":"교육실무사","e":"","d":"","m":"010-2033-4833","c":"kinder"},{"n":"푸른반교실","s":"병설유치원","r":"","e":"711","d":"670-1711","m":"","c":"kinder"},{"n":"하늘반교실","s":"병설유치원","r":"","e":"712","d":"670-1712","m":"","c":"kinder"},{"n":"아름반교실","s":"병설유치원","r":"","e":"713","d":"670-1713","m":"","c":"kinder"},{"n":"나무반교실","s":"병설유치원","r":"","e":"714","d":"670-1714","m":"","c":"kinder"},{"n":"맑은샘반교실","s":"병설유치원","r":"","e":"715","d":"670-1715","m":"","c":"kinder"},{"n":"유치원 FAX","s":"병설유치원","r":"유치원 팩스","e":"","d":"509-1090","m":"","c":"kinder"},{"n":"김미숙","s":"돌봄교실(가온반)","r":"돌봄전담사","e":"130","d":"509-1029","m":"010-4880-3655","c":"etc"},{"n":"박경미","s":"돌봄교실(누리반)","r":"돌봄전담사","e":"131","d":"509-1019","m":"010-8310-8723","c":"etc"},{"n":"김혜숙","s":"돌봄교실(다솜반)","r":"돌봄전담사","e":"132","d":"509-1018","m":"010-9821-0689","c":"etc"},{"n":"정현숙","s":"돌봄교실(꿈아띠반)","r":"돌봄전담사","e":"133","d":"509-1086","m":"010-3439-7005","c":"etc"},{"n":"이호희","s":"돌봄교실(늘품꿈터1)","r":"돌봄전담사","e":"134","d":"510-7793","m":"","c":"etc"},{"n":"이선하","s":"돌봄교실(늘품꿈터2)","r":"돌봄전담사","e":"561","d":"456-6131","m":"","c":"etc"},{"n":"김미소","s":"방과후코디실","r":"방과후코디(3층·강당동)","e":"514","d":"509-1085","m":"","c":"etc"},{"n":"박윤주","s":"급식실","r":"영양교사","e":"215","d":"509-1028","m":"010-5458-0067","c":"etc"},{"n":"김유미","s":"급식실","r":"영양사","e":"216","d":"670-1716","m":"010-6411-4201","c":"etc"},{"n":"하정옥","s":"조리실","r":"조리실무사","e":"217","d":"455-8675","m":"010-5099-6382","c":"etc"},{"n":"유지원","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-2275-8000","c":"etc"},{"n":"이영조","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-4717-6734","c":"etc"},{"n":"김숙인","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-8873-1386","c":"etc"},{"n":"한상애","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-7457-1231","c":"etc"},{"n":"최윤미","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-8763-3620","c":"etc"},{"n":"이상진","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-8800-6897","c":"etc"},{"n":"곽정혜","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-5110-5769","c":"etc"},{"n":"이은주","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-2112-0510","c":"etc"},{"n":"김은정","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-3168-3907","c":"etc"},{"n":"신민재","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-3650-2974","c":"etc"},{"n":"윤미영","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-6628-0627","c":"etc"},{"n":"이진","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-2752-7561","c":"etc"},{"n":"김형미","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-4482-3827","c":"etc"},{"n":"한영주","s":"조리실","r":"조리실무사","e":"","d":"","m":"010-5061-1803","c":"etc"},{"n":"조리실","s":"조리실","r":"조리실무사 휴게실","e":"217","d":"455-8675","m":"","c":"etc"},{"n":"시청각실","s":"","r":"","e":"293","d":"455-8677","m":"","c":"etc"},{"n":"다목적실1","s":"","r":"","e":"381","d":"520-6625","m":"","c":"etc"},{"n":"다목적실2","s":"","r":"","e":"380","d":"520-6624","m":"","c":"etc"},{"n":"당직기사실","s":"","r":"숙직실","e":"116","d":"509-1017","m":"","c":"etc"},{"n":"컴퓨터실","s":"","r":"","e":"291","d":"510-7794","m":"","c":"etc"},{"n":"5·6영어실","s":"","r":"","e":"135","d":"509-1080","m":"","c":"etc"},{"n":"6영어실","s":"","r":"","e":"516","d":"509-1010","m":"","c":"etc"},{"n":"방송실","s":"","r":"","e":"220","d":"509-1073","m":"","c":"etc"},{"n":"과학실1","s":"","r":"","e":"321","d":"509-1076","m":"","c":"etc"},{"n":"과학실2","s":"","r":"","e":"322","d":"509-1077","m":"","c":"etc"},{"n":"다온누리실","s":"","r":"","e":"312","d":"670-1710","m":"","c":"etc"},{"n":"학교운영위원회실","s":"","r":"","e":"218","d":"520-6620","m":"","c":"etc"},{"n":"민원전담실","s":"","r":"","e":"230","d":"520-6621","m":"","c":"etc"},{"n":"3층 상담실","s":"","r":"","e":"330","d":"520-6622","m":"","c":"etc"},{"n":"5층 상담실","s":"","r":"","e":"530","d":"520-6623","m":"","c":"etc"},{"n":"늘봄교실1","s":"","r":"","e":"240","d":"509-1008","m":"","c":"etc"},{"n":"늘봄교실2","s":"","r":"","e":"340","d":"456-6138","m":"","c":"etc"},{"n":"늘봄교실3","s":"","r":"","e":"440","d":"670-1717","m":"","c":"etc"},{"n":"늘봄교실4","s":"","r":"","e":"441","d":"456-6130","m":"","c":"etc"},{"n":"장수진","s":"","r":"휴직 등","e":"","d":"","m":"010-6327-6062","c":"leave"},{"n":"윤세린","s":"","r":"휴직 등","e":"","d":"","m":"010-8478-6619","c":"leave"},{"n":"이주희","s":"","r":"휴직 등","e":"","d":"","m":"010-3222-6800","c":"leave"},{"n":"강현주","s":"","r":"휴직 등(2-7 원담임)","e":"","d":"","m":"010-9620-3522","c":"leave"},{"n":"이지현","s":"","r":"휴직 등","e":"","d":"","m":"010-5340-1267","c":"leave"},{"n":"이소완","s":"","r":"휴직 등","e":"","d":"","m":"010-4699-9843","c":"leave"},{"n":"윤제영","s":"","r":"휴직 등(1-8 원담임)","e":"","d":"","m":"010-6356-4230","c":"leave"},{"n":"김예지","s":"","r":"휴직 등","e":"","d":"","m":"010-9653-2131","c":"leave"}]};
 const MSC_CATS = [
   { id: "all", label: "전체" },
   { id: "admin", label: "교장·교감·행정" },
@@ -3446,28 +3537,11 @@ const MSC_CATS = [
   { id: "leave", label: "휴직·기타" }
 ];
 
-let mscData = null;
-let mscKey = null;
 let mscCat = "all";
 let mscQuery = "";
-let mscErr = "";
-let mscBusy = false;
-let mscRestoreTried = false;
 
 const msContactsSec = document.getElementById("msContactsSec");
 
-function mscB64Bytes(b64) {
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-function mscBytesB64(buf) {
-  const b = new Uint8Array(buf);
-  let s = "";
-  for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
-  return btoa(s);
-}
 function mscDigits(s) {
   return String(s == null ? "" : s).replace(/[^0-9]/g, "");
 }
@@ -3481,112 +3555,9 @@ function mscTel(v) {
   if (d.length === 7) return "tel:032-" + d.slice(0, 3) + "-" + d.slice(3);
   return "tel:" + d;
 }
-function mscFp() { return String(MSC_ENC.ct || "").slice(0, 24); }
-function mscCanCrypto() { return !!(window.crypto && window.crypto.subtle && window.isSecureContext !== false); }
-
-async function mscDeriveKey(pw) {
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: mscB64Bytes(MSC_ENC.salt), iterations: MSC_ENC.iter, hash: "SHA-256" },
-    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
-  );
-}
-async function mscOpenWith(key) {
-  const buf = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv: mscB64Bytes(MSC_ENC.iv), additionalData: new TextEncoder().encode(MSC_AAD) },
-    key, mscB64Bytes(MSC_ENC.ct)
-  );
-  return JSON.parse(new TextDecoder().decode(buf));
-}
-
-async function mscTryUnlock(pw) {
-  if (mscBusy) return;
-  if (!mscCanCrypto()) {
-    mscErr = "이 브라우저에서는 열 수 없어요. https 주소로 다시 열어 주세요.";
-    mscPaintLock();
-    return;
-  }
-  if (!/^[0-9]{4}$/.test(pw)) {
-    mscErr = "4자리 숫자를 입력해 주세요.";
-    mscPaintLock();
-    return;
-  }
-  mscBusy = true;
-  mscErr = "";
-  try {
-    const key = await mscDeriveKey(pw);
-    const data = await mscOpenWith(key);
-    mscKey = key;
-    mscData = data;
-    try {
-      const raw = await crypto.subtle.exportKey("raw", key);
-      localStorage.setItem(MSC_LS_KEY, JSON.stringify({ k: mscBytesB64(raw), f: mscFp() }));
-    } catch (e) { /* 저장 실패해도 이번 세션은 열린 상태 유지 */ }
-    mscBusy = false;
-    renderMsContacts();
-    return;
-  } catch (e) {
-    mscErr = "비밀번호가 맞지 않아요. 다시 입력해 주세요.";
-  }
-  mscBusy = false;
-  mscPaintLock();
-  const box = msContactsSec.querySelector(".msc-lockbox");
-  if (box) {
-    box.classList.add("shake");
-    setTimeout(() => box.classList.remove("shake"), 420);
-  }
-  const pin = document.getElementById("mscPin");
-  if (pin) {
-    pin.value = "";
-    try { pin.focus({ preventScroll: true }); } catch (err) { pin.focus(); }
-  }
-}
-
-async function mscRestore() {
-  try {
-    const raw = localStorage.getItem(MSC_LS_KEY);
-    if (!raw) return;
-    const o = JSON.parse(raw);
-    if (!o || !o.k || o.f !== mscFp()) {
-      localStorage.removeItem(MSC_LS_KEY);
-      return;
-    }
-    const key = await crypto.subtle.importKey("raw", mscB64Bytes(o.k), { name: "AES-GCM" }, true, ["decrypt"]);
-    const data = await mscOpenWith(key);
-    mscKey = key;
-    mscData = data;
-  } catch (e) {
-    try { localStorage.removeItem(MSC_LS_KEY); } catch (err) {}
-  }
-}
-
-function mscLockHTML() {
-  const noCrypto = mscCanCrypto() ? "" : '<div class="msc-pinerr">이 브라우저에서는 열 수 없어요. https 주소로 다시 열어 주세요.</div>';
-  return '<div class="msc-card">' +
-    '<div class="msc-lockbox">' +
-      '<div class="msc-lockicon">🔒</div>' +
-      '<h2 class="msc-lockttl">연락처 잠금</h2>' +
-      '<p class="msc-locksub">교직원·교실 연락처는 암호화되어 있어요.<br>4자리 비밀번호를 입력하면 열립니다.</p>' +
-      '<div class="msc-pinrow">' +
-        '<input id="mscPin" class="msc-pin" type="password" inputmode="numeric" autocomplete="off" ' +
-          'maxlength="4" placeholder="비밀번호 4자리" aria-label="연락처 비밀번호 4자리">' +
-        '<button type="button" class="msc-pinbtn" id="mscUnlockBtn">잠금 해제</button>' +
-      '</div>' +
-      '<div class="msc-pinerr" id="mscPinErr" role="alert">' + msEsc(mscErr) + '</div>' +
-      noCrypto +
-    '</div>' +
-  '</div>';
-}
-
-function mscPaintLock() {
-  if (mscData) return;
-  msContactsSec.innerHTML = mscLockHTML();
-  const pin = document.getElementById("mscPin");
-  if (pin) setTimeout(() => { try { pin.focus({ preventScroll: true }); } catch (e) {} }, 60);
-}
 
 function mscUnlockedHTML() {
-  const sum = (mscData.summary || []).map(s =>
+  const sum = (MSC_DATA.summary || []).map(s =>
     '<a href="' + mscTel(s.tel) + '">' + msEsc(s.k) + ' <b>' + msEsc(s.tel) + '</b></a>'
   ).join("");
   const pills = MSC_CATS.map(c =>
@@ -3595,7 +3566,7 @@ function mscUnlockedHTML() {
   ).join("");
   return '<div class="msc-card">' +
     '<div class="msc-head"><h2 class="msc-title">연락처</h2>' +
-      '<span class="msc-badge">' + mscData.entries.length + '건</span></div>' +
+      '<span class="msc-badge">' + MSC_DATA.entries.length + '건</span></div>' +
     '<div class="msc-sumline">' + sum + '</div>' +
     '<div class="msc-srow">' +
       '<div class="msc-sfield">' +
@@ -3608,15 +3579,13 @@ function mscUnlockedHTML() {
     '<div class="msc-pills" role="group" aria-label="분류 선택">' + pills + '</div>' +
     '<div class="msc-count" id="mscCount"></div>' +
     '<div class="msc-list" id="mscList"></div>' +
-    '<button type="button" class="msc-locknow" id="mscLock">🔒 다시 잠그기</button>' +
-    '<p class="msc-foot">출처: ' + msEsc(mscData.src) + '</p>' +
+    '<p class="msc-foot">출처: ' + msEsc(MSC_DATA.src) + '</p>' +
   '</div>';
 }
 
 function mscFiltered() {
-  if (!mscData) return [];
   const q = mscQuery.trim();
-  const base = mscCat === "all" ? mscData.entries.slice() : mscData.entries.filter(x => x.c === mscCat);
+  const base = mscCat === "all" ? MSC_DATA.entries.slice() : MSC_DATA.entries.filter(x => x.c === mscCat);
   if (!q) return base;
   const qn = mscNorm(q);
   const qd = mscDigits(q);
@@ -3673,9 +3642,9 @@ function mscCardHTML(x) {
 function mscPaintList() {
   const list = document.getElementById("mscList");
   const cnt = document.getElementById("mscCount");
-  if (!list || !mscData) return;
+  if (!list) return;
   const rows = mscFiltered();
-  const total = mscData.entries.length;
+  const total = MSC_DATA.entries.length;
   const q = mscQuery.trim();
   const filtered = mscCat !== "all" || q;
   if (cnt) {
@@ -3692,20 +3661,8 @@ function mscPaintList() {
 }
 
 function renderMsContacts() {
-  if (mscData) {
-    msContactsSec.innerHTML = mscUnlockedHTML();
-    mscPaintList();
-    return;
-  }
-  msContactsSec.innerHTML = mscLockHTML();
-  const pin = document.getElementById("mscPin");
-  if (pin) setTimeout(() => { try { pin.focus({ preventScroll: true }); } catch (e) {} }, 80);
-  if (!mscRestoreTried) {
-    mscRestoreTried = true;
-    mscRestore().then(() => {
-      if (mscData && msSub === "contacts") renderMsContacts();
-    });
-  }
+  msContactsSec.innerHTML = mscUnlockedHTML();
+  mscPaintList();
 }
 
 msContactsSec.addEventListener("click", e => {
@@ -3741,22 +3698,6 @@ msContactsSec.addEventListener("click", e => {
     mscPaintList();
     return;
   }
-  if (e.target.closest("#mscUnlockBtn")) {
-    const pin = document.getElementById("mscPin");
-    mscTryUnlock(pin ? pin.value.trim() : "");
-    return;
-  }
-  if (e.target.closest("#mscLock")) {
-    mscData = null;
-    mscKey = null;
-    mscErr = "";
-    mscCat = "all";
-    mscQuery = "";
-    mscRestoreTried = true;
-    try { localStorage.removeItem(MSC_LS_KEY); } catch (err) {}
-    renderMsContacts();
-    showToast("연락처를 다시 잠갔어요");
-  }
 });
 
 msContactsSec.addEventListener("input", e => {
@@ -3766,23 +3707,12 @@ msContactsSec.addEventListener("input", e => {
     const clr = document.getElementById("mscClear");
     if (clr) clr.classList.toggle("on", !!mscQuery.trim());
     mscPaintList();
-  } else if (e.target.id === "mscPin") {
-    const v = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
-    if (v !== e.target.value) e.target.value = v;
-    if (mscErr) {
-      mscErr = "";
-      const er = document.getElementById("mscPinErr");
-      if (er) er.textContent = "";
-    }
   }
 });
 
 msContactsSec.addEventListener("keydown", e => {
   if (e.key !== "Enter" || !e.target) return;
-  if (e.target.id === "mscPin") {
-    e.preventDefault();
-    mscTryUnlock(e.target.value);
-  } else if (e.target.id === "mscSearch") {
+  if (e.target.id === "mscSearch") {
     e.preventDefault();
     mscQuery = e.target.value;
     try { e.target.blur(); } catch (err) {}
@@ -4102,6 +4032,134 @@ window.addEventListener("resize", () => {
   msApply();
 });
 
+/* ===== 현황 · 도움1반 2학기 개별화교육계획 (v1.8) — 이름 버튼을 누르면 아래 카드로 표시 ===== */
+const IEP_STUDENTS = {"강태현":{"반":"3-4","성별":"남","생년월일":"2017-02-22","주소":"인천광역시 연수구 랜드마크로 160,113동 601호","보호자":{"이름":"조은숙","관계":"모","연락처":"010-3474-6601"},"장애유형":"의사소통장애 (언어장애, 경증)","진단":["뇌전증(협의록 어머니 의견에 기재)"],"복용약":[],"특수수업":"국어(5교시)","통합지원":["통합학급 수업 지원: 일 1시간, 통합학급 요청 시","현장학습 시 활동 보조"],"특성":["기본 과제는 스스로 해결하려 하나 주의집중이 짧고 문장제와 서술형을 어려워함. 말로 먼저 표현한 뒤 쓰게 하기","일정을 미리 알리고 선택지를 주면 지시를 잘 따름. 또래와 상호작용할 때 도움 필요","강도 높은 운동 때는 상태를 살피며 쉬게 하고, 급하게 먹지 않도록 지도"],"국어":{"여부":true,"과정":"3-2","비고":"","장기목표":["말의 차례를 지키며 대화할 수 있다.","자신의 생각이나 느낌, 경험을 바르게 말하고 문장으로 쓸 수 있다.","글을 읽고 다른 사람의 마음을 짐작할 수 있다.","글에서 중요한 내용을 찾을 수 있다.","고운 말을 사용하여 친구들과 이야기할 수 있다."],"월별":[{"월":8,"단원":"경험과 관련지으며 이해해요","단기목표":"중요한 내용을 간추리며 듣는 방법 알기","내용":["경험을 떠올리며 시 읽기","경험을 떠올리며 이야기 감상하기","중요한 내용을 간추리며 듣기","영상을 보고 중요한 내용 간추리기","이야기를 듣고 글로 정리하기"]},{"월":9,"단원":"유창하게 읽고 발표해요","단기목표":"유창하게 글을 읽을 수 있는지 점검하기","내용":["글을 유창하게 읽을 수 있는지 점검하기","분위기를 살려 유창하게 읽는 방법 알기","장면을 떠올리며 유창하게 글 읽기","글과 그림을 활용하여 설명하는 방법 알기"]},{"월":9,"단원":"유창하게 읽고 발표해요","단기목표":"글과 그림을 활용하여 설명하는 방법 알기","내용":["글의 내용을 파악하며 소리 내어 읽기(1)","글의 내용을 파악하며 소리 내어 읽기(2)","이야기를 실감 나게 읽기(1)","이야기를 실감 나게 읽기(2)"]},{"월":10,"단원":"정확하게 글을 써요","단기목표":"자료의 출처를 확인하며 글 읽기","내용":["글에 제시된 자료의 출처 확인하기","출처를 확인하며 읽으면 좋은 점 알기","자료의 출처를 확인하며 글 읽기","어어 주는 말의 쓰임 알기"]},{"월":10,"단원":"정확하게 글을 써요","단기목표":"작품에 대한 재미나 감동을 다양하게 표현하기","내용":["순서를 설명하는 글을 쓰는 방법 알기","방법을 설명하는 글을 쓰는 방법 알기","일상생활에서 순서를 설명하는 글 쓰기","일상생활에서 방법을 설명하는 글 쓰기","배운 내용 실천하기"]},{"월":11,"단원":"서로 존중하며 대화해요","단기목표":"높임 표현을 사용하는 상황 알기","내용":["높임 표현을 사용하는 상황 알기","높임 표현을 바르게 사용하는 방법 알기","높임 표현을 바르게 사용하여 대화하기","대화 예절의 중요성 알기"]},{"월":11,"단원":"서로 존중하며 대화해요","단기목표":"높임 표현을 바르게 사용하는 방법 알기","내용":["상황에 알맞은 대화 예절 알기","상황에 알맞은 대화 예절을 지키기(1)","상황에 알맞은 대화 예절을 지키기(2)","배운 내용 실천하기"]},{"월":12,"단원":"사전으로 여는 세상","단기목표":"기준에 따라 낱말을 분류하기","내용":["낱말의 종류 알기","형태가 바뀌는 낱말 알기","기준에 따라 낱말 분류하기","국어사전에서 낱말을 찾는 방법 알기","국어사전을 활용하며 글 읽기"]}]},"수학":{"여부":false,"과정":"","비고":"원문에 수학 개별화교육계획 없음. 특수학급 이수 과목은 국어이며 그 외 시간은 통합학급에서 수업","장기목표":[],"월별":[]}},"김이안":{"반":"4-10","성별":"남","생년월일":"2016-11-14","주소":"인천 연수구 랜드마크로 68, 102동 506호","보호자":{"이름":"최윤미","관계":"모","연락처":"010-5005-3363"},"장애유형":"지적장애(중증)","진단":[],"복용약":[{"약명":"리스페달","용량":"아침 0.5mg, 자기 전 1mg","처방기관":"해솔정신과의원"}],"특수수업":"국어·수학(3,4교시)","통합지원":["1,2,5교시 통합학급 수업 실무사 지원","급식 지원","현장학습 및 학교 행사 지원"],"특성":["체육, 춤, 스티커 붙이기, 구슬 꿰기를 좋아하고 정리하기와 줄 서서 이동하기가 가능함","착석과 집중 시간이 짧고 학습 거부가 강함. 긍정적 설명과 격려를 반복하며 참여 시간을 조금씩 늘리기","말을 알아듣는 것에 비해 표현이 부족함. 되는 것과 안 되는 것은 일관되게 안내하기"],"국어":{"여부":true,"과정":"1-2","비고":"","장기목표":["말소리와 생활 주변의 소리를 듣고 구별한다.","소리와 말소리에 의미가 있음을 알고, 들리는 소리에 적절히 반응한다.","여러 가지 모양 중에서 같은 그림, 모양, 자모음 글자, 단어를 찾는다.","다양한 도구를 사용하여 여러 가지 선과 모양을 그린다."],"월별":[{"월":8,"단원":"기분을 말해요","단기목표":"글에서 흉내 내는 말 알아보기","내용":["흉내 내는 말 알기","흉내 내는 말을 넣어 문장 만들기","기분을 나타내는 말 하기","듣는 사람을 생각하며 자신의 기분 말하기","배운 내용 실천하기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"받침에 주의하며 문장 쓰기","내용":["글자의 짜임 알기","받침에 주의하며 문장 쓰기","받침이 있는 낱말에 주의하며 글 읽기","글쓴이가 하고 싶은 말 찾기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"글과 그림을 활용하여 설명하는 방법 알기","내용":["글의 내용을 파악하며 소리 내어 읽기(1)","글의 내용을 파악하며 소리 내어 읽기(2)","이야기를 실감 나게 읽기(1)","이야기를 실감 나게 읽기(2)"]},{"월":10,"단원":"그림일기를 써요","단기목표":"자신의 경험을 바른 자세로 발표하기","내용":["여러 사람 앞에서 발표하는 자세 알아보기","기억에 남는 일을 문장으로 말하기","그림일기를 쓰는 방법 알기","경험한 일을 그림일기로 쓰기"]},{"월":10,"단원":"그림일기를 써요","단기목표":"높임 표현을 사용하는 상황 알기","내용":["높임 표현을 사용하는 상황 알기","높임 표현을 바르게 사용하는 방법 알기","높임 표현을 바르게 사용하여 대화하기","대화 예절의 중요성 알기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"이야기를 읽고 일의 순서 정리하기","내용":["누가 무엇을 했는지 생각하며 이야기 듣기","이야기를 읽고 일이 일어난 차례 정리하기","만화 영화를 보고, 있었던 일 정리하기","감동적인 장면에 대해 이야기 나누기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"높임 표현을 바르게 사용하는 방법 알기","내용":["상황에 알맞은 대화 예절 알기","상황에 알맞은 대화 예절을 지키기(1)","상황에 알맞은 대화 예절을 지키기(2)","배운 내용 실천하기"]},{"월":12,"단원":"생각을 키워요","단기목표":"한글과 책에 관심 가지기","내용":["한글을 소중히 여기기","글자에 관심 가지기","책에 흥미 가지기","글을 읽고 생각이나 느낌 나누기","생각을 문장으로 나타내기"]}]},"수학":{"여부":true,"과정":"1-1","비고":"","장기목표":["10까지의 수를 세고 숫자로 나타낼 수 있다.","10까지의 수 비교를 할 수 있다.","크기와 길이를 비교할 수 있다.","시간의 흐름을 알고, 아침/점심/저녁에 하는 일을 말할 수 있다."],"월별":[{"월":8,"단원":"수학을 만나요","단기목표":"수학 놀이를 통해 수학 수업에 흥미를 가지기","내용":["수학 준비물을 활용하여 창의적인 놀이하기","같은 카드 찾기 놀이하기","친구의 모습에서 같은 점을 찾기","친구의 모습에서 다른 점을 찾기","연결 모형으로 모양 만들기","연결 모형으로 만든 모양에서 같은 점 찾기","연결 모형으로 만든 모양에서 다른 점 찾기"]},{"월":9,"단원":"9까지의 수","단기목표":"1부터 5까지의 수 개념을 이해하기","내용":["수 세기를 통해 수 개념 알기","사물의 수를 세어 읽고 수로 나타내기","내 물건의 수를 세어 보기"]},{"월":9,"단원":"9까지의 수","단기목표":"6부터 9까지의 수 개념을 이해하기","내용":["수 세기를 통해 수 개념 알기","수를 정해 연결 모형으로 나타내기","손뼉 치기 놀이를 통해 수 익히기"]},{"월":9,"단원":"9까지의 수","단기목표":"몇째인지 순서를 알아보기","내용":["몇째인지 순서를 알아보기","왼쪽,오른쪽에서 몇째인지 순서를 말해보기"]},{"월":9,"단원":"9까지의 수","단기목표":"1만큼 더 큰 수와 1만큼 더 작은 수를 이해하기","내용":["친구와 딱지치기하는 상황에서 큰 수 알기","연결 모형으로 1만큼 작은 수 알기","수 알아맞히기 놀이를 통해 수 익히기"]},{"월":10,"단원":"9까지의 수","단기목표":"0을 알아보기","내용":["0의 필요성을 알기","0을 읽고 쓰기","하나 덜어 내기 놀이를 통해 0을 익히기"]},{"월":10,"단원":"9까지의 수","단기목표":"수의 크기를 비교하기","내용":["9까지의 두 수의 크기를 비교하기","색판 뒤집기 상황에서 비교하기","비교하기 놀이를 통해 크기 비교하기"]},{"월":11,"단원":"여러 가지 모양","단기목표":"여러 가지 모양 찾기","내용":["직육면체를 찾아 같은 모양끼리 모으기"]},{"월":11,"단원":"여러 가지 모양","단기목표":"여러 가지 모양 알기","내용":["원기둥 모양을 쌓아 보고 특징 말하기"]},{"월":11,"단원":"여러 가지 모양","단기목표":"여러 가지 모양 만들기","내용":["놀이터에서 원기둥 모양을 찾기"]},{"월":11,"단원":"여러 가지 모양","단기목표":"모양 찾기 놀이 하기","내용":["모양을 찾아 동그라미 표시하기"]},{"월":12,"단원":"덧셈과 뺄셈","단기목표":"모으기 알아보기","내용":["그림을 보고 모으기 하기","구체적 조작물을 이용하여 모으기 하기"]},{"월":12,"단원":"덧셈과 뺄셈","단기목표":"가르기 알아보기","내용":["그림을 보고 가르기 하기","구체적 조작물을 이용하여 가르기 하기"]},{"월":12,"단원":"덧셈과 뺄셈","단기목표":"덧셈을 해보기","내용":["덧셈식을 알아보기","덧셈식을 쓰고 읽기"]},{"월":12,"단원":"덧셈과 뺄셈","단기목표":"뺄셈을 해보기","내용":["뺄셈식을 알아보기","뺄셈식을 쓰고 읽기"]}]}},"남소율":{"반":"4-1","성별":"여","생년월일":"2016-10-05","주소":"인천 연수구 랜드마크로 68, 204동 2003호","보호자":{"이름":"조희영","관계":"모","연락처":"010-5660-9519"},"장애유형":"자폐성장애(중증)","진단":[],"복용약":[],"특수수업":"국어·수학(3,4교시)","통합지원":["일 2교시 통합학급 수업 시 실무사 지원(통합교과 시간 지원 희망)","급식 지원","현장학습 및 학교 행사 지원"],"특성":["글자, 숫자, 영어 읽기와 퍼즐, 스티커 활동을 좋아하고, 익숙한 단어는 받침이 있어도 읽고 씀","컨디션에 따라 참여도 차이가 크고, 불편하면 소리를 지르거나 흐느낄 수 있음","목소리가 작고 자발적 표현이 적음. 요구를 말로 표현하기, 친구에게 다가가는 방법, 골고루 먹기 지도"],"국어":{"여부":true,"과정":"1-2·2-1","비고":"","장기목표":["소리와 말소리에 의미가 있음을 알고, 들리는 소리에 적절히 반응할 수 있다.","받침이 있는 단어 및 문단을 쓸 수 있다.","그림을 보며 짧은 문장을 읽을 수 있다."],"월별":[{"월":8,"단원":"기분을 말해요","단기목표":"글에서 흉내 내는 말 알아보기","내용":["흉내 내는 말 알기","흉내 내는 말을 넣어 문장 만들기","기분을 나타내는 말 하기","듣는 사람을 생각하며 자신의 기분 말하기","배운 내용 실천하기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"받침에 주의하며 문장 쓰기","내용":["글자의 짜임 알기","받침에 주의하며 문장 쓰기","받침이 있는 낱말에 주의하며 글 읽기","글쓴이가 하고 싶은 말 찾기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"글과 그림을 활용하여 설명하는 방법 알기","내용":["글의 내용을 파악하며 소리 내어 읽기(1)","글의 내용을 파악하며 소리 내어 읽기(2)","이야기를 실감 나게 읽기(1)","이야기를 실감 나게 읽기(2)"]},{"월":10,"단원":"그림일기를 써요","단기목표":"자신의 경험을 바른 자세로 발표하기","내용":["여러 사람 앞에서 발표하는 자세 알아보기","기억에 남는 일을 문장으로 말하기","그림일기를 쓰는 방법 알기","경험한 일을 그림일기로 쓰기"]},{"월":10,"단원":"그림일기를 써요","단기목표":"높임 표현을 사용하는 상황 알기","내용":["높임 표현을 사용하는 상황 알기","높임 표현을 바르게 사용하는 방법 알기","높임 표현을 바르게 사용하여 대화하기","대화 예절의 중요성 알기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"이야기를 읽고 일의 순서 정리하기","내용":["누가 무엇을 했는지 생각하며 이야기 듣기","이야기를 읽고 일이 일어난 차례 정리하기","만화 영화를 보고, 있었던 일 정리하기","감동적인 장면에 대해 이야기 나누기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"높임 표현을 바르게 사용하는 방법 알기","내용":["상황에 알맞은 대화 예절 알기","상황에 알맞은 대화 예절을 지키기(1)","상황에 알맞은 대화 예절을 지키기(2)","배운 내용 실천하기"]},{"월":12,"단원":"생각을 키워요","단기목표":"한글과 책에 관심 가지기","내용":["한글을 소중히 여기기","글자에 관심 가지기","책에 흥미 가지기","글을 읽고 생각이나 느낌 나누기","생각을 문장으로 나타내기"]}]},"수학":{"여부":true,"과정":"1-2·2-1","비고":"","장기목표":["50까지의 수를 세고 숫자로 나타낼 수 있다.","50까지의 수 비교를 할 수 있다.","크기와 길이를 비교할 수 있다.","시간의 흐름을 알고, 아침/점심/저녁에 하는 일을 말할 수 있다."],"월별":[{"월":8,"단원":"100까지의 수","단기목표":"99까지의 수 알아보기","내용":["60, 70, 80, 90을 알아보기","99까지의 수를 알아보기","수를 넣어 이야기를 해 보기","수의 순서를 알아보기","수의 크기를 비교하기"]},{"월":9,"단원":"100까지의 수","단기목표":"짝수와 홀수 알아보기","내용":["짝수와 홀수 알아보기","100까지의 수 문제를 해결하기","그림에서 찾을 수 있는 수 이야기하기","숫자 가게 놀이하기"]},{"월":9,"단원":"덧셈과 뺄셈(1)","단기목표":"10이 되는 더하기 하기","내용":["세 수의 덧셈을 해 보기","세 수의 뺄셈을 해 보기","10이 되는 더하기를 해 보기","10에서 빼기를 해 보기"]},{"월":10,"단원":"모양과 시각","단기목표":"여러 가지 모양 만들기","내용":["네모, 세모, 동그라미 모양을 찾아보기","네모, 세모, 동그라미 모양을 알아보기","여러 가지 모양을 만들어 보기","네모, 세모, 동그라미 모양을 세어보기"]},{"월":10,"단원":"모양과 시각","단기목표":"몇 시 30분 알아보기","내용":["몇 시를 알아보기","몇 시 30분을 알아보기","모양 문제를 해결해 보기","시각 문제를 해결해 보기"]},{"월":11,"단원":"규칙 찾기","단기목표":"규칙을 만들어 보기","내용":["규칙을 찾아보기","규칙을 만들어 보기(1)","규칙을 만들어 보기(2)","수 배열에서 규칙을 찾아보기"]},{"월":11,"단원":"규칙 찾기","단기목표":"규칙을 여러 가지 방법으로 나타내기","내용":["수 배열표에서 규칙을 찾아보기","규칙을 여러 가지 방법으로 나타내기","규칙 찾기 문제를 해결해 보기","규칙 무늬를 꾸미기"]},{"월":12,"단원":"곱셈","단기목표":"몇의 몇 배를 알아보고 나타내기","내용":["여러 가지 방법으로 세어 보기","묶어 세어 보기","몇의 몇 배를 알아보기","몇의 몇 배로 나타내기","곱셈을 알아보기"]}]}},"제하윤":{"반":"4-7","성별":"여","생년월일":"2016-04-08","주소":"인천 연수구 랜드마크로 160, 106동 1604호","보호자":{"이름":"조현경","관계":"모","연락처":"010-9304-7297"},"장애유형":"자폐성·지적장애(중증)","진단":[],"복용약":[],"특수수업":"국어·수학(3,4교시)","통합지원":["통합학급 수업 지원(매일 1교시)","현장학습 및 필요와 요청에 따라 언제든지 지원 가능"],"특성":["규칙을 잘 지키고 발표와 1인 1역에 적극적이며, 맡은 과제를 끝까지 함","시각 자료와 모방을 활용하면 쉽게 배움. 익숙한 것을 좋아해 변화에 적응하기 어려워함","말보다 행동이 앞서므로 단어나 문장으로 요구하게 하기. 차례 기다리기, 친구 물건은 물어보고 만지기 지도"],"국어":{"여부":true,"과정":"1-2","비고":"","장기목표":["말소리와 생활 주변의 소리를 듣고 구별한다.","소리와 말소리에 의미가 있음을 알고, 들리는 소리에 적절히 반응한다.","여러 가지 모양 중에서 같은 그림, 모양, 자모음 글자, 단어를 찾는다.","다양한 도구를 사용하여 여러 가지 선과 모양을 그린다."],"월별":[{"월":8,"단원":"기분을 말해요","단기목표":"글에서 흉내 내는 말 알아보기","내용":["흉내 내는 말 알기","흉내 내는 말을 넣어 문장 만들기","기분을 나타내는 말 하기","듣는 사람을 생각하며 자신의 기분 말하기","배운 내용 실천하기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"받침에 주의하며 문장 쓰기","내용":["글자의 짜임 알기","받침에 주의하며 문장 쓰기","받침이 있는 낱말에 주의하며 글 읽기","글쓴이가 하고 싶은 말 찾기"]},{"월":9,"단원":"낱말을 정확하게 읽어요","단기목표":"글과 그림을 활용하여 설명하는 방법 알기","내용":["글의 내용을 파악하며 소리 내어 읽기(1)","글의 내용을 파악하며 소리 내어 읽기(2)","이야기를 실감 나게 읽기(1)","이야기를 실감 나게 읽기(2)"]},{"월":10,"단원":"그림일기를 써요","단기목표":"자신의 경험을 바른 자세로 발표하기","내용":["여러 사람 앞에서 발표하는 자세 알아보기","기억에 남는 일을 문장으로 말하기","그림일기를 쓰는 방법 알기","경험한 일을 그림일기로 쓰기"]},{"월":10,"단원":"그림일기를 써요","단기목표":"높임 표현을 사용하는 상황 알기","내용":["높임 표현을 사용하는 상황 알기","높임 표현을 바르게 사용하는 방법 알기","높임 표현을 바르게 사용하여 대화하기","대화 예절의 중요성 알기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"이야기를 읽고 일의 순서 정리하기","내용":["누가 무엇을 했는지 생각하며 이야기 듣기","이야기를 읽고 일이 일어난 차례 정리하기","만화 영화를 보고, 있었던 일 정리하기","감동적인 장면에 대해 이야기 나누기"]},{"월":11,"단원":"감동을 나누어요","단기목표":"높임 표현을 바르게 사용하는 방법 알기","내용":["상황에 알맞은 대화 예절 알기","상황에 알맞은 대화 예절을 지키기(1)","상황에 알맞은 대화 예절을 지키기(2)","배운 내용 실천하기"]},{"월":12,"단원":"생각을 키워요","단기목표":"한글과 책에 관심 가지기","내용":["한글을 소중히 여기기","글자에 관심 가지기","책에 흥미 가지기","글을 읽고 생각이나 느낌 나누기","생각을 문장으로 나타내기"]}]},"수학":{"여부":true,"과정":"1-2·2-1","비고":"","장기목표":["50까지의 수를 세고 숫자로 나타낼 수 있다.","10까지의 수 비교를 할 수 있다.","크기와 길이를 비교할 수 있다.","시간의 흐름을 알고, 아침/점심/저녁에 하는 일을 말할 수 있다."],"월별":[{"월":8,"단원":"100까지의 수","단기목표":"99까지의 수 알아보기","내용":["60, 70, 80, 90을 알아보기","99까지의 수를 알아보기","수를 넣어 이야기를 해 보기","수의 순서를 알아보기","수의 크기를 비교하기"]},{"월":9,"단원":"100까지의 수","단기목표":"짝수와 홀수 알아보기","내용":["짝수와 홀수 알아보기","100까지의 수 문제를 해결하기","그림에서 찾을 수 있는 수 이야기하기","숫자 가게 놀이하기"]},{"월":9,"단원":"덧셈과 뺄셈(1)","단기목표":"10이 되는 더하기 하기","내용":["세 수의 덧셈을 해 보기","세 수의 뺄셈을 해 보기","10이 되는 더하기를 해 보기","10에서 빼기를 해 보기"]},{"월":10,"단원":"모양과 시각","단기목표":"여러 가지 모양 만들기","내용":["네모, 세모, 동그라미 모양을 찾아보기","네모, 세모, 동그라미 모양을 알아보기","여러 가지 모양을 만들어 보기","네모, 세모, 동그라미 모양을 세어보기"]},{"월":10,"단원":"모양과 시각","단기목표":"몇 시 30분 알아보기","내용":["몇 시를 알아보기","몇 시 30분을 알아보기","모양 문제를 해결해 보기","시각 문제를 해결해 보기"]},{"월":11,"단원":"규칙 찾기","단기목표":"규칙을 만들어 보기","내용":["규칙을 찾아보기","규칙을 만들어 보기(1)","규칙을 만들어 보기(2)","수 배열에서 규칙을 찾아보기"]},{"월":11,"단원":"규칙 찾기","단기목표":"규칙을 여러 가지 방법으로 나타내기","내용":["수 배열표에서 규칙을 찾아보기","규칙을 여러 가지 방법으로 나타내기","규칙 찾기 문제를 해결해 보기","규칙 무늬를 꾸미기"]},{"월":12,"단원":"곱셈","단기목표":"몇의 몇 배를 알아보고 나타내기","내용":["여러 가지 방법으로 세어 보기","묶어 세어 보기","몇의 몇 배를 알아보기","몇의 몇 배로 나타내기","곱셈을 알아보기"]}]}}};
+
+let iepOpen = "";
+let iepSubj = "국어";
+const iepCardEl = document.getElementById("iepCard");
+const iepViewEl = document.getElementById("statusView");
+
+function iepDots(arr) {
+  if (!Array.isArray(arr) || !arr.length) return "";
+  return '<ul class="iep-lines">' + arr.map(t => "<li>" + msEsc(t) + "</li>").join("") + "</ul>";
+}
+function iepPhone(no) {
+  const d = String(no || "").replace(/[^0-9]/g, "");
+  return d ? "tel:" + d : "";
+}
+function iepPlanHTML(p) {
+  if (!p || !p.여부) {
+    return '<div class="iep-empty">2학기 수학 개별화 계획 없음 (국어만 이수)' +
+      (p && p.비고 ? "<span>" + msEsc(p.비고) + "</span>" : "") + "</div>";
+  }
+  const goal = (p.장기목표 || []).length
+    ? '<div class="iep-goal"><div class="iep-goal-t">장기목표' + (p.과정 ? " · " + msEsc(p.과정) + " 과정" : "") + "</div><ul>" +
+      p.장기목표.map(g => "<li>" + msEsc(g) + "</li>").join("") + "</ul></div>"
+    : "";
+  const months = (p.월별 || []).slice().sort((a, b) => (a.월 || 0) - (b.월 || 0)).reverse().map(m => {
+    const now = m.월 === 12;
+    const cont = Array.isArray(m.내용) ? m.내용.join(" · ") : (m.내용 || "");
+    return '<div class="iep-mc' + (now ? " now" : "") + '">' +
+      '<div class="iep-mb">' + msEsc(String(m.월)) + '월</div>' +
+      '<div class="iep-mbody">' +
+        '<div class="iep-mu">' + msEsc(m.단원 || "") + '</div>' +
+        (m.단기목표 ? '<div class="iep-mg">' + msEsc(m.단기목표) + '</div>' : "") +
+        (cont ? '<div class="iep-mt">' + msEsc(cont) + '</div>' : "") +
+      '</div></div>';
+  }).join("");
+  return goal + (months ? '<div class="iep-months">' + months + "</div>" : "");
+}
+
+function renderIepCard() {
+  if (!iepCardEl) return;
+  const c = STATUS_CLASSES.find(x => x.id === curStatus) || STATUS_CLASSES[0];
+  const row = iepOpen ? c.rows.find(r => r.name === iepOpen) : null;
+  const stu = iepOpen ? IEP_STUDENTS[iepOpen] : null;
+  if (!stu || !row) {
+    iepOpen = "";
+    iepCardEl.hidden = true;
+    iepCardEl.innerHTML = "";
+    return;
+  }
+  const g = stu.보호자 || {};
+  const guardTel = iepPhone(g.연락처);
+  const health = [];
+  if (stu.장애유형) health.push(msEsc(stu.장애유형));
+  if ((stu.진단 || []).length) health.push("진단 " + msEsc(stu.진단.join(", ")));
+  if ((stu.복용약 || []).length) {
+    health.push("복용약 " + stu.복용약.map(m =>
+      msEsc(m.약명 || "") + (m.용량 ? " " + msEsc(m.용량) : "") + (m.처방기관 ? " (" + msEsc(m.처방기관) + ")" : "")
+    ).join(", "));
+  }
+
+  let html = '<div class="iep-card">' +
+    '<div class="iep-head">' +
+      '<div class="iep-name-lg">' + msEsc(row.name) + '</div>' +
+      '<span class="iep-hp">' + msEsc(row.gradeClass) + ' · ' + msEsc(row.homeroom) + '</span>' +
+      (stu.특수수업 ? '<span class="iep-hp line">' + msEsc(stu.특수수업) + '</span>' : "") +
+      '<button type="button" class="iep-x" data-iep-close aria-label="개별화 정보 닫기">✕</button>' +
+    '</div>' +
+    '<div class="iep-info">' +
+      (stu.생년월일 ? '<div class="iep-row"><span class="k">생년월일</span><span class="v">' + msEsc(stu.생년월일.replace(/-/g, ".")) + '</span></div>' : "") +
+      (stu.주소 ? '<div class="iep-row"><span class="k">주소</span><span class="v">' + msEsc(stu.주소) + '</span></div>' : "") +
+      ((g.이름 || guardTel) ? '<div class="iep-row"><span class="k">보호자</span><span class="v">' +
+        msEsc(g.이름 + (g.관계 ? "(" + g.관계 + ")" : "")) +
+        (g.연락처 ? ' <b>' + msEsc(g.연락처) + '</b>' : "") +
+        (guardTel ? '<a class="iep-tel" href="' + guardTel + '">전화</a>' : "") +
+        '</span></div>' : "") +
+      ((stu.통합지원 || []).length ? '<div class="iep-row"><span class="k">통합지원</span><span class="v">' + msEsc(stu.통합지원.join(" / ")) + '</span></div>' : "") +
+      (health.length ? '<div class="iep-row"><span class="k">진단·복용</span><span class="v">' + health.join(" · ") + '</span></div>' : "") +
+      ((stu.특성 || []).length ? '<div class="iep-row"><span class="k">특성·유의</span><span class="v">' + iepDots(stu.특성) + '</span></div>' : "") +
+    '</div>' +
+    '<div class="iep-tabs" role="group" aria-label="과목 선택">' +
+      '<button type="button" class="iep-tab' + (iepSubj === "국어" ? " on" : "") + '" data-iep-sub="국어" aria-pressed="' + (iepSubj === "국어" ? "true" : "false") + '">2학기 국어</button>' +
+      '<button type="button" class="iep-tab' + (iepSubj === "수학" ? " on" : "") + '" data-iep-sub="수학" aria-pressed="' + (iepSubj === "수학" ? "true" : "false") + '">2학기 수학</button>' +
+    '</div>' +
+    iepPlanHTML(stu[iepSubj] || null) +
+  '</div>';
+
+  iepCardEl.hidden = false;
+  iepCardEl.innerHTML = html;
+}
+
+iepViewEl.addEventListener("click", e => {
+  const p = e.target.closest("[data-iep]");
+  if (p) {
+    const name = p.getAttribute("data-iep");
+    iepOpen = iepOpen === name ? "" : name;
+    iepSubj = "국어";
+    renderStatus();
+    if (iepOpen && iepCardEl) {
+      try { iepCardEl.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (err) { iepCardEl.scrollIntoView(); }
+    }
+    return;
+  }
+  if (e.target.closest("[data-iep-close]")) {
+    iepOpen = "";
+    renderStatus();
+    return;
+  }
+  const t = e.target.closest("[data-iep-sub]");
+  if (t) {
+    iepSubj = t.getAttribute("data-iep-sub");
+    iepViewEl.querySelectorAll("[data-iep-sub]").forEach(b => {
+      const on = b === t;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const card = iepCardEl ? iepCardEl.querySelector(".iep-card") : null;
+    if (card && iepOpen && IEP_STUDENTS[iepOpen]) {
+      const old = card.querySelectorAll(".iep-goal, .iep-months, .iep-empty");
+      const holder = document.createElement("div");
+      holder.innerHTML = iepPlanHTML(IEP_STUDENTS[iepOpen][iepSubj]);
+      old.forEach(n => n.remove());
+      while (holder.firstChild) card.appendChild(holder.firstChild);
+    }
+    return;
+  }
+});
+
 /* ===== 시간표 / 현황 뷰 전환 ===== */
 let curView = "timetable";
 let curStatus = 1;
@@ -4146,11 +4204,19 @@ function renderStatus() {
   let bn = 0, pn = 0;
   c.rows.forEach(r => {
     const n = r.band === "blue" ? ++bn : ++pn;
+    const hasIep = !!IEP_STUDENTS[r.name];
+    const on = hasIep && iepOpen === r.name;
+    const nm = hasIep
+      ? '<button type="button" class="iep-name' + (on ? " on" : "") + '" data-iep="' + msEsc(r.name) +
+        '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + msEsc(r.name) + ' 개별화교육계획 보기">' +
+        '<span>' + msEsc(r.name) + '</span><span class="iep-cv" aria-hidden="true">' + (on ? "▴" : "▾") + '</span></button>'
+      : msEsc(r.name);
     html += '<tr class="band-' + r.band + '"><td>' + n + '</td><td>' + r.gradeClass +
-      '</td><td>' + r.homeroom + '</td><td>' + r.sex + '</td><td class="nm">' + r.name + '</td></tr>';
+      '</td><td>' + r.homeroom + '</td><td>' + r.sex + '</td><td class="nm">' + nm + '</td></tr>';
   });
   html += "</tbody>";
   statusTableEl.innerHTML = html;
+  renderIepCard();
 }
 
 function setView(v) {
