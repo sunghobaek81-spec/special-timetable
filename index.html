@@ -1983,18 +1983,18 @@
 
 <div class="topbar">
   <div class="tabs" role="tablist" aria-label="화면 전환">
-    <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
+    <button class="tab active" id="tabMisong" type="button" role="tab" aria-selected="true" aria-controls="misongView">미송</button>
     <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
-    <button class="tab active" id="tabTimetable" type="button" role="tab" aria-selected="true" aria-controls="timetableView">시간표</button>
+    <button class="tab" id="tabTimetable" type="button" role="tab" aria-selected="false" aria-controls="timetableView">시간표</button>
     <button class="tab" id="tabStatus" type="button" role="tab" aria-selected="false" aria-controls="statusView">현황</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v2.1</span>
+    <span class="version-tag">v2.2</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
 
-<div id="timetableView">
+<div id="timetableView" hidden>
 <div class="toolbar" id="timetableToolbar">
   <div class="row-scroll" id="dayTabs"></div>
 </div>
@@ -2051,7 +2051,7 @@
   <div id="attPanelWrap"></div>
 </div>
 
-<div class="ms-view" id="misongView" hidden>
+<div class="ms-view" id="misongView">
   <div class="ms-subbar" id="msSubbar" role="tablist" aria-label="미송 자료 보기"></div>
   <div class="ms-main">
     <section id="msScheduleSec" aria-label="일일시정표"></section>
@@ -4468,7 +4468,8 @@ iepViewEl.addEventListener("click", e => {
 });
 
 /* ===== 시간표 / 현황 뷰 전환 ===== */
-let curView = "timetable";
+/* 첫 화면은 미송 → 식단 (v2.2) */
+let curView = "misong";
 let curStatus = 1;
 const tabTimetableEl = document.getElementById("tabTimetable");
 const tabStatusEl = document.getElementById("tabStatus");
@@ -4569,6 +4570,7 @@ renderLiveIcon();
 renderAll();
 renderStatus();
 renderAttendance();
+renderMisong();
 initSync();
 </script>
 </body>
