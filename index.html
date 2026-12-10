@@ -1387,16 +1387,22 @@
 
   /* ===== 미송 · 연락처 (v1.7) ===== */
   .ms-subbar { gap: 5px; }
-  .ms-spill { font-size: 13px; padding: 9px 2px; letter-spacing: -0.5px; }
+  .ms-spill { font-size: 13.5px; padding: 9px 3px; letter-spacing: -0.4px; }
   .msc-sumline {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 2px 9px;
+    gap: 2px 8px;
     background: var(--accent-soft);
     border-radius: 12px;
     padding: 9px 11px;
     margin-top: 9px;
+  }
+  .msc-sumline a + a::before {
+    content: "·";
+    margin-right: 7px;
+    opacity: 0.45;
+    font-weight: 700;
   }
   .msc-sumline a {
     color: var(--accent);
@@ -1407,7 +1413,7 @@
     white-space: nowrap;
   }
   .msc-sumline a b { font-weight: 800; font-variant-numeric: tabular-nums; }
-  .msc-sumline .sep { color: var(--accent); opacity: 0.45; font-size: 10px; }
+
   /* 잠금 화면 */
   .msc-lockbox { text-align: center; padding: 12px 4px 8px; }
   .msc-lockicon { font-size: 30px; line-height: 1; }
@@ -3582,7 +3588,7 @@ function mscPaintLock() {
 function mscUnlockedHTML() {
   const sum = (mscData.summary || []).map(s =>
     '<a href="' + mscTel(s.tel) + '">' + msEsc(s.k) + ' <b>' + msEsc(s.tel) + '</b></a>'
-  ).join('<span class="sep">·</span>');
+  ).join("");
   const pills = MSC_CATS.map(c =>
     '<button type="button" class="msc-pill' + (mscCat === c.id ? " active" : "") +
     '" data-msc-cat="' + c.id + '" aria-pressed="' + (mscCat === c.id ? "true" : "false") + '">' + c.label + '</button>'
