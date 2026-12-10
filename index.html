@@ -83,6 +83,37 @@
     cursor: pointer;
   }
   .tbtn:disabled { opacity: 0.4; }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.20);
+    color: rgba(255,255,255,0.78);
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .live-status.on {
+    background: rgba(120,220,165,0.20);
+    border-color: rgba(120,220,165,0.42);
+    color: #eafff3;
+  }
+  .live-status.err {
+    background: rgba(255,150,120,0.20);
+    border-color: rgba(255,150,120,0.42);
+    color: #fff0ea;
+  }
   .toolbar {
     background: var(--card);
     border-bottom: 1px solid var(--border);
@@ -395,7 +426,10 @@
 
 <div class="topbar">
   <h1>12월 특수학급 시간표</h1>
-  <button class="tbtn" id="undoBtn" type="button" disabled>되돌리기</button>
+  <div class="topbar-right">
+    <span class="live-status" id="liveStatus" title="실시간 공유 상태">연결 중…</span>
+    <button class="tbtn" id="undoBtn" type="button" disabled>되돌리기</button>
+  </div>
 </div>
 
 <div class="toolbar">
@@ -428,6 +462,8 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
 const DAYS = ["월", "화", "수", "목", "금"];
 const PERIODS = [
@@ -541,29 +577,173 @@ const DEFAULT_LUNCH = {
   "5": ["t6", "t7"]
 };
 
-function dayKey(dayIdx) { return "sp_sched_v2_d" + dayIdx; }
-function lunchKey(dayIdx) { return "sp_lunch_v2_d" + dayIdx; }
+/* ===== 저장 계층: Firebase Realtime Database(실시간 공유) + localStorage(로컬 캐시) ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyA2UtNaK9hCZMKMlkq5t0YpunUTQz4uQ7s",
+  authDomain: "special-timetable-sh.firebaseapp.com",
+  databaseURL: "https://special-timetable-sh-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "special-timetable-sh",
+  storageBucket: "special-timetable-sh.firebasestorage.app",
+  messagingSenderId: "1452054416",
+  appId: "1:1452054416:web:2c396a2e98f47045964515"
+};
 
-function loadDay(dayIdx) {
-  const raw = localStorage.getItem(dayKey(dayIdx));
-  if (raw !== null) {
-    try { return JSON.parse(raw); } catch {}
+const DAY_IDX = [0, 1, 2, 3, 4];
+const liveStatusEl = document.getElementById("liveStatus");
+
+function setLive(kind) {
+  if (!liveStatusEl) return;
+  liveStatusEl.classList.remove("on", "err");
+  if (kind === "live") {
+    liveStatusEl.textContent = "🟢 실시간 공유";
+    liveStatusEl.classList.add("on");
+    liveStatusEl.title = "Firebase 실시간 공유 중 — 모든 기기에 바로 반영됩니다";
+  } else if (kind === "off") {
+    liveStatusEl.textContent = "⚪ 오프라인";
+    liveStatusEl.title = "오프라인 — 연결되면 자동으로 동기화됩니다";
+  } else if (kind === "err") {
+    liveStatusEl.textContent = "⚠️ 연결 오류";
+    liveStatusEl.classList.add("err");
+    liveStatusEl.title = "실시간 공유에 연결하지 못했습니다 — 이 기기에만 저장됩니다";
+  } else {
+    liveStatusEl.textContent = "연결 중…";
+    liveStatusEl.title = "실시간 공유 연결 중";
   }
-  return cloneObj(INITIAL_DAYS[dayIdx] || {});
-}
-function saveDay(dayIdx, data) {
-  localStorage.setItem(dayKey(dayIdx), JSON.stringify(data));
 }
 
-function loadLunch(dayIdx) {
-  const raw = localStorage.getItem(lunchKey(dayIdx));
-  if (raw !== null) {
-    try { return JSON.parse(raw); } catch {}
-  }
-  return cloneObj(DEFAULT_LUNCH);
+/* 화면은 이 메모리 상태를 그린다 (실시간 데이터가 오면 이 값이 갱신된다) */
+const state = { days: {}, lunch: {} };
+
+function lsKey(kind, i) { return (kind === "day" ? "sp_sched_v2_d" : "sp_lunch_v2_d") + i; }
+function lsRead(key) { try { const raw = localStorage.getItem(key); return raw === null ? null : JSON.parse(raw); } catch { return null; } }
+function lsWrite(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+function toArr(v) {
+  if (Array.isArray(v)) return v.filter(x => x !== null && x !== undefined).map(String);
+  if (v && typeof v === "object") return Object.values(v).filter(x => x !== null && x !== undefined).map(String);
+  return [];
 }
-function saveLunch(dayIdx, data) {
-  localStorage.setItem(lunchKey(dayIdx), JSON.stringify(data));
+function normalizeDay(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  Object.keys(raw).forEach(p => {
+    const cell = raw[p];
+    const o = {};
+    if (cell && typeof cell === "object") {
+      Object.keys(cell).forEach(t => { const arr = toArr(cell[t]); if (arr.length) o[t] = arr; });
+    }
+    if (Object.keys(o).length) out[String(p)] = o;
+  });
+  return out;
+}
+function normalizeLunch(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  Object.keys(raw).forEach(p => { const arr = toArr(raw[p]); if (arr.length) out[String(p)] = arr; });
+  return out;
+}
+
+/* 첫 화면: 로컬 캐시 → 내장 12월 기본값 (실시간 데이터가 도착하면 덮어쓴다) */
+DAY_IDX.forEach(d => {
+  state.days[d] = lsRead(lsKey("day", d)) || cloneObj(INITIAL_DAYS[d] || {});
+  state.lunch[d] = lsRead(lsKey("lunch", d)) || cloneObj(DEFAULT_LUNCH);
+});
+
+function loadDay(i) { return state.days[i] || {}; }
+function loadLunch(i) { return state.lunch[i] || {}; }
+function saveDay(i, data) { state.days[i] = data; lsWrite(lsKey("day", i), data); }
+function saveLunch(i, data) { state.lunch[i] = data; lsWrite(lsKey("lunch", i), data); }
+
+/* ---- 실시간 공유 ---- */
+let schedRef = null;
+let remoteLoaded = false;
+let lastRemoteJson = "";
+const pendingPatches = [];
+
+function pushPatch(patch) {
+  if (!schedRef || !remoteLoaded) { pendingPatches.push(patch); return; }
+  schedRef.update(patch).catch(err => { console.warn("[timetable] 저장 실패", err); setLive("err"); });
+}
+function pushDay(i) { pushPatch({ ["days/" + i]: loadDay(i) }); }
+function pushLunch(i) { pushPatch({ ["lunch/" + i]: loadLunch(i) }); }
+function pushAll() {
+  const patch = {};
+  DAY_IDX.forEach(d => { patch["days/" + d] = loadDay(d); patch["lunch/" + d] = loadLunch(d); });
+  pushPatch(patch);
+}
+
+function applyRemote(v) {
+  const json = JSON.stringify(v);
+  if (json === lastRemoteJson) { remoteLoaded = true; return; }
+  lastRemoteJson = json;
+
+  const daysNode = v.days || null;
+  const lunchNode = v.lunch || null;
+  DAY_IDX.forEach(d => {
+    const rawDay = daysNode ? (daysNode[d] !== undefined ? daysNode[d] : daysNode[String(d)]) : null;
+    const nd = normalizeDay(rawDay);
+    state.days[d] = nd;
+    lsWrite(lsKey("day", d), nd);
+
+    let nl;
+    if (lunchNode) {
+      const rawLunch = lunchNode[d] !== undefined ? lunchNode[d] : lunchNode[String(d)];
+      nl = normalizeLunch(rawLunch);
+    } else {
+      nl = cloneObj(DEFAULT_LUNCH);
+    }
+    state.lunch[d] = nl;
+    lsWrite(lsKey("lunch", d), nl);
+  });
+  remoteLoaded = true;
+  renderAll();
+  if (editingCell) renderSheet();
+}
+
+function seedRemote() {
+  const days = {}, lunch = {};
+  DAY_IDX.forEach(d => {
+    days[String(d)] = cloneObj(INITIAL_DAYS[d] || {});
+    lunch[String(d)] = cloneObj(DEFAULT_LUNCH);
+  });
+  schedRef.set({ days, lunch }).catch(err => {
+    console.warn("[timetable] 기본 시간표 저장 실패", err);
+    setLive("err");
+  });
+}
+
+function initSync() {
+  if (typeof firebase === "undefined" || !firebase.initializeApp) { setLive("err"); return; }
+  let db;
+  try {
+    const app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    db = firebase.database(app);
+  } catch (e) {
+    console.warn("[timetable] Firebase 초기화 실패", e);
+    setLive("err");
+    return;
+  }
+
+  schedRef = db.ref("timetable/schedule");
+
+  db.ref(".info/connected").on("value", snap => {
+    if (snap.val()) { if (remoteLoaded) setLive("live"); }
+    else setLive("off");
+  });
+
+  schedRef.on("value", snap => {
+    const v = snap.val();
+    if (!v) { seedRemote(); return; }
+    applyRemote(v);
+    setLive("live");
+    while (pendingPatches.length) {
+      const p = pendingPatches.shift();
+      schedRef.update(p).catch(err => { console.warn("[timetable] 저장 실패", err); setLive("err"); });
+    }
+  }, err => {
+    console.warn("[timetable] 실시간 구독 오류", err);
+    setLive("err");
+  });
 }
 
 function isLunchCell(lunchData, pId, tId) {
@@ -624,6 +804,7 @@ undoBtn.onclick = () => {
     saveDay(d, snap.d[d] || {});
     saveLunch(d, snap.l[d] || {});
   }
+  pushAll();
   undoBtn.disabled = undoStack.length === 0;
   renderBoard();
   if (editingCell) renderSheet();
@@ -649,6 +830,7 @@ function toggleStudentInCell(pId, tId, stName) {
     }
     saveDay(d, data);
   });
+  days.forEach(d => pushDay(d));
   renderBoard();
   renderSheet();
 }
@@ -669,6 +851,7 @@ lunchToggleBtn.onclick = () => {
     }
     saveLunch(d, lData);
   });
+  days.forEach(d => pushLunch(d));
   renderBoard();
   renderSheet();
 };
@@ -988,6 +1171,7 @@ function renderAll() {
 }
 
 renderAll();
+initSync();
 </script>
 </body>
 </html>
