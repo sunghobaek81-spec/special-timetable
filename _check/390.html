@@ -16,7 +16,15 @@
   <iframe id="phone" src="../index.html"></iframe>
 </div>
 <script>
-  document.getElementById('phone').src = '../index.html?t=' + Date.now();
+  const f = document.getElementById('phone');
+  f.src = '../index.html?t=' + Date.now();
+  f.addEventListener('load', () => {
+    const d = f.contentDocument;
+    if (!d) return;
+    const s = d.createElement('style');
+    s.textContent = '::-webkit-scrollbar{width:0;height:0}html{scrollbar-width:none}';
+    d.head.appendChild(s);
+  });
 </script>
 </body>
 </html>
