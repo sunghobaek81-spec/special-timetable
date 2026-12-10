@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>390px check</title>
+<style>
+  body { margin: 0; background: #e6ebe7; font: 13px/1.5 -apple-system, sans-serif; }
+  #wrap { width: 390px; margin: 0 auto; background: #fff; }
+  iframe { width: 390px; height: 1700px; border: 0; display: block; }
+  #out { position: fixed; left: 0; top: 0; width: 700px; padding: 8px 10px; background: #fff;
+         border: 1px solid #bbb; white-space: pre-wrap; font: 11px/1.45 ui-monospace, monospace; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr" src="../index.html?harness=390" title="app"></iframe></div>
+<div id="out">loading…</div>
+<script>
+var fr = document.getElementById('fr');
+var out = document.getElementById('out');
+function snap() {
+  try {
+    var d = fr.contentDocument, w = fr.contentWindow;
+    if (!d || !d.getElementById('msSubbar')) { out.textContent = 'not ready'; return; }
+    var lines = [];
+    lines.push('innerWidth=' + w.innerWidth + '  docScroll=' + d.documentElement.scrollWidth +
+               '  bodyScroll=' + d.body.scrollWidth);
+    lines.push('topbar=' + d.querySelector('.topbar').scrollWidth);
+    lines.push('subbar=' + d.getElementById('msSubbar').scrollWidth);
+    Array.prototype.forEach.call(d.querySelectorAll('.ms-spill'), function (b) {
+      lines.push('  pill ' + b.textContent + ' ' + b.scrollWidth + '/' + b.clientWidth +
+                 (b.scrollWidth > b.clientWidth ? '  << CLIP' : ''));
+    });
+    var meal = d.getElementById('msMealSec');
+    if (meal && !meal.hidden) {
+      lines.push('mealSec=' + meal.scrollWidth + '/' + meal.clientWidth);
+      lines.push('datebar=' + d.querySelector('.msm-datebar').scrollWidth + '/' + d.querySelector('.msm-datebar').clientWidth);
+      var rows = d.querySelectorAll('.msm-row');
+      lines.push('rows=' + rows.length);
+      Array.prototype.forEach.call(rows, function (r) {
+        if (r.scrollWidth > r.clientWidth + 1) lines.push('  ROW OVERFLOW ' + r.textContent.trim());
+      });
+      var week = d.querySelector('.msm-week');
+      if (week) lines.push('week=' + week.scrollWidth + '/' + week.clientWidth);
+      lines.push('title=' + (d.querySelector('#msMealSec .msc-title') || {}).textContent);
+      lines.push('kcal=' + ((d.querySelector('.msm-kcal') || {}).textContent || '-'));
+      lines.push('datelab=' + ((d.querySelector('.msm-datelab') || {}).textContent || '-'));
+    }
+    lines.push('activeTab=' + ((d.querySelector('.topbar .tab.active') || {}).textContent || '-') +
+               ' / sub=' + ((d.querySelector('.ms-spill.active') || {}).textContent || '-'));
+    out.textContent = lines.join('\n');
+  } catch (e) { out.textContent = 'ERR ' + e.message; }
+}
+fr.addEventListener('load', function () { setTimeout(snap, 500); });
+setInterval(snap, 700);
+</script>
+</body>
+</html>
