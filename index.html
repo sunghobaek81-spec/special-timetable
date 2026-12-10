@@ -597,6 +597,91 @@
     border-radius: 14px;
     padding: 8px 7px 9px;
   }
+  .att-defcard {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .att-defrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .att-def-label {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .att-def-value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .att-def-dur {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+  }
+  .att-def-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 6px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .att-def-btn.ro {
+    color: var(--muted);
+    background: var(--bg);
+    border-color: var(--border);
+  }
+  .att-defeditor {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    min-width: 0;
+  }
+  .att-defeditor .att-field input[type="time"] {
+    font-size: 14px;
+    padding: 6px 3px;
+  }
+  .att-defeditor .att-btn {
+    flex: 0 0 auto;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .att-defeditor .att-btn.cancel {
+    flex: 0 0 auto;
+    background: var(--bg);
+    color: var(--muted);
+    border-color: var(--border);
+    padding: 8px 9px;
+  }
+  @media (max-width: 360px) {
+    .att-defeditor .att-btn.cancel { display: none; }
+  }
   .att-dow {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -815,7 +900,7 @@
     <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v1.2</span>
+    <span class="version-tag">v1.3</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -856,6 +941,7 @@
     <button class="att-nav" id="attNext" type="button" aria-label="다음 달">▶</button>
     <div class="att-sumtop" id="attSumTop"></div>
   </div>
+  <div class="att-defcard" id="attDefCard"></div>
   <div class="att-cal">
     <div class="att-dow">
       <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
@@ -1263,6 +1349,17 @@ function initSync() {
     console.warn("[attendance] 실시간 구독 오류", err);
     setLive("err");
   });
+
+  /* 출근부 기본 시각: /timetable/attendanceDefaults/{YYYY-MM}/{이름}, /_latest/{이름} */
+  attDefRef = db.ref("timetable/attendanceDefaults");
+  attDefRef.on("value", snap => {
+    const v = snap.val();
+    attDefData = (v && typeof v === "object") ? v : {};
+    lsWrite("sp_attdef_v1", attDefData);
+    renderAttendance();
+  }, err => {
+    console.warn("[attendance] 기본 시각 구독 오류", err);
+  });
 }
 
 function isLunchCell(lunchData, pId, tId) {
@@ -1528,6 +1625,12 @@ let attPerson = ATT_PEOPLE[0];
 let attSelected = null;
 let attData = (() => { const c = lsRead("sp_att_v1"); return (c && typeof c === "object") ? c : {}; })();
 let attRef = null;
+/* 출근부 기본 시각: /timetable/attendanceDefaults/{YYYY-MM}/{이름} = { start, end }, /_latest/{이름} = { start, end } */
+let attDefData = (() => { const c = lsRead("sp_attdef_v1"); return (c && typeof c === "object") ? c : {}; })();
+let attDefRef = null;
+let attDefEditing = false;
+const ATT_BASE_START = "09:00";
+const ATT_BASE_END = "12:00";
 
 const attPeopleEl = document.getElementById("attPeople");
 const attMonthLabelEl = document.getElementById("attMonthLabel");
@@ -1537,6 +1640,7 @@ const attSumPersonKeyEl = document.getElementById("attSumPersonKey");
 const attSumPersonValEl = document.getElementById("attSumPersonVal");
 const attSumAllValEl = document.getElementById("attSumAllVal");
 const attPanelWrapEl = document.getElementById("attPanelWrap");
+const attDefCardEl = document.getElementById("attDefCard");
 const attPrevEl = document.getElementById("attPrev");
 const attNextEl = document.getElementById("attNext");
 
@@ -1594,6 +1698,141 @@ function attKey(y, mo, d) {
   return y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
 }
 
+/* 사람별 기본 시각: 그 달 값 → _latest(최근 저장값) → 09:00~12:00 순으로 고른다 */
+function attDefaultFor(person, month) {
+  const m = attDefData[month];
+  const mp = (m && typeof m === "object") ? m[person] : null;
+  if (mp && mp.start && mp.end) return { start: String(mp.start), end: String(mp.end), src: "month" };
+  const l = attDefData._latest;
+  const lp = (l && typeof l === "object") ? l[person] : null;
+  if (lp && lp.start && lp.end) return { start: String(lp.start), end: String(lp.end), src: "latest" };
+  return { start: ATT_BASE_START, end: ATT_BASE_END, src: "base" };
+}
+
+function attSaveDefault(start, end) {
+  if (!attDefData[attMonth] || typeof attDefData[attMonth] !== "object") attDefData[attMonth] = {};
+  attDefData[attMonth][attPerson] = { start, end };
+  if (!attDefData._latest || typeof attDefData._latest !== "object") attDefData._latest = {};
+  attDefData._latest[attPerson] = { start, end };
+  lsWrite("sp_attdef_v1", attDefData);
+  attDefEditing = false;
+  renderAttDefBar();
+  showToast(attPerson + " 기본 시각 " + start + " ~ " + end + " 저장했어요", 2200);
+  if (attDefRef) {
+    attDefRef.update({
+      [attMonth + "/" + attPerson]: { start, end },
+      ["_latest/" + attPerson]: { start, end }
+    }).catch(err => {
+      console.warn("[attendance] 기본 시각 저장 실패", err);
+      setLive("err");
+      showToast("기본 시각 저장에 실패했어요 — 연결을 확인해 주세요", 2400);
+    });
+  }
+  /* 기록이 없는 날짜를 보고 있었다면 새 기본값으로 다시 채운다 */
+  if (attSelected && !attPersonData(attMonth, attPerson)[attSelected]) renderAttPanel();
+}
+
+function renderAttDefBar(force) {
+  if (!attDefCardEl) return;
+  if (attDefEditing) {
+    if (force) renderAttDefEditor();
+    return; /* 편집 중에는 입력값을 보존한다 */
+  }
+  attDefCardEl.innerHTML = "";
+
+  const def = attDefaultFor(attPerson, attMonth);
+  const min = recMinutes(def);
+
+  const row = document.createElement("div");
+  row.className = "att-defrow";
+
+  const label = document.createElement("span");
+  label.className = "att-def-label";
+  label.textContent = "기본 시각";
+
+  const value = document.createElement("span");
+  value.className = "att-def-value";
+  value.textContent = def.start + " ~ " + def.end + " ";
+  const dur = document.createElement("span");
+  dur.className = "att-def-dur";
+  dur.textContent = "(" + durText(min) + ")";
+  value.appendChild(dur);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "att-def-btn" + (editMode ? "" : " ro");
+  btn.textContent = "기본값 변경";
+  btn.setAttribute("aria-label", attPerson + " 기본 출근·퇴근 시각 변경");
+  btn.onclick = () => {
+    if (!editMode) {
+      showToast("읽기 전용 모드예요 — 🔒 를 눌러 수정 모드로 바꿔 주세요", 2200);
+      return;
+    }
+    attDefEditing = true;
+    renderAttDefBar(true);
+  };
+
+  row.appendChild(label);
+  row.appendChild(value);
+  row.appendChild(btn);
+  attDefCardEl.appendChild(row);
+}
+
+function renderAttDefEditor() {
+  if (!attDefCardEl) return;
+  attDefCardEl.innerHTML = "";
+  const def = attDefaultFor(attPerson, attMonth);
+
+  const wrap = document.createElement("div");
+  wrap.className = "att-defeditor";
+
+  function makeField(labelText, id, val) {
+    const f = document.createElement("div");
+    f.className = "att-field";
+    const lb = document.createElement("label");
+    lb.textContent = labelText;
+    lb.htmlFor = id;
+    const ip = document.createElement("input");
+    ip.type = "time";
+    ip.id = id;
+    ip.value = val;
+    ip.step = 60;
+    f.appendChild(lb);
+    f.appendChild(ip);
+    return { f, ip };
+  }
+
+  const sf = makeField("출근", "attDefStart", def.start);
+  const ef = makeField("퇴근", "attDefEnd", def.end);
+  const tilde = document.createElement("div");
+  tilde.className = "att-tilde";
+  tilde.textContent = "~";
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.className = "att-btn save";
+  saveBtn.textContent = "저장";
+  saveBtn.onclick = () => {
+    const s = sf.ip.value, e = ef.ip.value;
+    if (!s || !e) { showToast("출근과 퇴근 시각을 모두 넣어 주세요"); return; }
+    if (recMinutes({ start: s, end: e }) <= 0) { showToast("퇴근 시각이 출근보다 늦어야 해요"); return; }
+    attSaveDefault(s, e);
+  };
+
+  const cancelBtn = document.createElement("button");
+  cancelBtn.type = "button";
+  cancelBtn.className = "att-btn cancel";
+  cancelBtn.textContent = "취소";
+  cancelBtn.onclick = () => { attDefEditing = false; renderAttDefBar(); };
+
+  wrap.appendChild(sf.f);
+  wrap.appendChild(tilde);
+  wrap.appendChild(ef.f);
+  wrap.appendChild(saveBtn);
+  wrap.appendChild(cancelBtn);
+  attDefCardEl.appendChild(wrap);
+}
+
 function renderAttPeople() {
   if (!attPeopleEl) return;
   attPeopleEl.innerHTML = "";
@@ -1604,7 +1843,7 @@ function renderAttPeople() {
     b.className = "att-person" + (on ? " active" : "");
     b.textContent = name;
     b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.onclick = () => { attPerson = name; renderAttendance(); };
+    b.onclick = () => { attPerson = name; attDefEditing = false; renderAttendance(); };
     attPeopleEl.appendChild(b);
   });
 }
@@ -1763,8 +2002,9 @@ function renderAttPanel() {
     return { f, ip };
   }
 
-  const sf = makeField("출근", "attStart", (rec && rec.start) ? rec.start : "09:00");
-  const ef = makeField("퇴근", "attEnd", (rec && rec.end) ? rec.end : "12:00");
+  const def = attDefaultFor(attPerson, attMonth);
+  const sf = makeField("출근", "attStart", (rec && rec.start) ? rec.start : def.start);
+  const ef = makeField("퇴근", "attEnd", (rec && rec.end) ? rec.end : def.end);
   const tilde = document.createElement("div");
   tilde.className = "att-tilde";
   tilde.textContent = "~";
@@ -1825,6 +2065,7 @@ function renderAttendanceSummaryAndCalendar() {
 
 function renderAttendance() {
   renderAttendanceSummaryAndCalendar();
+  renderAttDefBar();
   const ae = document.activeElement;
   if (!(attPanelWrapEl && attPanelWrapEl.contains(ae))) renderAttPanel();
 }
@@ -1837,6 +2078,7 @@ function shiftAttMonth(delta) {
   const dt = new Date(Number(parts[0]), Number(parts[1]) - 1 + delta, 1);
   attMonth = dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0");
   attSelected = null;
+  attDefEditing = false;
   renderAttendance();
 }
 
@@ -1916,6 +2158,7 @@ tabAttendanceEl.onclick = () => setView("attendance");
 liveStatusEl.onclick = () => {
   editMode = !editMode;
   if (!editMode && editingCell) closeEditor();
+  if (!editMode) attDefEditing = false;
   renderLiveIcon();
   if (curView === "attendance") renderAttendance();
   showToast(editMode ? "수정 모드 켜짐" : "읽기 전용 모드");
