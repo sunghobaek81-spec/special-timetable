@@ -230,7 +230,8 @@
     margin-top: 2px;
   }
   .time-col {
-    width: 64px;
+    width: 66px;
+    padding: 7px 3px;
     background: var(--card);
     font-size: 11.5px;
     font-weight: 700;
@@ -247,9 +248,19 @@
   .time-sub {
     display: block;
     font-size: 10px;
-    font-weight: 400;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0.75;
     margin-top: 1px;
+    white-space: nowrap;
+  }
+  .time-note {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: -0.1px;
+    margin-top: 0;
+    color: var(--muted);
+    opacity: 1;
   }
   td.cell {
     height: 54px;
@@ -1489,7 +1500,7 @@
     <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v1.5</span>
+    <span class="version-tag">v1.6</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -1603,9 +1614,9 @@ const PERIODS = [
   { id: 0, time: "9:00", label: "1교시" },
   { id: 1, time: "9:50", label: "2교시" },
   { id: 2, time: "10:40", label: "3교시" },
-  { id: 3, time: "11:30", label: "4교시·점심" },
-  { id: 4, time: "12:10", label: "점심·4·5교시" },
-  { id: 5, time: "13:00", label: "5교시·점심" },
+  { id: 3, time: "11:30", label: "4교시", sub: "(1,2점심)" },
+  { id: 4, time: "12:10", label: "4,5교시", sub: "(3,4점심)" },
+  { id: 5, time: "13:00", label: "6교시", sub: "(5,6점심)" },
   { id: 6, time: "13:50", label: "6교시" }
 ];
 
@@ -2083,7 +2094,7 @@ function renderSheet() {
   const { pId, tId } = editingCell;
   const p = PERIODS.find(x => x.id === pId);
   const t = TEACHERS.find(x => x.id === tId);
-  sheetTitleEl.textContent = `${DAYS[curDay]}요일 · ${p.label} (${p.time}) · ${t.name}`;
+  sheetTitleEl.textContent = `${DAYS[curDay]}요일 · ${p.label}${p.sub ? " " + p.sub : ""} (${p.time}) · ${t.name}`;
 
   const isLunch = isLunchCell(loadLunch(curDay), pId, tId);
   lunchToggleBtn.className = "lunch-toggle" + (isLunch ? " on" : "");
@@ -2181,6 +2192,12 @@ function renderTable(teacherList) {
     tSub.textContent = p.label;
     tdTime.appendChild(tMain);
     tdTime.appendChild(tSub);
+    if (p.sub) {
+      const tNote = document.createElement("span");
+      tNote.className = "time-sub time-note";
+      tNote.textContent = p.sub;
+      tdTime.appendChild(tNote);
+    }
     tr.appendChild(tdTime);
 
     teacherList.forEach(t => {
