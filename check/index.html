@@ -12,13 +12,15 @@
 </head>
 <body>
 <div id="frames">
-  <iframe class="phone" id="f" src="../index.html" height="844"></iframe>
+  <iframe class="phone" id="f" height="844"></iframe>
 </div>
 <script>
   (function () {
     var p = new URLSearchParams(location.search);
     var h = parseInt(p.get("h") || "844", 10);
-    if (!isNaN(h) && h > 0) document.getElementById("f").style.height = h + "px";
+    var fr = document.getElementById("f");
+    if (!isNaN(h) && h > 0) fr.style.height = h + "px";
+    fr.src = "../index.html?cb=" + Date.now();
   })();
 </script>
 </body>
