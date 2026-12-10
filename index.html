@@ -881,89 +881,69 @@
     .att-day.sat .dnum { color: #7ea9d8; }
   }
 
-  /* ===== 미송 탭 · 학교 자료 사진 ===== */
-  .ms-bar {
+  /* ===== 미송 탭 (v1.5) · 시정표 · 층별 안내 · 학사일정 ===== */
+  .ms-subbar {
     display: flex;
     align-items: center;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
+    padding: 10px 12px;
     background: var(--card);
     border-bottom: 1px solid var(--border);
-    padding: 10px 12px;
   }
-  .ms-bar::-webkit-scrollbar { display: none; }
-  .ms-pill {
+  .ms-spill {
+    flex: 1 1 0;
+    min-width: 0;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
-    border-radius: 999px;
-    padding: 7px 13px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
-    letter-spacing: -0.3px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    letter-spacing: -0.4px;
+    line-height: 1.2;
+    padding: 9px 4px;
+    border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
-  .ms-pill .n { font-weight: 600; opacity: 0.8; margin-left: 3px; }
-  .ms-pill.active {
+  .ms-spill.active {
     background: var(--accent);
     border-color: var(--accent);
     color: #fff;
   }
-  .ms-pill.active .n { opacity: 0.9; }
   .ms-main {
     max-width: 560px;
     margin: 0 auto;
-    padding: 12px 12px 6px;
+    padding: 12px 12px 8px;
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
-  #msList {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .ms-card {
+  .msc-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    cursor: zoom-in;
-    text-align: left;
-    font-family: inherit;
-    color: var(--text);
-    display: block;
-    width: 100%;
-    transition: transform 0.12s;
+    border-radius: 18px;
+    padding: 13px 13px 11px;
+    min-width: 0;
   }
-  .ms-card:active { transform: scale(0.994); }
-  .ms-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .ms-head {
+  .msc-head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
-  .ms-title {
+  .msc-title {
     margin: 0;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: -0.6px;
-    line-height: 1.3;
+    line-height: 1.25;
   }
-  .ms-sub {
-    margin: 3px 0 0;
-    font-size: 12.5px;
-    font-weight: 500;
-    letter-spacing: -0.3px;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-  .ms-badge {
+  .msc-badge {
     flex-shrink: 0;
     background: var(--accent-soft);
     color: var(--accent);
@@ -973,42 +953,424 @@
     font-weight: 700;
     letter-spacing: -0.3px;
     white-space: nowrap;
-    line-height: 1.35;
+    line-height: 1.3;
   }
-  .ms-thumb {
-    margin-top: 11px;
+  .msc-seg {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: #ffffff;
-    height: clamp(240px, 72vw, 320px);
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .msc-seg button {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+  .msc-seg button.active { background: var(--accent); color: #fff; }
+
+  /* 시정표 타임라인 */
+  .msc-times { margin-top: 8px; }
+  .msc-trow {
     display: flex;
     align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    gap: 8px;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
   }
-  .ms-thumb img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto;
-    height: auto;
-    display: block;
-    object-fit: contain;
-  }
-  .ms-empty {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 40px 0;
-  }
-  .ms-hint {
-    text-align: center;
-    font-size: 12px;
+  .msc-trow:last-child { border-bottom: 0; }
+  .msc-trow .lab {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 700;
     letter-spacing: -0.3px;
-    color: var(--muted);
-    padding: 4px 0 10px;
+    line-height: 1.3;
   }
+  .msc-trow .tme {
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+  .msc-trow.lunch {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    border-bottom-color: transparent;
+    margin: 4px 0;
+  }
+  .msc-trow.lunch .lab { color: var(--accent); }
+  .msc-trow.lunch .tme { color: var(--accent); font-weight: 700; }
+  .msc-note {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+    margin-top: 2px;
+  }
+  .msc-trow.lunch .msc-note { color: var(--accent); opacity: 0.85; }
+
+  /* 점심시간 3회 운영 */
+  .msc-lunchrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .msc-lunchrow:last-child { border-bottom: 0; }
+  .msc-lunchrow .when {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    width: 56px;
+  }
+  .msc-lunchrow .tme {
+    flex: 1 1 auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+  .msc-lunchrow .g {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 4px 8px;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+  .msc-foot {
+    margin: 9px 2px 0;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+    line-height: 1.45;
+  }
+  .msc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .msc-link:active { background: var(--accent-soft); }
+
+  /* 층별 안내 · 검색 */
+  .msc-search {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: -0.3px;
+    -webkit-appearance: none;
+    appearance: none;
+    line-height: 1.3;
+  }
+  .msc-search::placeholder { color: var(--muted); font-size: 12.5px; }
+  .msc-search:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .msc-res { margin-top: 6px; }
+  .msc-rescap {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: -0.1px;
+    margin: 6px 2px 2px;
+  }
+  .msc-hit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    padding: 10px 4px;
+    cursor: pointer;
+  }
+  .msc-hit:last-child { border-bottom: 0; }
+  .msc-hit:active { background: var(--accent-soft); }
+  .msc-hit .fb {
+    flex: 0 0 auto;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 7px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 6px;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .msc-hit .nm {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .msc-hit .nm mark {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 0 1px;
+  }
+  .msc-hit .ct {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+    max-width: 84px;
+    text-align: right;
+    line-height: 1.25;
+  }
+  .msc-empty {
+    padding: 16px 4px 14px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    letter-spacing: -0.3px;
+    line-height: 1.5;
+  }
+  .msc-floors { display: flex; gap: 5px; margin-top: 10px; }
+  .msc-floorbtn {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    padding: 9px 0;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .msc-floorbtn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .msc-group { margin-top: 12px; }
+  .msc-gcat {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-bottom: 6px;
+  }
+  .msc-rooms { display: flex; flex-wrap: wrap; gap: 5px; }
+  .msc-room {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 6px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .msc-plan {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    cursor: zoom-in;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .msc-plan img { display: block; width: 100%; height: auto; }
+  .msc-plan.flash { animation: mscFlash 1.1s ease-out 1; }
+  @keyframes mscFlash {
+    0% { box-shadow: 0 0 0 3px var(--accent); }
+    100% { box-shadow: 0 0 0 3px transparent; }
+  }
+  .msc-planhint {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+  }
+
+  /* 학사일정 */
+  .msc-sum {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .msc-sum div {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 7px;
+    min-width: 0;
+  }
+  .msc-sum .k {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: -0.1px;
+  }
+  .msc-sum .v {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .msc-months {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .msc-monbtn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 8px 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .msc-monbtn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .msc-mhead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 2px 2px;
+  }
+  .msc-mname {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .msc-mcnt {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 3px 8px;
+    letter-spacing: -0.3px;
+  }
+  .msc-mnote {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: -0.2px;
+  }
+  .msc-ev {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  .msc-ev:last-child { border-bottom: 0; }
+  .msc-ev .d {
+    flex: 0 0 74px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 7px;
+    padding: 4px 4px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .msc-ev .e {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.45;
+    padding-top: 1px;
+    overflow-wrap: anywhere;
+  }
+  .msc-ev.hol .d { background: #fdeceb; color: #b3261e; }
+  .msc-ev.hol .e { color: #a0201a; }
+  .msc-ev.vac .d { background: #e2f2e8; color: #1b6b45; }
+  .msc-ev.vac .e { color: #1b6b45; font-weight: 700; }
   @media (prefers-color-scheme: dark) {
-    .ms-badge { background: #22392e; color: #a9dcc4; }
+    .msc-badge { background: #22392e; color: #a9dcc4; }
+    .msc-trow.lunch { background: #1d3228; }
+    .msc-trow.lunch .lab, .msc-trow.lunch .tme, .msc-trow.lunch .msc-note { color: #a9dcc4; }
+    .msc-lunchrow .g, .msc-mcnt { background: #22392e; color: #a9dcc4; }
+    .msc-hit .fb { color: #08211a; }
+    .msc-ev.hol .d { background: #3a2220; color: #ffb4ab; }
+    .msc-ev.hol .e { color: #ffb4ab; }
+    .msc-ev.vac .d { background: #1a3a2a; color: #8fe0b4; }
+    .msc-ev.vac .e { color: #8fe0b4; }
   }
 
   /* ===== 사진 확대 뷰어 ===== */
@@ -1126,7 +1488,7 @@
     <button class="tab" id="tabMisong" type="button" role="tab" aria-selected="false" aria-controls="misongView">미송</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v1.4</span>
+    <span class="version-tag">v1.5</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -1188,10 +1550,11 @@
 </div>
 
 <div class="ms-view" id="misongView" hidden>
-  <div class="ms-bar" id="msBar" role="group" aria-label="자료 분류"></div>
+  <div class="ms-subbar" id="msSubbar" role="tablist" aria-label="미송 자료 보기"></div>
   <div class="ms-main">
-    <div id="msList"></div>
-    <div class="ms-hint">사진을 누르면 크게 볼 수 있어요 · 두 손가락으로 확대</div>
+    <section id="msScheduleSec" aria-label="일일시정표"></section>
+    <section id="msFloorSec" aria-label="층별 안내" hidden></section>
+    <section id="msCalSec" aria-label="학사일정" hidden></section>
   </div>
 </div>
 
@@ -2344,91 +2707,497 @@ function shiftAttMonth(delta) {
   renderAttendance();
 }
 
-/* ===== 미송 탭 — 학교 자료 사진 ===== */
-const MISONG_PHOTOS = [
-  {
-    id: "floor-map",
-    cat: "floor",
-    title: "층별 안내도 (1F~5F)",
-    sub: "1F~5F 평면도 및 도움반·교무실 위치",
-    src: "assets/floor-map.jpg",
-    alt: "미송초 층별 안내도 — 1층부터 5층까지 평면도와 교실 배치"
-  },
-  {
-    id: "daily-schedule",
-    cat: "daily",
-    title: "일일시정표 · 점심시간",
-    sub: "학년별 등교·수업·3회 점심 배식 시정표",
-    src: "assets/daily-schedule.jpg",
-    alt: "미송초 일일시정표와 학년별 점심시간 표"
-  },
-  {
-    id: "academic-calendar",
-    cat: "calendar",
-    title: "2026학년도 학사일정",
-    sub: "연간 수업일수 190일 · 방학 및 행사 일정표",
-    src: "assets/academic-calendar.jpg",
-    alt: "2026학년도 미송초 학사일정 달력"
-  }
-];
-
-const MISONG_CATS = [
-  { id: "all", label: "전체" },
-  { id: "floor", label: "층별 안내도" },
-  { id: "daily", label: "일일시정표" },
+/* ===== 미송 탭 (v1.5) — 시정표 · 층별 안내 · 학사일정 ===== */
+const MS_SUBS = [
+  { id: "schedule", label: "시정표" },
+  { id: "floor", label: "층별 안내" },
   { id: "calendar", label: "학사일정" }
 ];
 
-let msCat = "all";
-const msBarEl = document.getElementById("msBar");
-const msListEl = document.getElementById("msList");
+/* 일일시정표 (원본: IMG_4519) — [활동내용, 시정, 비고, 점심여부] */
+const MS_SCHED = [
+  { id: "g12", label: "1·2학년", rows: [
+    ["학생등교", "08:40", "등교 및 수업준비"],
+    ["아침활동", "08:40~09:00", ""],
+    ["1교시", "09:00~09:40", ""],
+    ["2교시", "09:50~10:30", ""],
+    ["3교시", "10:40~11:20", ""],
+    ["점심시간", "11:20~12:00", "1·2학년 배식", 1],
+    ["쉬는시간", "12:00~12:10", ""],
+    ["4교시", "12:10~12:50", ""],
+    ["5교시", "13:00~13:40", ""],
+    ["6교시", "13:50~14:30", ""]
+  ] },
+  { id: "g34", label: "3·4학년", rows: [
+    ["학생등교", "08:40", "등교 및 수업준비"],
+    ["아침활동", "08:40~09:00", ""],
+    ["1교시", "09:00~09:40", ""],
+    ["2교시", "09:50~10:30", ""],
+    ["3교시", "10:40~11:20", ""],
+    ["4교시", "11:30~12:10", ""],
+    ["점심시간", "12:10~12:50", "3·4학년 배식", 1],
+    ["쉬는시간", "12:50~13:00", ""],
+    ["5교시", "13:00~13:40", ""],
+    ["6교시", "13:50~14:30", ""]
+  ] },
+  { id: "g56", label: "5·6학년", rows: [
+    ["학생등교", "08:40", "등교 및 수업준비"],
+    ["아침활동", "08:40~09:00", ""],
+    ["1교시", "09:00~09:40", ""],
+    ["2교시", "09:50~10:30", ""],
+    ["3교시", "10:40~11:20", ""],
+    ["4교시", "11:30~12:10", ""],
+    ["5교시", "12:20~13:00", ""],
+    ["점심시간", "13:00~13:40", "5·6학년 배식", 1],
+    ["쉬는시간", "13:40~13:50", ""],
+    ["6교시", "13:50~14:30", ""]
+  ] }
+];
 
-function renderMisongBar() {
-  msBarEl.innerHTML = "";
-  MISONG_CATS.forEach(c => {
-    const on = msCat === c.id;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "ms-pill" + (on ? " active" : "");
-    b.setAttribute("aria-pressed", on ? "true" : "false");
-    b.textContent = c.label;
-    if (c.id === "all") {
-      const n = document.createElement("span");
-      n.className = "n";
-      n.textContent = String(MISONG_PHOTOS.length);
-      b.appendChild(n);
-    }
-    b.onclick = () => { msCat = c.id; renderMisong(); };
-    msBarEl.appendChild(b);
+const MS_LUNCH = [
+  { when: "3교시 후", time: "11:20~12:00", grade: "1·2학년" },
+  { when: "4교시 후", time: "12:10~12:50", grade: "3·4학년" },
+  { when: "5교시 후", time: "13:00~13:40", grade: "5·6학년" }
+];
+
+/* 층별 안내 (원본: IMG_4514) */
+function msCls(g, from, to) {
+  const a = [];
+  for (let i = from; i <= to; i++) a.push(g + "-" + i, g + "학년" + i + "반", g + "학년 " + i + "반");
+  return { n: from === to ? g + "학년 " + from + "반" : g + "학년 " + from + "~" + to + "반", a: a };
+}
+
+const MS_FLOORS = [
+  { id: "1f", label: "1F", groups: [
+    { cat: "학년 교실", items: [
+      msCls(1, 1, 5),
+      { n: "학습도움반 1~4반", a: ["학습도움반", "도움반", "도움반1", "도움반2", "도움반3", "도움반4", "학습도움반1", "학습도움반2", "학습도움반3", "학습도움반4"] }
+    ] },
+    { cat: "특별실 · 돌봄", items: [
+      { n: "시청각실", a: ["시청각"] },
+      { n: "돌봄교실(가온·누리·다솜반)", a: ["돌봄", "돌봄교실", "가온반", "누리반", "다솜반", "돌봄교실 가온", "돌봄교실 누리", "돌봄교실 다솜"] },
+      { n: "돌봄교실1", a: ["돌봄"] }
+    ] },
+    { cat: "행정 · 지원", items: [
+      { n: "행정실", a: ["행정"] },
+      { n: "보건실", a: ["보건", "양호실"] },
+      { n: "문서고", a: [] }
+    ] },
+    { cat: "유치원", items: [
+      { n: "유치원", a: ["유치원교실"] }
+    ] }
+  ] },
+  { id: "2f", label: "2F", groups: [
+    { cat: "학년 교실", items: [ msCls(1, 6, 8), msCls(2, 1, 5) ] },
+    { cat: "특별실 · 돌봄 · 급식", items: [
+      { n: "3학년영어실 / 돌봄교실1", a: ["3학년영어실", "영어실", "돌봄교실1", "돌봄"] },
+      { n: "컴퓨터실", a: ["컴퓨터"] },
+      { n: "도서실", a: ["도서관"] },
+      { n: "돌봄교실2", a: ["돌봄"] },
+      { n: "식당(1~3)", a: ["식당", "급식실", "식당1", "식당2", "식당3"] }
+    ] },
+    { cat: "행정 · 지원", items: [
+      { n: "교장실", a: ["교장"] },
+      { n: "교무실", a: ["교무"] },
+      { n: "1학년연구실", a: ["1학년 연구실"] },
+      { n: "방송실", a: ["방송"] }
+    ] },
+    { cat: "상담 · 휴게", items: [
+      { n: "달빛누리실(민원전담실)", a: ["달빛누리", "민원실", "민원전담실"] },
+      { n: "하모니룸(휴게실)", a: ["하모니룸", "휴게실"] },
+      { n: "인쇄실", a: ["인쇄"] }
+    ] }
+  ] },
+  { id: "3f", label: "3F", groups: [
+    { cat: "학년 교실", items: [ msCls(2, 6, 9), msCls(3, 1, 8) ] },
+    { cat: "특별실 · 돌봄", items: [
+      { n: "다목적강당", a: ["강당", "다목적강당"] },
+      { n: "돌봄교실(꿈아띠반)", a: ["돌봄", "돌봄교실", "꿈아띠반"] },
+      { n: "돌봄교실2", a: ["돌봄"] },
+      { n: "방과후교실1", a: ["방과후"] },
+      { n: "과학실1", a: ["과학실"] },
+      { n: "과학실2", a: ["과학실"] }
+    ] },
+    { cat: "연구 · 회의", items: [
+      { n: "2학년연구실", a: ["2학년 연구실"] },
+      { n: "3학년연구실", a: ["3학년 연구실"] },
+      { n: "학운위실(다목적 회의실)", a: ["학운위실", "회의실", "다목적 회의실"] }
+    ] },
+    { cat: "상담 · 지원", items: [
+      { n: "다목적실1", a: ["다목적실"] },
+      { n: "다목적실2", a: ["다목적실"] },
+      { n: "Wee클래스", a: ["wee", "위클래스", "wee클래스"] },
+      { n: "햇살누리(상담실)", a: ["햇살누리", "상담실"] },
+      { n: "자료실", a: ["자료"] }
+    ] }
+  ] },
+  { id: "4f", label: "4F", groups: [
+    { cat: "학년 교실", items: [ msCls(3, 9, 9), msCls(4, 1, 10), msCls(5, 1, 5) ] },
+    { cat: "특별실 · 돌봄", items: [
+      { n: "4학년영어실 / 돌봄교실3", a: ["4학년영어실", "영어실", "돌봄교실3", "돌봄"] },
+      { n: "5학년영어실 / 돌봄교실4", a: ["5학년영어실", "영어실", "돌봄교실4", "돌봄"] },
+      { n: "5·6학년영어실", a: ["영어실", "56학년영어실"] }
+    ] },
+    { cat: "연구 · 상담", items: [
+      { n: "4학년연구실", a: ["4학년 연구실"] },
+      { n: "5학년연구실", a: ["5학년 연구실"] },
+      { n: "다온누리(상담실)", a: ["다온누리", "상담실"] }
+    ] }
+  ] },
+  { id: "5f", label: "5F", groups: [
+    { cat: "학년 교실", items: [ msCls(5, 6, 11), msCls(6, 1, 10) ] },
+    { cat: "특별실", items: [
+      { n: "6학년영어실 / 방과후교실3", a: ["6학년영어실", "영어실", "방과후교실3", "방과후"] }
+    ] },
+    { cat: "연구 · 상담", items: [
+      { n: "6학년연구실", a: ["6학년 연구실"] },
+      { n: "전담실", a: ["전담"] },
+      { n: "슬기누리(상담실)", a: ["슬기누리", "상담실"] }
+    ] },
+    { cat: "지원", items: [
+      { n: "자료실", a: ["자료"] },
+      { n: "악기실", a: ["악기"] },
+      { n: "휴게실", a: ["휴게"] }
+    ] }
+  ] }
+];
+
+/* 2026학년도 학사일정 (원본: IMG_4520) — [날짜, 일정, 종류(hol=휴일, vac=방학)] */
+const MS_CAL = [
+  { m: 3, days: 21, ev: [
+    ["3.1(일)", "삼일절", "hol"],
+    ["3.2(월)", "대체공휴일", "hol"],
+    ["3.3(화)", "시업식(1교시)", ""],
+    ["3.3(화)", "입학식(10:30~)", ""],
+    ["3.12(목)", "1학기 정·부회장 임원선거", ""],
+    ["3.17(화)", "학교교육과정설명회(학부모총회)", ""],
+    ["3.23~27", "여울림 나눔주간①", ""]
+  ] },
+  { m: 4, days: 22, ev: [
+    ["4.6~10", "친구사랑 및 안전교육실천주간", ""],
+    ["4.13~17", "진로 인성검사", ""],
+    ["4.13~24", "과학의달 행사", ""],
+    ["4.17(금)", "장애이해교육", ""],
+    ["4.29~30", "학부모 공개수업", ""]
+  ] },
+  { m: 5, days: 17, ev: [
+    ["5.1(금)", "개교기념일", "hol"],
+    ["5.4(월)", "재량휴업일", "vac"],
+    ["5.5(화)", "어린이날", "hol"],
+    ["5.18~29", "3~6학년 PAPS", ""],
+    ["5.25(화)", "대체공휴일", "hol"]
+  ] },
+  { m: 6, days: 21, ev: [
+    ["6.3(수)", "지방선거일 임시공휴일", "hol"],
+    ["6.6(토)", "현충일", "hol"],
+    ["6.8~12", "체격검사(2,3,5,6)", ""],
+    ["6.15~19", "여울림 나눔주간②", ""],
+    ["6.22~26", "통일교육주간", ""]
+  ] },
+  { m: 7, days: 16, ev: [
+    ["7.13~17", "여름방학대비 안전교육주간", ""],
+    ["7.17(금)", "제헌절", "hol"],
+    ["7.22(수)", "여름방학식(1교시)", ""],
+    ["7.23~8.12", "여름방학기간(21일)", "vac"]
+  ] },
+  { m: 8, days: 12, ev: [
+    ["8.13(목)", "여름방학개학식", ""],
+    ["8.15(토)", "광복절", "hol"],
+    ["8.17(월)", "대체공휴일", "hol"],
+    ["8.20(목)", "2학기 정·부회장 임원선거", ""],
+    ["8.31~10.30", "생존수영", ""],
+    ["8.31~9.4", "인성교육실천주간", ""],
+    ["8.31~9.18", "배움중심장학주간", ""]
+  ] },
+  { m: 9, days: 19, ev: [
+    ["9.14~18", "여울림 나눔주간③", ""],
+    ["9.24~27", "추석 연휴", "hol"],
+    ["9.28(월)", "재량휴업일", "vac"]
+  ] },
+  { m: 10, days: 20, ev: [
+    ["10.3(금)", "개천절", "hol"],
+    ["10.5(월)", "대체공휴일", "hol"],
+    ["10.6~8", "대운동회", ""],
+    ["10.9(목)", "한글날", "hol"],
+    ["10.12~16", "교내 줄넘기대회", ""],
+    ["10.19~23", "독도교육주간", ""],
+    ["10.19~23", "교육가족걷기챌린지", ""]
+  ] },
+  { m: 11, days: 21, ev: [
+    ["11.2~6", "토의토론주간", ""],
+    ["11.9~13", "늘봄학교 공개수업②", ""]
+  ] },
+  { m: 12, days: 22, ev: [
+    ["12.9(수)", "2027년 전교회장단 선거", ""],
+    ["12.21~25", "겨울방학대비 안전교육주간", ""],
+    ["12.25(금)", "성탄절", "hol"],
+    ["12.31(목)", "종업식(1교시)", ""],
+    ["12.31(목)", "졸업식(10:00)", ""]
+  ] },
+  { m: 1, days: null, note: "겨울방학 기간", ev: [
+    ["1.1(금)", "신정", "hol"],
+    ["1.1~2.28", "겨울방학기간(59일)", "vac"]
+  ] },
+  { m: 2, days: null, note: "겨울방학 기간", ev: [
+    ["2.6~8", "설 연휴", "hol"],
+    ["2.9(화)", "대체공휴일", "hol"],
+    ["—", "새학기 준비 전직원 출근(미정)", ""]
+  ] }
+];
+
+const MS_PHOTO = {
+  daily: { title: "일일시정표 · 점심시간", src: "assets/daily-schedule.jpg", alt: "미송초 일일시정표와 학년별 점심시간 표" },
+  floorMap: { title: "층별 안내도 (1F~5F)", src: "assets/floor-map.jpg", alt: "미송초 층별 안내도 — 1층부터 5층까지 평면도와 교실 배치" },
+  calendar: { title: "2026학년도 학사일정", src: "assets/academic-calendar.jpg", alt: "2026학년도 미송초 학사일정 달력" }
+};
+
+let msSub = "schedule";
+let msGrade = "g12";
+let msFloor = "1f";
+let msQuery = "";
+const msMonthNow = new Date().getMonth() + 1;
+let msMonth = MS_CAL.some(m => m.m === msMonthNow) ? msMonthNow : 12;
+
+const msSubbarEl = document.getElementById("msSubbar");
+const msScheduleSec = document.getElementById("msScheduleSec");
+const msFloorSec = document.getElementById("msFloorSec");
+const msCalSec = document.getElementById("msCalSec");
+
+function msEsc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function msNorm(s) {
+  return String(s || "").toLowerCase().replace(/[\s·\/\-_,.()\[\]~]/g, "");
+}
+
+function renderMsSubbar() {
+  msSubbarEl.innerHTML = MS_SUBS.map(s => {
+    const on = msSub === s.id;
+    return '<button type="button" class="ms-spill' + (on ? " active" : "") +
+      '" role="tab" aria-selected="' + (on ? "true" : "false") +
+      '" data-sub="' + s.id + '">' + s.label + "</button>";
+  }).join("");
+}
+
+function renderMsSchedule() {
+  const g = MS_SCHED.find(x => x.id === msGrade) || MS_SCHED[0];
+  const seg = MS_SCHED.map(x =>
+    '<button type="button" data-grade="' + x.id + '" class="' + (x.id === g.id ? "active" : "") +
+    '" aria-pressed="' + (x.id === g.id ? "true" : "false") + '">' + x.label + "</button>"
+  ).join("");
+  const rows = g.rows.map(r => {
+    const lunch = r[3] ? " lunch" : "";
+    const note = r[2] ? '<span class="msc-note">' + msEsc(r[2]) + "</span>" : "";
+    const time = msEsc(r[1]).replace("~", " <span style=\"opacity:.65\">~</span> ");
+    return '<div class="msc-trow' + lunch + '"><span class="lab">' + msEsc(r[0]) + note +
+      '</span><span class="tme">' + time + "</span></div>";
+  }).join("");
+  const lunchRows = MS_LUNCH.map(l =>
+    '<div class="msc-lunchrow"><span class="when">' + msEsc(l.when) + '</span><span class="tme">' +
+    msEsc(l.time) + '</span><span class="g">' + msEsc(l.grade) + "</span></div>"
+  ).join("");
+
+  msScheduleSec.innerHTML =
+    '<div class="msc-card">' +
+      '<div class="msc-head"><h2 class="msc-title">일일시정표</h2>' +
+        '<div class="msc-seg" role="group" aria-label="학년군 선택">' + seg + "</div>" +
+      "</div>" +
+      '<div class="msc-times">' + rows + "</div>" +
+    "</div>" +
+    '<div class="msc-card">' +
+      '<div class="msc-head"><h2 class="msc-title">점심시간 3회 운영</h2>' +
+        '<span class="msc-badge">학년별 배식</span></div>' +
+      "<div>" + lunchRows + "</div>" +
+      '<p class="msc-foot">※ 급식일정은 원활한 학교운영일정 등에 의해 변경될 수 있음.</p>' +
+      '<button type="button" class="msc-link" data-photo="daily">원본 시정표 사진 보기</button>' +
+    "</div>";
+}
+
+function msFind(q) {
+  const n = msNorm(q);
+  if (!n) return [];
+  const hits = [];
+  MS_FLOORS.forEach(f => {
+    f.groups.forEach(g => {
+      g.items.forEach(it => {
+        const hitName = msNorm(it.n).indexOf(n) !== -1;
+        const hitAlt = (it.a || []).some(x => msNorm(x).indexOf(n) !== -1);
+        if (hitName || hitAlt) hits.push({ floor: f, cat: g.cat, item: it });
+      });
+    });
   });
+  return hits;
+}
+
+function msHi(name, q) {
+  const qq = String(q || "").trim();
+  if (!qq) return msEsc(name);
+  const i = String(name).toLowerCase().indexOf(qq.toLowerCase());
+  if (i < 0) {
+    // 이름에는 없고 별칭으로 걸린 경우 — 검색어가 속한 낱말을 강조
+    return msEsc(name);
+  }
+  return msEsc(name.slice(0, i)) + "<mark>" + msEsc(name.slice(i, i + qq.length)) + "</mark>" +
+    msEsc(name.slice(i + qq.length));
+}
+
+function msHitHTML(h, q) {
+  return '<button type="button" class="msc-hit" data-jump="' + h.floor.id + '">' +
+    '<span class="fb">' + h.floor.label + "</span>" +
+    '<span class="nm">' + msHi(h.item.n, q) + "</span>" +
+    '<span class="ct">' + msEsc(h.cat) + "</span></button>";
+}
+
+function renderMsFloorBody() {
+  const f = MS_FLOORS.find(x => x.id === msFloor) || MS_FLOORS[0];
+  const groups = f.groups.map(g =>
+    '<div class="msc-group"><div class="msc-gcat">' + msEsc(g.cat) + '</div><div class="msc-rooms">' +
+    g.items.map(it => '<span class="msc-room">' + msEsc(it.n) + "</span>").join("") +
+    "</div></div>"
+  ).join("");
+  return {
+    pills: MS_FLOORS.map(x =>
+      '<button type="button" class="msc-floorbtn' + (x.id === f.id ? " active" : "") +
+      '" data-floor="' + x.id + '" aria-pressed="' + (x.id === f.id ? "true" : "false") + '">' + x.label + "</button>"
+    ).join(""),
+    body: groups,
+    plan: '<button type="button" class="msc-plan" data-photo="plan:' + f.id + '" aria-label="' + f.label +
+      ' 평면도 크게 보기"><img src="assets/floor-' + f.id + '.jpg" alt="미송초 ' + f.label +
+      ' 평면도 — 교실과 시설 배치" decoding="async"></button>'
+  };
+}
+
+function renderMsFloor() {
+  const r = renderMsFloorBody();
+  msFloorSec.innerHTML =
+    '<div class="msc-card">' +
+      '<div class="msc-head"><h2 class="msc-title">층별 안내</h2><span class="msc-badge">1F ~ 5F</span></div>' +
+      '<input class="msc-search" id="msSearch" type="search" autocomplete="off" ' +
+        'placeholder="교실/장소 검색 (도움반, 보건실, 3-2)" aria-label="교실·장소 검색" value="' + msEsc(msQuery) + '">' +
+      '<div class="msc-res" id="msSearchRes" hidden></div>' +
+      '<div id="msFloorWrap">' +
+        '<div class="msc-floors" role="group" aria-label="층 선택">' + r.pills + "</div>" +
+        '<div id="msFloorBody">' + r.body + "</div>" +
+        r.plan +
+        '<div class="msc-planhint">평면도를 누르면 크게 볼 수 있어요</div>' +
+      "</div>" +
+      '<button type="button" class="msc-link" data-photo="floorMap">전체 층별 안내도 원본</button>' +
+    "</div>";
+  msSearchRender();
+}
+
+function msSearchRender() {
+  const res = document.getElementById("msSearchRes");
+  const wrap = document.getElementById("msFloorWrap");
+  if (!res || !wrap) return;
+  const q = msQuery.trim();
+  if (!q) {
+    res.hidden = true;
+    wrap.hidden = false;
+    res.innerHTML = "";
+    return;
+  }
+  wrap.hidden = true;
+  res.hidden = false;
+  const hits = msFind(q);
+  if (!hits.length) {
+    res.innerHTML = '<div class="msc-empty">"' + msEsc(q) + '"에 해당하는 교실을 찾지 못했어요<br>다른 이름으로 찾아보세요 (예: 도움반, 보건실, 3-2)</div>';
+    return;
+  }
+  res.innerHTML = '<div class="msc-rescap">' + hits.length + "곳 · 누르면 해당 층으로 이동</div>" +
+    hits.map(h => msHitHTML(h, q)).join("");
+}
+
+function renderMsCalendar() {
+  const m = MS_CAL.find(x => x.m === msMonth) || MS_CAL[9];
+  const pills = MS_CAL.map(x =>
+    '<button type="button" class="msc-monbtn' + (x.m === m.m ? " active" : "") +
+    '" data-month="' + x.m + '" aria-pressed="' + (x.m === m.m ? "true" : "false") + '">' + x.m + "월</button>"
+  ).join("");
+  const rows = m.ev.map(e =>
+    '<div class="msc-ev' + (e[2] ? " " + e[2] : "") + '"><span class="d">' + msEsc(e[0]) +
+    '</span><span class="e">' + msEsc(e[1]) + "</span></div>"
+  ).join("");
+  const cnt = m.days ? '<span class="msc-mcnt">' + m.days + "일</span>" : "";
+  const note = m.days ? '<span class="msc-mnote">수업일수</span>'
+    : '<span class="msc-mnote">' + msEsc(m.note || "") + "</span>";
+
+  msCalSec.innerHTML =
+    '<div class="msc-card">' +
+      '<div class="msc-head"><h2 class="msc-title">2026학년도 학사일정</h2>' +
+        '<span class="msc-badge">총 수업일수 190일</span></div>' +
+      '<div class="msc-sum">' +
+        '<div><span class="k">1학기</span><span class="v">3.1~8.12 · 96일</span></div>' +
+        '<div><span class="k">2학기</span><span class="v">8.13~2.28 · 94일</span></div>' +
+        '<div><span class="k">총 수업일수</span><span class="v">190일</span></div>' +
+      "</div>" +
+      '<div class="msc-months" role="group" aria-label="월 선택">' + pills + "</div>" +
+      '<div class="msc-mhead"><span class="msc-mname">' + m.m + "월</span>" + cnt + note + "</div>" +
+      "<div>" + rows + "</div>" +
+      '<button type="button" class="msc-link" data-photo="calendar">원본 학사일정 사진 보기</button>' +
+    "</div>";
 }
 
 function renderMisong() {
-  renderMisongBar();
-  const list = MISONG_PHOTOS.filter(p => msCat === "all" || p.cat === msCat);
-  msListEl.innerHTML = "";
-  if (!list.length) {
-    const empty = document.createElement("div");
-    empty.className = "ms-empty";
-    empty.textContent = "이 분류에 등록된 자료가 없어요";
-    msListEl.appendChild(empty);
+  renderMsSubbar();
+  msScheduleSec.hidden = msSub !== "schedule";
+  msFloorSec.hidden = msSub !== "floor";
+  msCalSec.hidden = msSub !== "calendar";
+  if (msSub === "schedule") renderMsSchedule();
+  else if (msSub === "floor") renderMsFloor();
+  else renderMsCalendar();
+}
+
+function msPhotoFor(key) {
+  if (key.indexOf("plan:") === 0) {
+    const id = key.slice(5);
+    const f = MS_FLOORS.find(x => x.id === id) || MS_FLOORS[0];
+    return { title: f.label + " 평면도", src: "assets/floor-" + f.id + ".jpg", alt: "미송초 " + f.label + " 평면도 — 교실과 시설 배치" };
+  }
+  return MS_PHOTO[key] || null;
+}
+
+msSubbarEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-sub]");
+  if (!b) return;
+  msSub = b.getAttribute("data-sub");
+  renderMisong();
+});
+
+document.getElementById("misongView").addEventListener("click", e => {
+  const g = e.target.closest("[data-grade]");
+  if (g) { msGrade = g.getAttribute("data-grade"); renderMsSchedule(); return; }
+  const f = e.target.closest("[data-floor]");
+  if (f) { msFloor = f.getAttribute("data-floor"); renderMsFloor(); return; }
+  const mo = e.target.closest("[data-month]");
+  if (mo) { msMonth = Number(mo.getAttribute("data-month")); renderMsCalendar(); return; }
+  const j = e.target.closest("[data-jump]");
+  if (j) {
+    msFloor = j.getAttribute("data-jump");
+    msQuery = "";
+    renderMsFloor();
+    const plan = msFloorSec.querySelector(".msc-plan");
+    if (plan) {
+      plan.classList.add("flash");
+      try { plan.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (err) { plan.scrollIntoView(); }
+    }
     return;
   }
-  list.forEach(p => {
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "ms-card";
-    card.setAttribute("aria-label", p.title + " — " + p.sub + " (누르면 확대)");
-    card.innerHTML =
-      '<div class="ms-head"><div>' +
-      '<h2 class="ms-title">' + p.title + '</h2>' +
-      '<p class="ms-sub">' + p.sub + '</p>' +
-      '</div><span class="ms-badge">터치해 확대</span></div>' +
-      '<div class="ms-thumb"><img src="' + p.src + '" alt="' + p.alt + '" decoding="async"></div>';
-    card.onclick = () => openMsViewer(p, card);
-    msListEl.appendChild(card);
-  });
-}
+  const p = e.target.closest("[data-photo]");
+  if (p) {
+    const item = msPhotoFor(p.getAttribute("data-photo"));
+    if (item) openMsViewer(item, p);
+  }
+});
+
+document.getElementById("misongView").addEventListener("input", e => {
+  if (e.target && e.target.id === "msSearch") {
+    msQuery = e.target.value;
+    msSearchRender();
+  }
+});
 
 /* ===== 사진 확대 뷰어 ===== */
 const msViewerEl = document.getElementById("msViewer");
