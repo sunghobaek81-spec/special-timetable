@@ -63,6 +63,10 @@ function measure() {
     var r = el.getBoundingClientRect();
     return (el.id || el.type) + ' fs=' + getComputedStyle(el).fontSize + ' w=' + Math.round(r.width) + ' right=' + Math.round(r.right);
   });
+  var visInputs = inputs.filter(function (el) { return el.getBoundingClientRect().width > 0; }).map(function (el) {
+    var r = el.getBoundingClientRect();
+    return (el.id || el.getAttribute('aria-label') || el.type) + ' w=' + Math.round(r.width) + ' left=' + Math.round(r.left) + ' right=' + Math.round(r.right) + ' sw=' + el.scrollWidth + ' cw=' + el.clientWidth;
+  });
   var btns = [].slice.call(d.querySelectorAll('.pv-add, .pv-btn, .att-btn')).map(function (el) {
     var r = el.getBoundingClientRect();
     return (el.className.split(' ').pop()) + ' w=' + Math.round(r.width) + ' right=' + Math.round(r.right);
@@ -79,6 +83,7 @@ function measure() {
       ' hScrollPossible=' + (after > 0) + '\n' +
     'inputs(' + inputs.length + ') under16px(' + small.length + '): ' + fsz.join(' | ') + '\n' +
     'privateFields: ' + (pvInputs.join(' | ') || '-') + '\n' +
+    'visibleInputs: ' + (visInputs.join(' | ') || '-') + '\n' +
     'buttons: ' + (btns.join(' | ') || '-') + '\n' +
     'overflowOffenders(' + over.length + '): ' + (over.slice(0, 10).join(' | ') || '-') + '\n' +
     'active=' + (d.activeElement ? (d.activeElement.id || d.activeElement.tagName) : '-') + '\n' +
