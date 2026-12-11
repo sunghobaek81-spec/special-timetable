@@ -1951,6 +1951,256 @@
     .msm-nav { background: #202723; }
     .msm-day.on .w, .msm-day.on .d { color: #08211a; }
   }
+
+  /* ===== 🔒 전용 탭 (v2.4) ===== */
+  .tab-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 9px;
+  }
+  .tab-lock svg { display: block; width: 17px; height: 17px; }
+  .tab-lock:active { transform: scale(0.94); }
+
+  .pv-view { padding: 12px 12px 30px; max-width: 620px; margin: 0 auto; }
+  .pv-lockcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 18px 18px;
+    max-width: 340px;
+    margin: 9vh auto 0;
+    text-align: center;
+  }
+  .pv-lockic {
+    width: 46px; height: 46px;
+    margin: 0 auto 11px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .pv-lockic svg { width: 22px; height: 22px; }
+  .pv-lockt { font-size: 15px; font-weight: 800; letter-spacing: -0.4px; }
+  .pv-locks { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+  .pv-form { display: flex; gap: 6px; margin-top: 14px; }
+  .pv-in {
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .pv-in::placeholder { color: var(--muted); opacity: 0.85; }
+  .pv-form .pv-in { flex: 1; text-align: center; font-size: 16px; letter-spacing: 3px; padding: 10px 11px; }
+  .pv-btn {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 9px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pv-btn:disabled { opacity: 0.55; }
+  .pv-err {
+    min-height: 15px;
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #c0392b;
+  }
+  .pv-shake { animation: pvShake 0.32s; }
+  @keyframes pvShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-3px); }
+  }
+
+  .pv-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 2px 9px;
+  }
+  .pv-head-t { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.1px; }
+  .pv-state { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pv-lockbtn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pv-tabs { display: flex; gap: 5px; margin-bottom: 10px; }
+  .pv-tab {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 8px 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pv-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .pv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .pv-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin: 0 0 9px;
+  }
+  .pv-h .n { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pv-hint { font-size: 10.5px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; }
+
+  .pv-pills {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    margin-bottom: 8px;
+  }
+  .pv-pills::-webkit-scrollbar { display: none; }
+  .pv-pill {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .pv-pill.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .pv-row { display: flex; gap: 5px; align-items: center; }
+  .pv-row + .pv-row { margin-top: 5px; }
+  .pv-row .pv-in { flex: 1; }
+  .pv-row .pv-in.pv-date { flex: 0 0 auto; width: 116px; font-size: 12px; padding: 9px 6px; }
+  .pv-row .pv-in.pv-money { flex: 0 0 96px; width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
+  .pv-add {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pv-list { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+  .pv-item {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 7px 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .pv-item .pv-tx { flex: 1; min-width: 0; word-break: break-word; }
+  .pv-item .pv-tx.done { text-decoration: line-through; color: var(--muted); }
+  .pv-meta { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-bottom: 1px; letter-spacing: 0.1px; }
+  .pv-del {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1;
+    padding: 2px 3px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pv-del:active { background: var(--border); }
+  .pv-check {
+    width: 18px; height: 18px;
+    margin: 1px 0 0;
+    padding: 0;
+    border: 1.6px solid var(--border);
+    border-radius: 5px;
+    background: var(--card);
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .pv-check.on { background: var(--accent); border-color: var(--accent); }
+
+  .pv-area {
+    width: 100%;
+    min-height: 210px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.65;
+    padding: 10px 11px;
+  }
+  .pv-memofoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+
+  .pv-sum {
+    display: flex;
+    gap: 6px;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 9px 10px;
+    margin-bottom: 10px;
+  }
+  .pv-sum > div { flex: 1; min-width: 0; }
+  .pv-sum .k { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .pv-sum .v { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.4px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .pv-sum .v.neg { color: #c0392b; }
+  .pv-setrow { display: flex; align-items: center; gap: 6px; margin-bottom: 9px; }
+  .pv-setrow .k { font-size: 11.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .pv-setrow .pv-in { flex: 1; text-align: right; font-variant-numeric: tabular-nums; }
+  .pv-empty { padding: 16px 4px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1960,9 +2210,10 @@
     <button class="tab active" id="tabMisong" type="button" role="tab" aria-selected="true" aria-controls="misongView">미송</button>
     <button class="tab" id="tabAttendance" type="button" role="tab" aria-selected="false" aria-controls="attendanceView">출근부</button>
     <button class="tab" id="tabTimetable" type="button" role="tab" aria-selected="false" aria-controls="timetableView">시간표</button>
+    <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)" title="부장 전용 (비밀번호 잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v2.3</span>
+    <span class="version-tag">v2.4</span>
     <button class="live-status" id="liveStatus" type="button" aria-label="읽기 전용 (눌러서 수정 모드 전환)" title="읽기 전용 (눌러서 수정 모드 전환)">🔒</button>
   </div>
 </div>
@@ -2051,6 +2302,33 @@
     <button class="ms-v-btn" id="msVOut" type="button" aria-label="축소">−</button>
     <button class="ms-v-btn fit" id="msVReset" type="button">맞춤</button>
     <button class="ms-v-btn" id="msVIn" type="button" aria-label="확대">+</button>
+  </div>
+</div>
+
+<div class="pv-view" id="privateView" hidden>
+  <div class="pv-lockcard" id="pvLockCard">
+    <div class="pv-lockic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+        <path d="M7.6 10.4V8a4.4 4.4 0 0 1 8.8 0v2.4"/>
+        <rect x="4.8" y="10.2" width="14.4" height="9.6" rx="2.8"/>
+        <path d="M12 13.9v2.4"/>
+      </svg>
+    </div>
+    <div class="pv-lockt">부장 전용</div>
+    <div class="pv-locks">비밀번호를 입력하면 열려요</div>
+    <form class="pv-form" id="pvForm" autocomplete="off">
+      <input class="pv-in" id="pvPass" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="비밀번호" aria-label="전용 탭 비밀번호">
+      <button class="pv-btn" id="pvGo" type="submit">확인</button>
+    </form>
+    <div class="pv-err" id="pvErr" role="alert" aria-live="polite"></div>
+  </div>
+  <div id="pvBody" hidden>
+    <div class="pv-head">
+      <div><span class="pv-head-t">부장 전용</span> <span class="pv-state" id="pvState"></span></div>
+      <button class="pv-lockbtn" id="pvLockBtn" type="button">잠금</button>
+    </div>
+    <div class="pv-tabs" id="pvTabs" role="tablist" aria-label="전용 탭 안 보기"></div>
+    <div id="pvPanel"></div>
   </div>
 </div>
 
@@ -4443,6 +4721,513 @@ iepViewEl.addEventListener("click", e => {
   }
 });
 
+/* ===== 🔒 전용 탭 (v2.4) — 비밀번호 잠금 · AES-GCM 암호화 저장 =====
+   비밀번호 평문은 소스에 없다. 입력한 비밀번호로 PBKDF2-HMAC-SHA256(210,000회) 키를
+   유도해 검증용 암호문(PV_CHECK)을 풀어 보고, 열리면 그 키로 보관함 JSON을 AES-256-GCM
+   으로 암·복호화한다. 잠금 해제 상태는 sessionStorage에만 남는다. */
+const PV_KDF = { salt: "ZYj9dK9lGG9RggyOuQiOjg==", iter: 210000 };
+const PV_CHECK = { iv: "hvj4ujpJqNQY9zvg", ct: "RaACzPY/vz1WLQvnEJLLzrTbsPR1h08/yrpWHOZ87A96" };
+const PV_AAD_CHECK = "set.private.check.v1";
+const PV_AAD_VAULT = "set.private.vault.v1";
+const PV_SS_KEY = "set.private.k1";
+const PV_LS_VAULT = "set.private.vault.l1";
+const PV_STUDENTS = ["강태현", "남소율", "김라윤", "제하윤", "김이안", "김하늬", "김다예", "이서율"];
+const PV_SUBS = [["journal", "일지"], ["todo", "할일"], ["memo", "메모"], ["budget", "예산"]];
+
+const pvViewEl = document.getElementById("privateView");
+const pvLockCardEl = document.getElementById("pvLockCard");
+const pvBodyEl = document.getElementById("pvBody");
+const pvFormEl = document.getElementById("pvForm");
+const pvPassEl = document.getElementById("pvPass");
+const pvErrEl = document.getElementById("pvErr");
+const pvStateEl = document.getElementById("pvState");
+const pvTabsEl = document.getElementById("pvTabs");
+const pvPanelEl = document.getElementById("pvPanel");
+const tabPrivateEl = document.getElementById("tabPrivate");
+const pvLockBtnEl = document.getElementById("pvLockBtn");
+
+let pvKey = null;
+let pvUnlocked = false;
+let pvBusy = false;
+let pvSub = "journal";
+let pvPill = "전체";
+let pvJDate = "";
+let pvBDate = "";
+let pvSaveTimer = null;
+let pvData = pvEmptyState();
+
+const pvEnc = new TextEncoder();
+
+function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] } }; }
+function pvEsc(s) { return msEsc(s); }
+function pvUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function pvToday() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function pvFmtDay(v) {
+  const s = String(v || "");
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(5).replace("-", ".") : s;
+}
+function pvWon(n) { return (Math.round(Number(n) || 0)).toLocaleString("ko-KR") + "원"; }
+function pvB64ToBuf(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function pvBufToB64(buf) {
+  const u = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s);
+}
+function pvState(t) { if (pvStateEl) pvStateEl.textContent = t || ""; }
+
+/* ---- 암호화 ---- */
+async function pvDeriveKey(pass) {
+  const base = await crypto.subtle.importKey("raw", pvEnc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: pvB64ToBuf(PV_KDF.salt), iterations: PV_KDF.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]
+  );
+}
+async function pvCheckKey(key) {
+  try {
+    await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: pvB64ToBuf(PV_CHECK.iv), additionalData: pvEnc.encode(PV_AAD_CHECK) },
+      key, pvB64ToBuf(PV_CHECK.ct)
+    );
+    return true;
+  } catch (e) { return false; }
+}
+async function pvEncryptVault(obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: pvEnc.encode(PV_AAD_VAULT) },
+    pvKey, pvEnc.encode(JSON.stringify(obj))
+  );
+  return { v: 1, iv: pvBufToB64(iv), ct: pvBufToB64(ct), at: Date.now() };
+}
+async function pvDecryptVault(rec, key) {
+  const pt = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: pvB64ToBuf(rec.iv), additionalData: pvEnc.encode(PV_AAD_VAULT) },
+    key, pvB64ToBuf(rec.ct)
+  );
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+
+function pvVaultRef() {
+  try {
+    if (typeof firebase === "undefined" || !firebase.apps || !firebase.apps.length) return null;
+    return firebase.app().database().ref("timetable/privateVault");
+  } catch (e) { return null; }
+}
+
+function pvNorm(raw) {
+  const out = pvEmptyState();
+  if (!raw || typeof raw !== "object") return out;
+  if (Array.isArray(raw.journal)) {
+    out.journal = raw.journal.filter(x => x && x.text).map(x => ({
+      id: String(x.id || pvUid()), student: String(x.student || "전체"),
+      date: String(x.date || ""), text: String(x.text), ts: Number(x.ts) || 0
+    }));
+  }
+  if (Array.isArray(raw.todos)) {
+    out.todos = raw.todos.filter(x => x && x.text).map(x => ({
+      id: String(x.id || pvUid()), text: String(x.text), done: !!x.done, ts: Number(x.ts) || 0
+    }));
+  }
+  out.memo = typeof raw.memo === "string" ? raw.memo : "";
+  if (raw.budget && typeof raw.budget === "object") {
+    out.budget.total = Math.max(0, Math.round(Number(raw.budget.total) || 0));
+    if (Array.isArray(raw.budget.items)) {
+      out.budget.items = raw.budget.items.filter(x => x && (x.label || x.amount)).map(x => ({
+        id: String(x.id || pvUid()), date: String(x.date || ""),
+        label: String(x.label || ""), amount: Math.round(Math.abs(Number(x.amount) || 0)), ts: Number(x.ts) || 0
+      }));
+    }
+  }
+  return out;
+}
+
+async function pvLoadVault() {
+  let rec = null;
+  const ref = pvVaultRef();
+  if (ref) {
+    try { rec = (await ref.once("value")).val(); }
+    catch (e) { console.warn("[private] 불러오기 실패", e); }
+  }
+  if (!rec || !rec.ct) {
+    try { const s = localStorage.getItem(PV_LS_VAULT); if (s) rec = JSON.parse(s); } catch (e) {}
+  }
+  if (rec && rec.ct && rec.iv && pvKey) {
+    try { pvData = pvNorm(await pvDecryptVault(rec, pvKey)); }
+    catch (e) { console.warn("[private] 복호화 실패", e); pvData = pvEmptyState(); }
+  }
+}
+
+async function pvSave() {
+  if (!pvUnlocked || !pvKey) return;
+  try {
+    const rec = await pvEncryptVault(pvData);
+    try { localStorage.setItem(PV_LS_VAULT, JSON.stringify(rec)); } catch (e) {}
+    const ref = pvVaultRef();
+    if (!ref) { pvState("기기에만 저장됨"); return; }
+    await ref.set(rec);
+    pvState("저장됨");
+  } catch (e) {
+    console.warn("[private] 저장 실패", e);
+    pvState("저장 실패");
+    showToast("전용 저장에 실패했어요 — 잠시 뒤 다시 시도해 주세요");
+  }
+}
+function pvQueueSave(delay) {
+  pvState("저장 중…");
+  clearTimeout(pvSaveTimer);
+  pvSaveTimer = setTimeout(() => { pvSave(); }, typeof delay === "number" ? delay : 350);
+}
+
+/* ---- 잠금 / 해제 ---- */
+function pvError(msg) {
+  if (pvErrEl) pvErrEl.textContent = msg || "";
+  if (msg && pvFormEl) {
+    pvFormEl.classList.remove("pv-shake");
+    void pvFormEl.offsetWidth;
+    pvFormEl.classList.add("pv-shake");
+  }
+}
+
+function pvSetUnlocked(on) {
+  pvUnlocked = !!on;
+  if (pvLockCardEl) pvLockCardEl.hidden = pvUnlocked;
+  if (pvBodyEl) pvBodyEl.hidden = !pvUnlocked;
+  if (tabPrivateEl) {
+    tabPrivateEl.classList.toggle("is-unlocked", pvUnlocked);
+    tabPrivateEl.setAttribute("aria-label", pvUnlocked ? "부장 전용 (열림)" : "부장 전용 (잠금)");
+  }
+}
+
+async function pvUnlock(ev) {
+  if (ev) ev.preventDefault();
+  if (pvBusy) return;
+  const pass = pvPassEl ? pvPassEl.value.trim() : "";
+  if (!pass) { pvError("비밀번호를 입력해 주세요."); if (pvPassEl) pvPassEl.focus(); return; }
+  if (!window.crypto || !crypto.subtle) {
+    pvError("이 환경에서는 암호화를 쓸 수 없어요. https 주소로 열어 주세요.");
+    return;
+  }
+  pvBusy = true;
+  pvError("");
+  const btn = document.getElementById("pvGo");
+  if (btn) btn.disabled = true;
+  try {
+    const key = await pvDeriveKey(pass);
+    if (!(await pvCheckKey(key))) {
+      pvError("비밀번호가 맞지 않아요. 다시 입력해 주세요.");
+      if (pvPassEl) { pvPassEl.value = ""; pvPassEl.focus(); }
+      return;
+    }
+    pvKey = key;
+    try { sessionStorage.setItem(PV_SS_KEY, pvBufToB64(await crypto.subtle.exportKey("raw", key))); } catch (e) {}
+    if (pvPassEl) pvPassEl.value = "";
+    pvSetUnlocked(true);
+    await pvLoadVault();
+    pvRenderHead();
+    pvRenderPanel();
+  } catch (e) {
+    console.warn("[private] 잠금 해제 실패", e);
+    pvError("잠금 해제 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.");
+  } finally {
+    pvBusy = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function pvLockNow() {
+  if (pvUnlocked && pvKey) {
+    const area = pvPanelEl ? pvPanelEl.querySelector("#pvMemo") : null;
+    if (area) pvData.memo = area.value;
+    clearTimeout(pvSaveTimer);
+    try { await pvSave(); } catch (e) {}
+  }
+  pvKey = null;
+  pvData = pvEmptyState();
+  try { sessionStorage.removeItem(PV_SS_KEY); } catch (e) {}
+  if (pvPassEl) pvPassEl.value = "";
+  pvError("");
+  pvState("");
+  pvSetUnlocked(false);
+  if (curView === "private" && pvPassEl) setTimeout(() => { try { pvPassEl.focus(); } catch (e) {} }, 80);
+}
+
+function pvEnter() {
+  if (pvUnlocked) {
+    pvRenderHead();
+    pvRenderPanel();
+  } else {
+    pvSetUnlocked(false);
+    pvError("");
+    if (pvPassEl) {
+      pvPassEl.value = "";
+      setTimeout(() => { try { pvPassEl.focus(); } catch (e) {} }, 90);
+    }
+  }
+}
+
+/* ---- 화면 그리기 ---- */
+function pvRenderHead() {
+  if (!pvTabsEl) return;
+  pvTabsEl.innerHTML = PV_SUBS.map(([id, label]) =>
+    '<button type="button" role="tab" class="pv-tab' + (pvSub === id ? " on" : "") +
+    '" data-pv-tab="' + id + '" aria-selected="' + (pvSub === id ? "true" : "false") + '">' + label + "</button>"
+  ).join("");
+}
+function pvRenderPanel() {
+  if (!pvPanelEl) return;
+  if (pvSub === "todo") pvRenderTodo();
+  else if (pvSub === "memo") pvRenderMemo();
+  else if (pvSub === "budget") pvRenderBudget();
+  else pvRenderJournal();
+}
+
+function pvRenderJournal() {
+  const list = pvData.journal.slice().sort((a, b) => b.ts - a.ts);
+  let h = '<div class="pv-card">';
+  h += '<div class="pv-h"><span>학생 관찰·상담 일지</span><span class="n">' + list.length + '건</span></div>';
+  h += '<div class="pv-pills">' + ["전체"].concat(PV_STUDENTS, ["기타"]).map(s =>
+    '<button type="button" class="pv-pill' + (pvPill === s ? " on" : "") + '" data-pv-pill="' + pvEsc(s) + '">' + pvEsc(s) + "</button>"
+  ).join("") + "</div>";
+  h += '<div class="pv-row">' +
+    '<input class="pv-in pv-date" id="pvJDate" type="date" value="' + pvEsc(pvJDate || pvToday()) + '" aria-label="날짜">' +
+    '<input class="pv-in" id="pvJText" type="text" maxlength="200" enterkeyhint="done" placeholder="한 줄로 적기" aria-label="일지 내용">' +
+    '<button type="button" class="pv-add" data-pv-add="journal">추가</button></div>';
+  if (!list.length) {
+    h += '<div class="pv-empty">아직 적어 둔 일지가 없어요</div>';
+  } else {
+    h += '<div class="pv-list">' + list.map(it =>
+      '<div class="pv-item"><div class="pv-tx"><span class="pv-meta">' + pvFmtDay(it.date) + " · " + pvEsc(it.student) + "</span>" + pvEsc(it.text) + "</div>" +
+      '<button type="button" class="pv-del" data-pv-del="journal" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button></div>'
+    ).join("") + "</div>";
+  }
+  h += "</div>";
+  pvPanelEl.innerHTML = h;
+}
+
+function pvRenderTodo() {
+  const list = pvData.todos.slice().sort((a, b) => b.ts - a.ts);
+  const left = list.filter(t => !t.done).length;
+  let h = '<div class="pv-card">';
+  h += '<div class="pv-h"><span>할일</span><span class="n">' + (left ? left + "개 남음" : list.length ? "모두 완료" : "0건") + '</span></div>';
+  h += '<div class="pv-row"><input class="pv-in" id="pvTodoText" type="text" maxlength="120" enterkeyhint="done" placeholder="할일을 적고 엔터" aria-label="할일 내용">' +
+    '<button type="button" class="pv-add" data-pv-add="todo">추가</button></div>';
+  if (!list.length) {
+    h += '<div class="pv-empty">아직 등록한 할일이 없어요</div>';
+  } else {
+    h += '<div class="pv-list">' + list.map(t =>
+      '<div class="pv-item"><button type="button" class="pv-check' + (t.done ? " on" : "") + '" data-pv-check="' + pvEsc(t.id) +
+      '" role="checkbox" aria-checked="' + (t.done ? "true" : "false") + '" aria-label="완료 표시">' + (t.done ? "✓" : "") + "</button>" +
+      '<div class="pv-tx' + (t.done ? " done" : "") + '">' + pvEsc(t.text) + "</div>" +
+      '<button type="button" class="pv-del" data-pv-del="todo" data-id="' + pvEsc(t.id) + '" aria-label="삭제">✕</button></div>'
+    ).join("") + "</div>";
+  }
+  h += "</div>";
+  pvPanelEl.innerHTML = h;
+}
+
+function pvRenderMemo() {
+  pvPanelEl.innerHTML = '<div class="pv-card">' +
+    '<div class="pv-h"><span>개인 메모</span><span class="n">자동 저장</span></div>' +
+    '<textarea class="pv-area" id="pvMemo" aria-label="메모" placeholder="자유롭게 적어 두세요">' + pvEsc(pvData.memo) + "</textarea>" +
+    '<div class="pv-memofoot"><span class="pv-state" id="pvMemoState">' + (pvData.memo ? "불러옴" : "비어 있음") + '</span>' +
+    '<button type="button" class="pv-btn" data-pv-save="memo">저장</button></div></div>';
+}
+
+function pvRenderBudget() {
+  const items = pvData.budget.items.slice().sort((a, b) => b.ts - a.ts);
+  const total = Number(pvData.budget.total) || 0;
+  const spent = items.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+  const left = total - spent;
+  let h = '<div class="pv-card">';
+  h += '<div class="pv-h"><span>예산</span><span class="n">' + items.length + '건</span></div>';
+  h += '<div class="pv-setrow"><span class="k">총 예산</span>' +
+    '<input class="pv-in" id="pvBudTotal" type="number" inputmode="numeric" min="0" step="1000" value="' + (total || "") + '" placeholder="금액" aria-label="총 예산 금액"></div>';
+  h += '<div class="pv-sum"><div><span class="k">총액</span><span class="v">' + pvWon(total) + '</span></div>' +
+    '<div><span class="k">지출</span><span class="v">' + pvWon(spent) + '</span></div>' +
+    '<div><span class="k">잔액</span><span class="v' + (left < 0 ? " neg" : "") + '">' + pvWon(left) + "</span></div></div>";
+  h += '<div class="pv-row">' +
+    '<input class="pv-in pv-date" id="pvBDate" type="date" value="' + pvEsc(pvBDate || pvToday()) + '" aria-label="지출 날짜">' +
+    '<input class="pv-in pv-money" id="pvBAmt" type="number" inputmode="numeric" min="0" step="100" placeholder="금액" aria-label="지출 금액"></div>';
+  h += '<div class="pv-row">' +
+    '<input class="pv-in" id="pvBLabel" type="text" maxlength="40" enterkeyhint="done" placeholder="항목" aria-label="지출 항목">' +
+    '<button type="button" class="pv-add" data-pv-add="budget">추가</button></div>';
+  if (!items.length) {
+    h += '<div class="pv-empty">아직 적은 지출이 없어요</div>';
+  } else {
+    h += '<div class="pv-list">' + items.map(it =>
+      '<div class="pv-item"><div class="pv-tx"><span class="pv-meta">' + pvFmtDay(it.date) + '</span>' + pvEsc(it.label || "지출") + "</div>" +
+      '<div style="font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0;">-' + (Number(it.amount) || 0).toLocaleString("ko-KR") + "원</div>" +
+      '<button type="button" class="pv-del" data-pv-del="budget" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button></div>'
+    ).join("") + "</div>";
+  }
+  h += "</div>";
+  pvPanelEl.innerHTML = h;
+}
+
+/* ---- 입력 처리 ---- */
+function pvAddJournal() {
+  const t = pvPanelEl.querySelector("#pvJText");
+  const d = pvPanelEl.querySelector("#pvJDate");
+  const text = ((t && t.value) || "").trim();
+  if (!text) { if (t) t.focus(); return; }
+  const date = (d && d.value) || pvToday();
+  pvJDate = date;
+  pvData.journal.push({ id: pvUid(), student: pvPill, date, text, ts: Date.now() });
+  pvQueueSave();
+  pvRenderJournal();
+  const nt = pvPanelEl.querySelector("#pvJText");
+  if (nt) { nt.value = ""; nt.focus(); }
+}
+function pvAddTodo() {
+  const t = pvPanelEl.querySelector("#pvTodoText");
+  const text = ((t && t.value) || "").trim();
+  if (!text) { if (t) t.focus(); return; }
+  pvData.todos.push({ id: pvUid(), text, done: false, ts: Date.now() });
+  pvQueueSave();
+  pvRenderTodo();
+  const nt = pvPanelEl.querySelector("#pvTodoText");
+  if (nt) { nt.value = ""; nt.focus(); }
+}
+function pvAddBudget() {
+  const d = pvPanelEl.querySelector("#pvBDate");
+  const a = pvPanelEl.querySelector("#pvBAmt");
+  const l = pvPanelEl.querySelector("#pvBLabel");
+  const amount = Math.round(Math.abs(Number((a && a.value) || 0)));
+  const label = ((l && l.value) || "").trim();
+  if (!amount && !label) { if (l) l.focus(); return; }
+  const date = (d && d.value) || pvToday();
+  pvBDate = date;
+  pvData.budget.items.push({ id: pvUid(), date, label, amount, ts: Date.now() });
+  pvQueueSave();
+  pvRenderBudget();
+  const nl = pvPanelEl.querySelector("#pvBLabel");
+  const na = pvPanelEl.querySelector("#pvBAmt");
+  if (nl) nl.value = "";
+  if (na) na.value = "";
+  if (!amount && nl) nl.focus();
+}
+function pvToggleTodo(id) {
+  const it = pvData.todos.find(t => t.id === id);
+  if (!it) return;
+  it.done = !it.done;
+  pvQueueSave(120);
+  pvRenderTodo();
+}
+function pvDelete(kind, id) {
+  if (kind === "journal") pvData.journal = pvData.journal.filter(x => x.id !== id);
+  else if (kind === "todo") pvData.todos = pvData.todos.filter(x => x.id !== id);
+  else pvData.budget.items = pvData.budget.items.filter(x => x.id !== id);
+  pvQueueSave(120);
+  pvRenderPanel();
+}
+function pvMemoInput() {
+  const a = pvPanelEl.querySelector("#pvMemo");
+  const s = pvPanelEl.querySelector("#pvMemoState");
+  if (!a) return;
+  pvData.memo = a.value;
+  pvState("저장 중…");
+  if (s) s.textContent = "저장 중…";
+  clearTimeout(pvSaveTimer);
+  pvSaveTimer = setTimeout(() => { pvSaveMemo(false); }, 900);
+}
+async function pvSaveMemo(manual) {
+  const a = pvPanelEl.querySelector("#pvMemo");
+  const s = pvPanelEl.querySelector("#pvMemoState");
+  if (a) pvData.memo = a.value;
+  clearTimeout(pvSaveTimer);
+  await pvSave();
+  if (s) s.textContent = pvStateEl && pvStateEl.textContent === "저장됨" ? "저장됨" : "저장 확인 필요";
+  if (manual) showToast("메모를 저장했어요");
+}
+
+/* ---- 이벤트 ---- */
+if (pvFormEl) pvFormEl.addEventListener("submit", pvUnlock);
+if (pvLockBtnEl) pvLockBtnEl.addEventListener("click", () => { pvLockNow(); });
+if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-pv-tab]");
+  if (!b) return;
+  pvSub = b.getAttribute("data-pv-tab");
+  pvRenderHead();
+  pvRenderPanel();
+});
+if (pvPanelEl) {
+  pvPanelEl.addEventListener("click", e => {
+    const del = e.target.closest("[data-pv-del]");
+    if (del) { pvDelete(del.getAttribute("data-pv-del"), del.getAttribute("data-id")); return; }
+    const chk = e.target.closest("[data-pv-check]");
+    if (chk) { pvToggleTodo(chk.getAttribute("data-pv-check")); return; }
+    const pill = e.target.closest("[data-pv-pill]");
+    if (pill) {
+      pvPill = pill.getAttribute("data-pv-pill");
+      pvRenderJournal();
+      const t = pvPanelEl.querySelector("#pvJText");
+      if (t) t.focus();
+      return;
+    }
+    const add = e.target.closest("[data-pv-add]");
+    if (add) {
+      const k = add.getAttribute("data-pv-add");
+      if (k === "journal") pvAddJournal();
+      else if (k === "todo") pvAddTodo();
+      else pvAddBudget();
+      return;
+    }
+    const sv = e.target.closest("[data-pv-save]");
+    if (sv) { pvSaveMemo(true); }
+  });
+  pvPanelEl.addEventListener("input", e => {
+    if (e.target && e.target.id === "pvMemo") pvMemoInput();
+  });
+  pvPanelEl.addEventListener("change", e => {
+    const t = e.target;
+    if (!t) return;
+    if (t.id === "pvJDate") pvJDate = t.value;
+    else if (t.id === "pvBDate") pvBDate = t.value;
+    else if (t.id === "pvBudTotal") {
+      pvData.budget.total = Math.max(0, Math.round(Number(t.value) || 0));
+      pvQueueSave(200);
+      pvRenderBudget();
+    }
+  });
+  pvPanelEl.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    const t = e.target;
+    if (!t) return;
+    if (t.id === "pvJText") { e.preventDefault(); pvAddJournal(); }
+    else if (t.id === "pvTodoText") { e.preventDefault(); pvAddTodo(); }
+    else if (t.id === "pvBLabel" || t.id === "pvBAmt") { e.preventDefault(); pvAddBudget(); }
+  });
+}
+
+/* 새로고침해도 같은 탭(세션) 안에서는 다시 잠기지 않게 — 세션에만 키를 남긴다 */
+(async function pvRestore() {
+  if (!window.crypto || !crypto.subtle) return;
+  let raw = null;
+  try { raw = sessionStorage.getItem(PV_SS_KEY); } catch (e) { return; }
+  if (!raw) return;
+  try {
+    const key = await crypto.subtle.importKey("raw", pvB64ToBuf(raw), { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+    if (!(await pvCheckKey(key))) { try { sessionStorage.removeItem(PV_SS_KEY); } catch (e) {} return; }
+    pvKey = key;
+    pvSetUnlocked(true);
+    await pvLoadVault();
+    if (curView === "private") { pvRenderHead(); pvRenderPanel(); }
+  } catch (e) {
+    try { sessionStorage.removeItem(PV_SS_KEY); } catch (_) {}
+  }
+})();
+
 /* ===== 시간표 / 현황 뷰 전환 ===== */
 /* 첫 화면은 미송 → 식단 (v2.2 유지) · v2.3: 시간표 탭 아래에 반 연동 현황 */
 let curView = "misong";
@@ -4493,25 +5278,31 @@ function setView(v) {
   const isAtt = v === "attendance";
   const isMs = v === "misong";
   const isTt = v === "timetable";
+  const isPv = v === "private";
   if (editingCell) closeEditor();
-  timetableViewEl.hidden = isAtt || isMs;
+  timetableViewEl.hidden = isAtt || isMs || isPv;
   attendanceViewEl.hidden = !isAtt;
   misongViewEl.hidden = !isMs;
+  pvViewEl.hidden = !isPv;
   tabTimetableEl.classList.toggle("active", isTt);
   tabAttendanceEl.classList.toggle("active", isAtt);
   tabMisongEl.classList.toggle("active", isMs);
+  tabPrivateEl.classList.toggle("active", isPv);
   tabTimetableEl.setAttribute("aria-selected", isTt ? "true" : "false");
   tabAttendanceEl.setAttribute("aria-selected", isAtt ? "true" : "false");
   tabMisongEl.setAttribute("aria-selected", isMs ? "true" : "false");
+  tabPrivateEl.setAttribute("aria-selected", isPv ? "true" : "false");
   if (isTt) renderStatus();
   if (isAtt) renderAttendance();
   if (isMs) renderMisong();
+  if (isPv) pvEnter();
   window.scrollTo(0, 0);
 }
 
 tabTimetableEl.onclick = () => setView("timetable");
 tabAttendanceEl.onclick = () => setView("attendance");
 tabMisongEl.onclick = () => setView("misong");
+tabPrivateEl.onclick = () => setView("private");
 
 liveStatusEl.onclick = () => {
   editMode = !editMode;
