@@ -75,6 +75,20 @@ function measure() {
   de.scrollLeft = 60;
   var after = de.scrollLeft;
   de.scrollLeft = before;
+  // 가로 스크롤이 필요한 내부 영역(시간표·칩 줄)이 여전히 스크롤되는지
+  var gw = d.querySelector('.grid-wrap, .row-scroll, .subbar');
+  var innerScroll = '-';
+  if (gw) {
+    var gw0 = gw.scrollLeft;
+    gw.scrollLeft = 120;
+    innerScroll = (gw.className || gw.tagName) + ' sw=' + gw.scrollWidth + ' cw=' + gw.clientWidth + ' moved=' + (gw.scrollLeft > 0);
+    gw.scrollLeft = gw0;
+  }
+  // 세로 스크롤이 유지되는지
+  var y0 = w.scrollY;
+  w.scrollTo(0, 200);
+  var y1 = w.scrollY;
+  w.scrollTo(0, y0);
   panel.textContent =
     'href=' + w.location.href + '\n' +
     'viewport innerWidth=' + vw + ' de.clientWidth=' + de.clientWidth +
@@ -87,6 +101,8 @@ function measure() {
     'buttons: ' + (btns.join(' | ') || '-') + '\n' +
     'overflowOffenders(' + over.length + '): ' + (over.slice(0, 10).join(' | ') || '-') + '\n' +
     'active=' + (d.activeElement ? (d.activeElement.id || d.activeElement.tagName) : '-') + '\n' +
+    'vscroll y0=' + y0 + ' y200=' + y1 + ' ' + (y1 > 0 ? 'VSCROLL-OK' : 'VSCROLL-BLOCKED') + '\n' +
+    'innerScroll: ' + innerScroll + '\n' +
     'errors(' + window.__errs.length + '): ' + (window.__errs.slice(0, 6).join(' || ') || '-');
 }
 
