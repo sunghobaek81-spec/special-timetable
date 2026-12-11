@@ -2388,6 +2388,13 @@
     padding-top: 9px;
     border-top: 1px dashed var(--border);
   }
+  .msw-grades .msw-pill {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 2px;
+    text-align: center;
+    font-size: 12px;
+  }
   .msw-pill {
     border: 1px solid var(--border);
     background: var(--bg);
@@ -4546,7 +4553,8 @@ function renderMsWeek() {
       '" aria-pressed="' + (on ? "true" : "false") + '">' + (c === "공통" ? "공통" : c + "반") + "</button>";
   }).join("");
 
-  const rows = mswRowsOf(gd, mswClass);
+  const rows = mswRowsOf(gd, mswClass).slice();
+  while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
   let total = 0;
   rows.forEach(r => { total += r.filter(Boolean).length; });
 
@@ -4810,7 +4818,9 @@ document.getElementById("misongView").addEventListener("click", e => {
   const wg = e.target.closest("[data-msw-grade]");
   if (wg) {
     mswGrade = wg.getAttribute("data-msw-grade");
-    mswClass = MS_WEEK.grades[mswGrade].kind === "common" ? "공통" : mswClass;
+    const gd = MS_WEEK.grades[mswGrade];
+    if (gd.kind === "common") mswClass = "공통";
+    else if (!gd.classes[mswClass]) mswClass = "1";
     mswPersist();
     renderMsWeek();
     return;
