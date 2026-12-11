@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SET 390px 검수 (v2.9, 임시)</title>
+<style>
+  html, body { margin: 0; background: #e6ebe7; font: 12px/1.45 -apple-system, system-ui, sans-serif; }
+  #wrap { width: 390px; float: left; background: #fff; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #fff; }
+  #panel { margin-left: 402px; padding: 8px 12px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 11.5px; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr" title="SET 390px 검수"></iframe></div>
+<pre id="panel">…</pre>
+<script>
+window.__errs = [];
+var fr = document.getElementById('fr');
+var panel = document.getElementById('panel');
+
+function hook() {
+  try {
+    var w = fr.contentWindow;
+    if (!w || w.__hooked) return;
+    w.__hooked = 1;
+    var ce = w.console.error, cw = w.console.warn;
+    w.console.error = function () { window.__errs.push('console.error: ' + [].join.call(arguments, ' ')); ce.apply(w.console, arguments); };
+    w.console.warn = function () { window.__errs.push('console.warn: ' + [].join.call(arguments, ' ')); cw.apply(w.console, arguments); };
+    w.addEventListener('error', function (e) { window.__errs.push('error: ' + (e.message || '') + ' @' + (e.filename || '') + ':' + (e.lineno || '')); });
+    w.addEventListener('unhandledrejection', function (e) { window.__errs.push('rejection: ' + ((e.reason && (e.reason.message || e.reason)) || '')); });
+  } catch (e) { window.__errs.push('harness: ' + e.message); }
+}
+
+function txt(el) { return (el && el.textContent || '').trim(); }
+
+window.h = {
+  report: function () {
+    var w = fr.contentWindow, d = fr.contentDocument;
+    if (!d || !d.body) return 'NO-DOC';
+    var de = d.documentElement;
+    var vw = w.innerWidth;
+    var subs = [].slice.call(d.querySelectorAll('#msSubbar .ms-spill')).map(function (b) { return txt(b) + (b.classList.contains('active') ? '*' : ''); });
+    var secs = ['msMealSec', 'msWeekSec', 'msScheduleSec', 'msFloorSec', 'msCalSec', 'msContactsSec'].map(function (id) {
+      var el = d.getElementById(id);
+      return id.replace('ms', '').replace('Sec', '') + '=' + (el ? (el.hidden ? 'hidden' : 'shown') : 'missing');
+    });
+    var rows = [].slice.call(d.querySelectorAll('#msWeekSec .msw-table tbody tr')).map(function (tr) {
+      return [].slice.call(tr.children).map(function (c) { return txt(c); }).join(',');
+    });
+    var gpills = [].slice.call(d.querySelectorAll('#msWeekSec [data-msw-grade]')).map(function (b) { return txt(b) + (b.classList.contains('active') ? '*' : ''); });
+    var cpills = [].slice.call(d.querySelectorAll('#msWeekSec [data-msw-class]')).map(function (b) { return txt(b) + (b.classList.contains('active') ? '*' : ''); });
+    var head = txt(d.querySelector('#msWeekSec .msc-title'));
+    var badges = [].slice.call(d.querySelectorAll('#msWeekSec .msc-badge')).map(txt);
+    var guideCards = d.querySelectorAll('#msScheduleSec .msc-card, #msFloorSec .msc-card, #msCalSec .msc-card').length;
+    var notice = d.querySelectorAll('#msWeekSec .msw-notes li').length;
+    var off = 0;
+    [].slice.call(d.querySelectorAll('#misongView *')).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > vw + 1) off++;
+    });
+    return [
+      'url=' + w.location.href,
+      'innerWidth=' + vw + ' de.scrollWidth=' + de.scrollWidth + ' body.scrollWidth=' + d.body.scrollWidth +
+        ' ' + ((de.scrollWidth <= vw && d.body.scrollWidth <= vw) ? 'SCROLLWIDTH-OK' : 'SCROLLWIDTH-OVER') +
+        ' overflowingEls=' + off,
+      'subbar=' + subs.join(' | '),
+      'sections=' + secs.join(' '),
+      'gradePills=' + gpills.join(' | '),
+      'classPills=' + cpills.join(' | '),
+      'weekHead=' + head + ' badges=' + badges.join(' / ') + ' notice=' + notice,
+      'guideCards=' + guideCards,
+      'rows=' + rows.length + ' :: ' + rows.join(' ;; '),
+      'errors(' + window.__errs.length + '): ' + (window.__errs.slice(0, 6).join(' || ') || '-')
+    ].join('\n');
+  }
+};
+
+function paint() {
+  try { panel.textContent = window.h.report(); } catch (e) { panel.textContent = 'harness error: ' + e.message; }
+}
+
+hook();
+fr.addEventListener('load', function () { hook(); setTimeout(paint, 500); });
+fr.src = '../index.html?cb=' + Date.now();
+setInterval(paint, 900);
+</script>
+</body>
+</html>
