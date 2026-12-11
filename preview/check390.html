@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SET 390px 검수 (v2.7, 임시)</title>
+<style>
+  html, body { margin: 0; background: #e6ebe7; font: 12px/1.45 -apple-system, system-ui, sans-serif; }
+  #wrap { width: 390px; float: left; background: #fff; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #fff; }
+  #panel { margin-left: 402px; padding: 8px 12px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr" title="SET 390px 검수"></iframe></div>
+<pre id="panel">…</pre>
+<script>
+window.__errs = [];
+window.__clicks = [];
+var fr = document.getElementById('fr');
+var panel = document.getElementById('panel');
+
+function hook() {
+  try {
+    var w = fr.contentWindow;
+    if (!w || w.__hooked) return;
+    w.__hooked = 1;
+    var ce = w.console.error, cw = w.console.warn;
+    w.console.error = function () { window.__errs.push('console.error: ' + [].join.call(arguments, ' ')); ce.apply(w.console, arguments); };
+    w.console.warn = function () { window.__errs.push('console.warn: ' + [].join.call(arguments, ' ')); cw.apply(w.console, arguments); };
+    w.addEventListener('error', function (e) { window.__errs.push('error: ' + (e.message || '') + ' @' + (e.filename || '') + ':' + (e.lineno || '')); });
+    w.addEventListener('unhandledrejection', function (e) { window.__errs.push('rejection: ' + ((e.reason && (e.reason.message || e.reason)) || '')); });
+  } catch (e) { window.__errs.push('harness: ' + e.message); }
+}
+
+function clippedByAncestor(el, root) {
+  var p = el.parentElement;
+  while (p && p !== root && p !== document.body) {
+    var ox = getComputedStyle(p).overflowX;
+    if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true;
+    p = p.parentElement;
+  }
+  return false;
+}
+
+function measure() {
+  var d = fr.contentDocument;
+  if (!d || !d.documentElement) return;
+  var w = fr.contentWindow;
+  var de = d.documentElement, b = d.body;
+  var vw = w.innerWidth;
+  var over = [];
+  [].slice.call(d.querySelectorAll('body *')).forEach(function (el) {
+    var r = el.getBoundingClientRect();
+    if (r.width > 0 && r.right > vw + 0.5 && !clippedByAncestor(el, de)) {
+      over.push((el.id || el.className || el.tagName) + ' right=' + Math.round(r.right));
+    }
+  });
+  // 상단 바 한 줄 검사: 탭 4개와 오른쪽 묶음이 모두 같은 줄(세로 겹침)에 있는지
+  function line(el) {
+    var r = el.getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height), right: Math.round(r.right), w: Math.round(r.width) };
+  }
+  var bar = d.querySelector('.topbar');
+  var tabsEl = d.querySelector('.tabs');
+  var rightEl = d.querySelector('.topbar-right');
+  var tabEls = [].slice.call(d.querySelectorAll('.tab'));
+  var tabLines = tabEls.map(function (el) { var l = line(el); return (el.id || 'tab') + '@top' + l.top + ' bottom' + l.bottom + ' right' + l.right; });
+  var barLine = bar ? line(bar) : null;
+  var tabsLine = tabsEl ? line(tabsEl) : null;
+  var rightLine = rightEl ? line(rightEl) : null;
+  var oneLine = false, wraps = [];
+  if (bar && tabsEl && rightEl && tabEls.length) {
+    var tb = bar.getBoundingClientRect();
+    var tops = tabEls.map(function (el) { return Math.round(el.getBoundingClientRect().top); });
+    var tabTop = Math.min.apply(null, tops);
+    var tabBot = Math.max.apply(null, tabEls.map(function (el) { return Math.round(el.getBoundingClientRect().bottom); }));
+    var rIg = rightEl.getBoundingClientRect();
+    wraps = tops.filter(function (t) { return t > tabTop + 2; });
+    oneLine = wraps.length === 0 &&
+      Math.abs(tabTop - Math.round(rIg.top)) <= 6 &&
+      Math.abs(tabBot - Math.round(rIg.bottom)) <= 6 &&
+      rIg.right <= Math.round(tb.right) + 0.5 &&
+      Math.round(rIg.right) <= vw;
+  }
+  var ver = d.querySelector('.version-tag');
+  var rbtn = d.getElementById('refreshBtn');
+  var lock = d.getElementById('liveStatus');
+  var order = [].slice.call((rightEl ? rightEl.children : [])).map(function (el) {
+    return (el.id || el.className.split(' ')[0]) + ':' + (el.textContent.trim().slice(0, 6) || 'icon');
+  });
+  var rb = rbtn ? line(rbtn) : null;
+  var lockL = lock ? line(lock) : null;
+  var before = de.scrollLeft;
+  de.scrollLeft = 60;
+  var after = de.scrollLeft;
+  de.scrollLeft = before;
+
+  panel.textContent =
+    'href=' + w.location.href + '\n' +
+    'viewport innerWidth=' + vw + ' de.clientWidth=' + de.clientWidth +
+      ' de.scrollWidth=' + de.scrollWidth + ' body.scrollWidth=' + b.scrollWidth +
+      ' ' + ((de.scrollWidth <= vw && b.scrollWidth <= vw) ? 'SCROLLWIDTH-OK' : 'SCROLLWIDTH-OVER') +
+      ' hScrollPossible=' + (after > 0) + '\n' +
+    'topbar: oneLine=' + oneLine + ' wrappedTabs=' + wraps.length + ' bar=' + (barLine ? barLine.w + 'x' + barLine.h : '-') +
+      ' tabs=' + (tabsLine ? tabsLine.w : '-') + ' right=' + (rightLine ? rightLine.w + ' right@' + rightLine.right : '-') + '\n' +
+    'tabLines: ' + tabLines.join(' | ') + '\n' +
+    'rightOrder: ' + order.join(' → ') + '\n' +
+    'version=' + (ver ? ver.textContent.trim() : 'MISSING') +
+      ' refresh=' + (rb ? rb.w + 'x' + rb.h + ' right@' + rb.right : 'MISSING') +
+      ' lock=' + (lockL ? lockL.w + 'x' + lockL.h + ' right@' + lockL.right : 'MISSING') + '\n' +
+    'refreshAria=' + (rbtn ? (rbtn.getAttribute('aria-label') || '-') + '/' + (rbtn.getAttribute('title') || '-') + ' hasSvg=' + !!rbtn.querySelector('svg') : '-') + '\n' +
+    'overflowOffenders(' + over.length + '): ' + (over.slice(0, 8).join(' | ') || '-') + '\n' +
+    'errors(' + window.__errs.length + '): ' + (window.__errs.slice(0, 6).join(' || ') || '-') + '\n' +
+    'clicks: ' + (window.__clicks.join(' | ') || '-');
+}
+
+// 새로고침 버튼 클릭 → URL 쿼리 갱신 검사
+window.clickRefresh = function () {
+  var d = fr.contentDocument;
+  var btn = d && d.getElementById('refreshBtn');
+  if (!btn) { window.__clicks.push('NO-BUTTON'); return 'NO-BUTTON'; }
+  window.__clicks.push('before=' + fr.contentWindow.location.href + ' spinningBefore=' + btn.className);
+  btn.click();
+  return 'clicked';
+};
+
+hook();
+fr.addEventListener('load', function () { hook(); setTimeout(measure, 400); });
+fr.src = '../index.html?cb=' + Date.now();
+setInterval(measure, 700);
+</script>
+</body>
+</html>
