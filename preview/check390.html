@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>390px check (v2.4)</title>
+<style>
+  html, body { margin: 0; background: #e6ebe7; }
+  #wrap { width: 390px; margin: 0; background: #fff; }
+  iframe { display: block; width: 390px; height: 945px; border: 0; }
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="fr" src="../index.html?v=24" title="SET 390px 검수"></iframe></div>
+<script>
+window.__errs = [];
+(function () {
+  try {
+    var w = document.getElementById('fr').contentWindow;
+    var ce = w.console.error;
+    w.console.error = function () { window.__errs.push('console.error: ' + Array.prototype.join.call(arguments, ' ')); ce.apply(w.console, arguments); };
+    w.addEventListener('error', function (e) {
+      window.__errs.push('error: ' + (e.message || '') + ' @' + (e.filename || '') + ':' + (e.lineno || ''));
+    });
+    w.addEventListener('unhandledrejection', function (e) {
+      window.__errs.push('rejection: ' + ((e.reason && (e.reason.message || e.reason)) || ''));
+    });
+  } catch (err) { window.__errs.push('harness: ' + err.message); }
+})();
+</script>
+</body>
+</html>
