@@ -1967,10 +1967,11 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 22px 18px 18px;
+    padding: 24px 18px 18px;
     max-width: 340px;
     margin: 9vh auto 0;
     text-align: center;
+    box-shadow: 0 1px 3px rgba(24, 40, 32, 0.05);
   }
   .pv-lockic {
     width: 46px; height: 46px;
@@ -1997,6 +1998,11 @@
     line-height: 1.35;
   }
   .pv-in::placeholder { color: var(--muted); opacity: 0.85; }
+  .pv-in:focus, .pv-area:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+  }
   .pv-form .pv-in { flex: 1; text-align: center; font-size: 16px; letter-spacing: 3px; padding: 10px 11px; }
   .pv-btn {
     border: 0;
