@@ -2245,6 +2245,126 @@
   .pv-setrow .pv-in { flex: 1; text-align: right; font-variant-numeric: tabular-nums; }
   .pv-empty { padding: 16px 4px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
+  /* ===== v2.8 — 위시(물품) 탭: 사진 포함 2단 카드 목록 =====
+     위시 추가 카드 + 물품 목록(2단 그리드)만 남기고 총 예산·잔액 요약은 걷어냈다.
+     카드 폭이 좁아도 넘치지 않도록 minmax(0,1fr)·min-width:0 을 지킨다. */
+  .pv-wish-in { width: 100%; }
+  .pv-wrow2 { display: flex; gap: 5px; align-items: center; margin-top: 5px; }
+  .pv-wish-price { flex: 0 1 104px; width: 104px; text-align: right; font-variant-numeric: tabular-nums; padding: 8px 8px; }
+  .pv-wish-price::placeholder { font-size: 11.5px; }
+  .pv-wbtn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 8px 9px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .pv-wbtn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .pv-wadd {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .pv-wprev { display: flex; align-items: center; gap: 7px; margin-top: 7px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .pv-wprev[hidden] { display: none; }
+  .pv-wprev img { width: 32px; height: 32px; object-fit: cover; border-radius: 7px; border: 1px solid var(--border); flex-shrink: 0; }
+  .pv-wprev button { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 700; text-decoration: underline; padding: 2px 0; cursor: pointer; flex-shrink: 0; }
+
+  .pv-wishlist { margin-top: 10px; }
+  .pv-wishsum { color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pv-wgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pv-wcard {
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .pv-wthumb { position: relative; height: 88px; background: var(--border); display: flex; align-items: center; justify-content: center; }
+  .pv-wthumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pv-wthumb .none { font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.2px; }
+  .pv-wchk {
+    position: absolute; left: 6px; top: 6px;
+    width: 21px; height: 21px; padding: 0;
+    border-radius: 6px; border: 1.6px solid var(--muted);
+    background: rgba(255, 255, 255, 0.94); color: #fff;
+    font-size: 11px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .pv-wchk.on { background: var(--accent); border-color: var(--accent); }
+  .pv-wdel {
+    position: absolute; right: 5px; top: 5px;
+    width: 22px; height: 22px; padding: 0;
+    border: 0; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94); color: #4b564f;
+    font-family: inherit; font-size: 12px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .pv-wbody { display: flex; flex-direction: column; gap: 6px; padding: 7px 8px 8px; flex: 1 1 auto; min-width: 0; }
+  .pv-wtitle {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 30px;
+    border: 0; background: transparent; padding: 0;
+    text-align: left;
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    line-height: 1.32; letter-spacing: -0.25px;
+    color: var(--text); word-break: break-word;
+    cursor: text;
+  }
+  .pv-wfoot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: auto; }
+  .pv-wprice {
+    border: 0; background: transparent; padding: 0;
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    color: var(--text); letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer; text-align: left;
+  }
+  .pv-wprice.miss { color: var(--muted); font-weight: 700; }
+  .pv-wlink { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: #1f6fd0; text-decoration: none; letter-spacing: -0.2px; }
+  .pv-wcard.done { opacity: 0.6; }
+  .pv-wcard.done .pv-wtitle { text-decoration: line-through; }
+  .pv-wedit {
+    width: 100%;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    padding: 3px 5px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px !important;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .pv-wchk { background: rgba(20, 26, 22, 0.9); }
+    .pv-wdel { background: rgba(20, 26, 22, 0.9); color: #cfd8d2; }
+    .pv-wlink { color: #82b6f5; }
+  }
+
   /* ===== v2.5 — iOS 입력 자동 확대 · 좌우 틀어짐 방지 =====
      iOS Safari는 포커스한 입력 요소의 글자 크기가 16px 미만이면 화면을 자동 확대한다.
      앱의 모든 입력 요소를 16px로 올려 확대 임계치 미만 요소를 없앤다.
@@ -2293,7 +2413,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v2.7</span>
+    <span class="version-tag">v2.8</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -4819,7 +4939,7 @@ const PV_AAD_VAULT = "set.private.vault.v1";
 const PV_SS_KEY = "set.private.k1";
 const PV_LS_VAULT = "set.private.vault.l1";
 const PV_STUDENTS = ["강태현", "남소율", "김라윤", "제하윤", "김이안", "김하늬", "김다예", "이서율"];
-const PV_SUBS = [["journal", "일지"], ["todo", "할일"], ["memo", "메모"], ["budget", "예산"]];
+const PV_SUBS = [["journal", "일지"], ["todo", "할일"], ["memo", "메모"], ["budget", "위시"]];
 
 const pvViewEl = document.getElementById("privateView");
 const pvLockCardEl = document.getElementById("pvLockCard");
@@ -4839,7 +4959,7 @@ let pvBusy = false;
 let pvSub = "journal";
 let pvPill = "전체";
 let pvJDate = "";
-let pvBDate = "";
+let pvWishImg = ""; /* +사진으로 고른 사진(dataURL) — 추가 전까지 임시 보관 */
 let pvSaveTimer = null;
 let pvData = pvEmptyState();
 
@@ -4929,13 +5049,23 @@ function pvNorm(raw) {
   out.memo = typeof raw.memo === "string" ? raw.memo : "";
   if (raw.budget && typeof raw.budget === "object") {
     out.budget.total = Math.max(0, Math.round(Number(raw.budget.total) || 0));
-    if (Array.isArray(raw.budget.items)) {
-      out.budget.items = raw.budget.items.filter(x => x && (x.label || x.amount)).map(x => ({
-        id: String(x.id || pvUid()), date: String(x.date || ""),
-        label: String(x.label || ""), amount: Math.round(Math.abs(Number(x.amount) || 0)), ts: Number(x.ts) || 0
-      }));
-    }
   }
+  /* v2.8 — 기존 budget.items의 label/amount를 그대로 살리고 url·img·done을 더한다.
+     혹시 wish 배열로 저장된 경우도 같은 목록으로 합쳐 읽는다(내용 손실 없음). */
+  const wishSrc = [];
+  if (raw.budget && Array.isArray(raw.budget.items)) wishSrc.push.apply(wishSrc, raw.budget.items);
+  if (Array.isArray(raw.wish)) wishSrc.push.apply(wishSrc, raw.wish);
+  out.budget.items = wishSrc.filter(x => x && (pvWishTitle(x) || x.amount || x.url || x.img)).map(x => {
+    const title = pvWishTitle(x);
+    return {
+      id: String(x.id || pvUid()), date: String(x.date || ""),
+      title: title, label: title,
+      amount: Math.round(Math.abs(Number(x.amount) || 0)),
+      url: /^https?:\/\//i.test(String(x.url || "")) ? String(x.url) : "",
+      img: typeof x.img === "string" ? x.img : "",
+      done: !!x.done, ts: Number(x.ts) || 0
+    };
+  });
   return out;
 }
 
@@ -5075,7 +5205,7 @@ function pvRenderPanel() {
   if (!pvPanelEl) return;
   if (pvSub === "todo") pvRenderTodo();
   else if (pvSub === "memo") pvRenderMemo();
-  else if (pvSub === "budget") pvRenderBudget();
+  else if (pvSub === "budget") pvRenderWish();
   else pvRenderJournal();
 }
 
@@ -5131,32 +5261,47 @@ function pvRenderMemo() {
     '<button type="button" class="pv-btn" data-pv-save="memo">저장</button></div></div>';
 }
 
-function pvRenderBudget() {
+function pvRenderWish() {
   const items = pvData.budget.items.slice().sort((a, b) => b.ts - a.ts);
-  const total = Number(pvData.budget.total) || 0;
-  const spent = items.reduce((s, x) => s + (Number(x.amount) || 0), 0);
-  const left = total - spent;
-  let h = '<div class="pv-card">';
-  h += '<div class="pv-h"><span>예산</span><span class="n">' + items.length + '건</span></div>';
-  h += '<div class="pv-setrow"><span class="k">총 예산</span>' +
-    '<input class="pv-in" id="pvBudTotal" type="number" inputmode="numeric" min="0" step="1000" value="' + (total || "") + '" placeholder="금액" aria-label="총 예산 금액"></div>';
-  h += '<div class="pv-sum"><div><span class="k">총액</span><span class="v">' + pvWon(total) + '</span></div>' +
-    '<div><span class="k">지출</span><span class="v">' + pvWon(spent) + '</span></div>' +
-    '<div><span class="k">잔액</span><span class="v' + (left < 0 ? " neg" : "") + '">' + pvWon(left) + "</span></div></div>";
-  h += '<div class="pv-row">' +
-    '<input class="pv-in pv-date" id="pvBDate" type="date" value="' + pvEsc(pvBDate || pvToday()) + '" aria-label="지출 날짜">' +
-    '<input class="pv-in pv-money" id="pvBAmt" type="number" inputmode="numeric" min="0" step="100" placeholder="금액" aria-label="지출 금액"></div>';
-  h += '<div class="pv-row">' +
-    '<input class="pv-in" id="pvBLabel" type="text" maxlength="40" enterkeyhint="done" placeholder="항목" aria-label="지출 항목">' +
-    '<button type="button" class="pv-add" data-pv-add="budget">추가</button></div>';
+  const sum = items.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+  let h = '<div class="pv-card pv-wishadd">';
+  h += '<div class="pv-h"><span>위시 추가</span><span class="n">쿠팡 공유 붙여넣기</span></div>';
+  h += '<input class="pv-in pv-wish-in" id="pvWishInput" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="쿠팡 공유 링크·텍스트 붙여넣기" aria-label="위시 링크 또는 상품명">';
+  h += '<div class="pv-wrow2">' +
+    '<input class="pv-in pv-wish-price" id="pvWishPrice" type="number" inputmode="numeric" min="0" step="100" placeholder="가격(선택)" aria-label="가격(선택)">' +
+    '<button type="button" class="pv-wbtn' + (pvWishImg ? " on" : "") + '" id="pvWishPhotoBtn" data-pv-photo="pick">' + (pvWishImg ? "사진 ✓" : "+사진") + '</button>' +
+    '<button type="button" class="pv-wbtn" data-pv-paste="1">붙여넣기</button>' +
+    '<button type="button" class="pv-wadd" data-pv-add="wish">추가</button></div>';
+  h += '<div class="pv-wprev" id="pvWishPrev"' + (pvWishImg ? "" : " hidden") + '>' +
+    (pvWishImg ? '<img src="' + pvEsc(pvWishImg) + '" alt=""><span>사진 선택됨 · 추가하면 함께 저장돼요</span>' +
+      '<button type="button" data-pv-photo="clear">지우기</button>' : "") + '</div>';
+  h += '<input type="file" id="pvWishFile" accept="image/*" hidden>';
+  h += "</div>";
+
+  h += '<div class="pv-card pv-wishlist">';
+  h += '<div class="pv-h"><span>물품 목록 ' + items.length + '건</span>' +
+    '<span class="pv-wishsum">총합계 ' + pvWon(sum) + '</span></div>';
   if (!items.length) {
-    h += '<div class="pv-empty">아직 적은 지출이 없어요</div>';
+    h += '<div class="pv-empty">아직 담아 둔 물품이 없어요</div>';
   } else {
-    h += '<div class="pv-list">' + items.map(it =>
-      '<div class="pv-item"><div class="pv-tx"><span class="pv-meta">' + pvFmtDay(it.date) + '</span>' + pvEsc(it.label || "지출") + "</div>" +
-      '<div style="font-weight:700;font-variant-numeric:tabular-nums;flex-shrink:0;">-' + (Number(it.amount) || 0).toLocaleString("ko-KR") + "원</div>" +
-      '<button type="button" class="pv-del" data-pv-del="budget" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button></div>'
-    ).join("") + "</div>";
+    h += '<div class="pv-wgrid">' + items.map(it => {
+      const title = it.title || it.label || "쿠팡 상품";
+      return '<article class="pv-wcard' + (it.done ? " done" : "") + '" data-wid="' + pvEsc(it.id) + '">' +
+        '<div class="pv-wthumb">' +
+          (it.img ? '<img src="' + pvEsc(it.img) + '" alt="" loading="lazy">' : '<span class="none">사진 없음</span>') +
+          '<button type="button" class="pv-wchk' + (it.done ? " on" : "") + '" data-pv-wdone="' + pvEsc(it.id) +
+            '" role="checkbox" aria-checked="' + (it.done ? "true" : "false") + '" aria-label="구매 완료 표시">' + (it.done ? "✓" : "") + '</button>' +
+          '<button type="button" class="pv-wdel" data-pv-del="budget" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button>' +
+        '</div>' +
+        '<div class="pv-wbody">' +
+          '<button type="button" class="pv-wtitle" data-pv-wtitle="' + pvEsc(it.id) + '" aria-label="상품명 수정">' + pvEsc(title) + '</button>' +
+          '<div class="pv-wfoot">' +
+            '<button type="button" class="pv-wprice' + (Number(it.amount) > 0 ? "" : " miss") + '" data-pv-wprice="' + pvEsc(it.id) + '" aria-label="가격 수정">' +
+              (Number(it.amount) > 0 ? pvWon(it.amount) : "가격 미정") + '</button>' +
+            (it.url ? '<a class="pv-wlink" href="' + pvEsc(it.url) + '" target="_blank" rel="noopener noreferrer">쿠팡↗</a>' : '') +
+          '</div>' +
+        '</div></article>';
+    }).join("") + "</div>";
   }
   h += "</div>";
   pvPanelEl.innerHTML = h;
@@ -5186,23 +5331,156 @@ function pvAddTodo() {
   const nt = pvPanelEl.querySelector("#pvTodoText");
   if (nt) { nt.value = ""; nt.focus(); }
 }
-function pvAddBudget() {
-  const d = pvPanelEl.querySelector("#pvBDate");
-  const a = pvPanelEl.querySelector("#pvBAmt");
-  const l = pvPanelEl.querySelector("#pvBLabel");
-  const amount = Math.round(Math.abs(Number((a && a.value) || 0)));
-  const label = ((l && l.value) || "").trim();
-  if (!amount && !label) { if (l) l.focus(); return; }
-  const date = (d && d.value) || pvToday();
-  pvBDate = date;
-  pvData.budget.items.push({ id: pvUid(), date, label, amount, ts: Date.now() });
+/* ---- v2.8 위시(물품) ---- */
+function pvWishTitle(x) {
+  return String((x && (x.title || x.label || x.name)) || "").trim();
+}
+/* 쿠팡 공유 텍스트에서 링크와 상품명을 나눈다. [쿠팡] 같은 짧은 태그·대괄호는 걷어낸다. */
+function pvParseWish(raw) {
+  const s = String(raw || "");
+  const m = s.match(/https?:\/\/[^\s"'<>]+/i);
+  const url = m ? m[0].replace(/[)\].,;!?'"”’]+$/, "") : "";
+  let rest = s.replace(/https?:\/\/[^\s"'<>]+/gi, " ");
+  rest = rest.replace(/\[[^\]]{0,8}\]/g, " ");
+  rest = rest.replace(/[\[\]{}<>]/g, " ");
+  rest = rest.replace(/\s+/g, " ").trim();
+  rest = rest.replace(/^쿠팡\s*!?\s*[:：\-]?\s*/, "").trim();
+  rest = rest.replace(/^[\s,·:：\-–—|/]+/, "").replace(/[\s,·:：\-–—|/]+$/, "").trim();
+  return { title: rest || (url ? "쿠팡 상품" : ""), url: url };
+}
+function pvAddWish() {
+  const t = pvPanelEl.querySelector("#pvWishInput");
+  const p = pvPanelEl.querySelector("#pvWishPrice");
+  const raw = ((t && t.value) || "").trim();
+  const amount = Math.round(Math.abs(Number((p && p.value) || 0)));
+  const parsed = pvParseWish(raw);
+  if (!parsed.title && !parsed.url && !amount && !pvWishImg) { if (t) t.focus(); return; }
+  const title = parsed.title || "쿠팡 상품";
+  pvData.budget.items.push({
+    id: pvUid(), date: pvToday(), title: title, label: title,
+    amount: amount, url: parsed.url, img: pvWishImg, done: false, ts: Date.now()
+  });
+  pvWishImg = "";
   pvQueueSave();
-  pvRenderBudget();
-  const nl = pvPanelEl.querySelector("#pvBLabel");
-  const na = pvPanelEl.querySelector("#pvBAmt");
-  if (nl) nl.value = "";
-  if (na) na.value = "";
-  if (!amount && nl) nl.focus();
+  pvRenderWish();
+  const nt = pvPanelEl.querySelector("#pvWishInput");
+  const np = pvPanelEl.querySelector("#pvWishPrice");
+  if (np) np.value = "";
+  if (nt) { nt.value = ""; nt.focus(); }
+}
+function pvWishDone(id) {
+  const it = pvData.budget.items.find(x => x.id === id);
+  if (!it) return;
+  it.done = !it.done;
+  pvQueueSave(140);
+  pvRenderWish();
+}
+function pvWishCommitField(id, field, value) {
+  const it = pvData.budget.items.find(x => x.id === id);
+  if (!it) return;
+  if (field === "title") {
+    const v = String(value || "").trim();
+    if (!v) return;
+    it.title = v;
+    it.label = v;
+  } else {
+    it.amount = Math.max(0, Math.round(Math.abs(Number(value) || 0)));
+  }
+  pvQueueSave(200);
+}
+function pvWishEdit(id, field) {
+  const card = pvPanelEl.querySelector('[data-wid="' + id + '"]');
+  const it = pvData.budget.items.find(x => x.id === id);
+  if (!card || !it) return;
+  const btn = card.querySelector(field === "title" ? "[data-pv-wtitle]" : "[data-pv-wprice]");
+  if (!btn || !btn.parentNode) return;
+  const inp = document.createElement("input");
+  inp.className = "pv-wedit";
+  inp.type = field === "title" ? "text" : "number";
+  if (field === "title") { inp.maxLength = 80; inp.value = it.title || it.label || ""; }
+  else { inp.inputMode = "numeric"; inp.min = "0"; inp.step = "100"; inp.value = Number(it.amount) > 0 ? String(it.amount) : ""; }
+  inp.setAttribute("aria-label", field === "title" ? "상품명" : "가격");
+  btn.replaceWith(inp);
+  try { inp.focus(); inp.select(); } catch (e) {}
+  let settled = false;
+  const commit = keep => {
+    if (settled) return;
+    settled = true;
+    if (keep) pvWishCommitField(id, field, inp.value);
+    pvRenderWish();
+  };
+  inp.addEventListener("blur", () => commit(true));
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); commit(true); }
+    else if (e.key === "Escape") { e.preventDefault(); commit(false); }
+  });
+}
+function pvWishPhotoUI() {
+  if (!pvPanelEl) return;
+  const btn = pvPanelEl.querySelector("#pvWishPhotoBtn");
+  if (btn) {
+    btn.classList.toggle("on", !!pvWishImg);
+    btn.textContent = pvWishImg ? "사진 ✓" : "+사진";
+  }
+  const box = pvPanelEl.querySelector("#pvWishPrev");
+  if (!box) return;
+  box.hidden = !pvWishImg;
+  box.innerHTML = pvWishImg
+    ? '<img src="' + pvEsc(pvWishImg) + '" alt=""><span>사진 선택됨 · 추가하면 함께 저장돼요</span>' +
+      '<button type="button" data-pv-photo="clear">지우기</button>'
+    : "";
+}
+function pvWishPickPhoto() {
+  const f = pvPanelEl.querySelector("#pvWishFile");
+  if (f) { try { f.click(); } catch (e) {} }
+}
+/* 가로 최대 320px·JPEG 0.7로 줄여 dataURL로 보관 (용량·전송 부담 줄이기) */
+function pvWishDataUrl(im) {
+  const MAX = 320;
+  const w = im.naturalWidth || im.width || MAX;
+  const h = im.naturalHeight || im.height || MAX;
+  const k = Math.min(1, MAX / Math.max(1, w), MAX / Math.max(1, h));
+  const cw = Math.max(1, Math.round(w * k));
+  const ch = Math.max(1, Math.round(h * k));
+  const c = document.createElement("canvas");
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(im, 0, 0, cw, ch);
+  return c.toDataURL("image/jpeg", 0.7);
+}
+function pvWishFileChosen(file) {
+  if (!file) return;
+  if (!/^image\//.test(String(file.type || ""))) { showToast("이미지 파일만 고를 수 있어요"); return; }
+  pvState("사진 처리 중…");
+  const reader = new FileReader();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => { pvWishImg = pvWishDataUrl(im); pvState(""); pvWishPhotoUI(); };
+    im.onerror = () => { pvState(""); showToast("사진을 읽지 못했어요"); };
+    im.src = String(reader.result || "");
+  };
+  reader.onerror = () => { pvState(""); showToast("사진을 읽지 못했어요"); };
+  reader.readAsDataURL(file);
+}
+async function pvWishPaste() {
+  const t = pvPanelEl.querySelector("#pvWishInput");
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error("no clipboard");
+    const txt = await navigator.clipboard.readText();
+    if (txt && txt.trim()) {
+      if (t) t.value = txt.trim();
+      if (t) t.focus();
+      showToast("붙여넣었어요");
+      return;
+    }
+    if (t) t.focus();
+    showToast("클립보드가 비어 있어요");
+  } catch (e) {
+    if (t) { t.focus(); try { t.select(); } catch (_) {} }
+    showToast("길게 눌러 붙여넣기 해 주세요");
+  }
 }
 function pvToggleTodo(id) {
   const it = pvData.todos.find(t => t.id === id);
@@ -5254,6 +5532,19 @@ if (pvPanelEl) {
     if (del) { pvDelete(del.getAttribute("data-pv-del"), del.getAttribute("data-id")); return; }
     const chk = e.target.closest("[data-pv-check]");
     if (chk) { pvToggleTodo(chk.getAttribute("data-pv-check")); return; }
+    const wdone = e.target.closest("[data-pv-wdone]");
+    if (wdone) { pvWishDone(wdone.getAttribute("data-pv-wdone")); return; }
+    const wtitle = e.target.closest("[data-pv-wtitle]");
+    if (wtitle) { pvWishEdit(wtitle.getAttribute("data-pv-wtitle"), "title"); return; }
+    const wprice = e.target.closest("[data-pv-wprice]");
+    if (wprice) { pvWishEdit(wprice.getAttribute("data-pv-wprice"), "price"); return; }
+    const photo = e.target.closest("[data-pv-photo]");
+    if (photo) {
+      if (photo.getAttribute("data-pv-photo") === "clear") { pvWishImg = ""; pvWishPhotoUI(); }
+      else pvWishPickPhoto();
+      return;
+    }
+    if (e.target.closest("[data-pv-paste]")) { pvWishPaste(); return; }
     const pill = e.target.closest("[data-pv-pill]");
     if (pill) {
       pvPill = pill.getAttribute("data-pv-pill");
@@ -5267,7 +5558,7 @@ if (pvPanelEl) {
       const k = add.getAttribute("data-pv-add");
       if (k === "journal") pvAddJournal();
       else if (k === "todo") pvAddTodo();
-      else pvAddBudget();
+      else if (k === "wish") pvAddWish();
       return;
     }
     const sv = e.target.closest("[data-pv-save]");
@@ -5280,12 +5571,7 @@ if (pvPanelEl) {
     const t = e.target;
     if (!t) return;
     if (t.id === "pvJDate") pvJDate = t.value;
-    else if (t.id === "pvBDate") pvBDate = t.value;
-    else if (t.id === "pvBudTotal") {
-      pvData.budget.total = Math.max(0, Math.round(Number(t.value) || 0));
-      pvQueueSave(200);
-      pvRenderBudget();
-    }
+    else if (t.id === "pvWishFile") { pvWishFileChosen(t.files && t.files[0]); t.value = ""; }
   });
   pvPanelEl.addEventListener("keydown", e => {
     if (e.key !== "Enter" || e.isComposing) return;
@@ -5293,7 +5579,7 @@ if (pvPanelEl) {
     if (!t) return;
     if (t.id === "pvJText") { e.preventDefault(); pvAddJournal(); }
     else if (t.id === "pvTodoText") { e.preventDefault(); pvAddTodo(); }
-    else if (t.id === "pvBLabel" || t.id === "pvBAmt") { e.preventDefault(); pvAddBudget(); }
+    else if (t.id === "pvWishInput" || t.id === "pvWishPrice") { e.preventDefault(); pvAddWish(); }
   });
 }
 
