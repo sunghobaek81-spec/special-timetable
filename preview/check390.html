@@ -12,9 +12,10 @@
 </style>
 </head>
 <body>
-<div id="wrap"><iframe id="fr" src="../index.html?v=24" title="SET 390px 검수"></iframe></div>
+<div id="wrap"><iframe id="fr" title="SET 390px 검수"></iframe></div>
 <script>
 window.__errs = [];
+document.getElementById('fr').src = '../index.html?v=24&cb=' + Date.now();
 (function () {
   try {
     var w = document.getElementById('fr').contentWindow;
