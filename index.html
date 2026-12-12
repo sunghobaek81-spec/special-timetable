@@ -3439,7 +3439,7 @@
   .vp-printdoc .vp-cl { left: 50%; top: 0; bottom: 0; border-left: 0.25mm dashed #b9c4ce; }
   .vp-printdoc .vp-cr { top: 50%; left: 0; right: 0; border-top: 0.25mm dashed #b9c4ce; }
 
-  /* ===== v3.5 — AI가 만드는 중 · 다시 만들기 · AI 키 설정 ===== */
+  /* ===== v3.5 — AI가 만드는 중 · 다시 만들기 · 열쇠 설정(v3.6에서 작은 ⚙로) ===== */
   .vp-gen {
     display: flex;
     align-items: center;
@@ -7417,7 +7417,7 @@ async function vocabFill(id, force) {
   if (!w || vocabBusy[id]) return;
   const key = vocabAIKey();
   if (!key) {
-    vocabFail[id] = "AI 키가 없어요 — 아래 AI 키 설정에 넣어 주세요";
+    vocabFail[id] = "AI 키가 없어요 — 오른쪽 아래 ⚙에 넣어 주세요";
     vocabRedrawCard(id);
     return;
   }
@@ -7442,7 +7442,7 @@ async function vocabFill(id, force) {
     showToast("✨ " + cur.w + " 카드를 만들었어요");
   } else {
     vocabFail[id] = (res.error === "HTTP 403" || res.error === "HTTP 400" || res.error === "HTTP 404")
-      ? "AI 키를 확인해 주세요 — 아래 AI 키 설정에서 새 키로 바꿀 수 있어요"
+      ? "AI 키를 확인해 주세요 — 오른쪽 아래 ⚙에서 새 키로 바꿀 수 있어요"
       : "지금은 만들지 못했어요 — ✨ 다시 만들기를 눌러 보세요";
   }
   vocabRedrawCard(id);
