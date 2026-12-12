@@ -3455,7 +3455,13 @@
     #vocabPrint .vp-cr { top: 50%; left: 0; right: 0; border-top: 0.25mm dashed #b9c4ce; }
   }
 </style>
-<script>try{localStorage.setItem("set.private.mode","sh81b");}catch(e){}</script>
+<script>
+/* 검증용 임시 하네스 (v3.3) — 오류 수집기. 배포 확인 뒤 삭제한다. */
+window.__errs = [];
+window.addEventListener("error", function (e) { try { window.__errs.push(String(e.message) + " @" + e.filename + ":" + e.lineno); } catch (x) {} });
+window.addEventListener("unhandledrejection", function (e) { try { window.__errs.push("reject: " + String((e.reason && e.reason.message) || e.reason)); } catch (x) {} });
+try { localStorage.setItem("set.private.mode", "sh81b"); } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -7156,7 +7162,7 @@ const VOCAB_STARTER = [
   { id: "v27", icon: "classroom", w: "교실", cat: "학교", mean: "우리가 공부하는 방이에요.", ex: "교실에서 그림을 그렸어요." },
   { id: "v28", icon: "clock", w: "시간표", cat: "학교", mean: "무엇을 몇 시에 하는지 적은 표예요.", ex: "시간표를 보고 책을 챙겼어요." },
   { id: "v29", icon: "tray", w: "급식", cat: "학교", mean: "학교에서 점심으로 먹는 밥이에요.", ex: "급식 시간에 맛있는 국을 먹었어요." },
-  { id: "v30", icon: "bag", w: "책가방", cat: "학교", mean: "책과 공노을 넣고 메는 가방이에요.", ex: "책가방을 스스로 쌌어요." }
+  { id: "v30", icon: "bag", w: "책가방", cat: "학교", mean: "책과 공책을 넣고 메는 가방이에요.", ex: "책가방을 스스로 쌌어요." }
 ];
 
 /* 인쇄에서도 선명한 인라인 벡터 그림 — viewBox 0 0 64 64 */
@@ -7989,7 +7995,6 @@ initSync();
 </script>
 
 <script>
-/* ===== 검증용 임시 하네스 (v3.3) — 배포 확인 뒤 삭제한다 ===== */
 (function () {
   pvUnlocked = true;
   pvKey = null;
