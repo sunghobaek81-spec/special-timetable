@@ -3120,6 +3120,340 @@
     .pv-tl { grid-template-columns: 38px auto minmax(0, 1fr) auto; gap: 5px; }
     .pv-events li { grid-template-columns: 56px minmax(0, 1fr); }
   }
+
+  /* ===== v3.3 — 부장 · 단어: 쉬운 단어장 (단어 카드 · 음성 읽기 · A4 인쇄) =====
+     390 폭에서 서브메뉴 6개(시간표·식단·주간·기록·단어·위시)가 넘치지 않게
+     한 줄 유지 + 글씨·간격을 폭에 맞춰 줄인다. */
+  .pv-tabs { flex-wrap: nowrap; }
+  .pv-tab { white-space: nowrap; min-width: 0; letter-spacing: -0.5px; }
+  @media (max-width: 400px) {
+    .pv-tabs { gap: 4px; }
+    .pv-tab { font-size: 13.5px; padding: 10px 0; letter-spacing: -0.7px; }
+  }
+  @media (max-width: 359px) {
+    .pv-tabs { gap: 3px; }
+    .pv-tab { font-size: 12.5px; padding: 9px 0; letter-spacing: -0.8px; }
+  }
+
+  .vp { gap: 11px; }
+  .vp-rate {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px 8px 13px;
+  }
+  .vp-rate-t { margin-right: auto; font-size: 12.5px; font-weight: 800; letter-spacing: -0.3px; color: var(--muted); }
+  .vp-rbtn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .vp-rbtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .vp-form { display: grid; gap: 6px; }
+  .vp-frow2 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .vp-frow2 .pv-in { flex: 1; min-width: 0; }
+  .vp-sel {
+    flex: 0 0 100px;
+    width: 100px;
+    padding: 10px 6px;
+    font-size: 13.5px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .vp-hint { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -0.2px; }
+
+  .vp-chips { margin: 0; }
+  .vp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 13px 10px;
+  }
+  .vp-card.speaking { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .vp-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; align-items: start; }
+  .vp-saywrap {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 11px;
+    align-items: center;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+  }
+  .vp-ico {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vp-ico svg { width: 46px; height: 46px; display: block; }
+  .vp-text { display: block; min-width: 0; }
+  .vp-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .vp-badge.c0 { background: #daf2dc; color: #1b5624; }
+  .vp-badge.c1 { background: #fde2db; color: #8c2f1f; }
+  .vp-badge.c2 { background: #dcebff; color: #1b437a; }
+  .vp-badge.c3 { background: #fff1cf; color: #7a5510; }
+  .vp-badge.c4 { background: #e9ecef; color: #445058; }
+  .vp-word {
+    display: block;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.12;
+    margin: 3px 0 3px;
+    word-break: break-word;
+  }
+  .vp-mean {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .vp-listen {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vp-ex {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .vp-exlab { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: -0.1px; color: var(--muted); margin-bottom: 2px; }
+  .vp-extx { display: block; font-size: 13px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.45; }
+  .vp-acts { display: flex; justify-content: flex-end; gap: 5px; margin-top: 7px; }
+  .vp-act {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .vp-act:active { background: var(--border); }
+  .vp-act.danger { background: #fdecea; color: #c0392b; }
+  .vp-empty {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 26px 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* 인쇄 형태 선택 */
+  .vp-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(14, 22, 18, 0.42);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 12px 18px;
+  }
+  .vp-panel {
+    width: 100%;
+    max-width: 366px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 15px 14px 12px;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.26);
+  }
+  .vp-panel-h { font-size: 15px; font-weight: 900; letter-spacing: -0.5px; }
+  .vp-panel-s { margin: 3px 0 10px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .vp-popt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    border-radius: 13px;
+    padding: 11px 13px;
+    margin-bottom: 7px;
+    cursor: pointer;
+  }
+  .vp-popt b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.4px; }
+  .vp-popt span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .vp-pclose {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 0 3px;
+    cursor: pointer;
+  }
+
+  /* ===== v3.3 — A4 인쇄 (@media print 안에서만 보인다) ===== */
+  #vocabPrint { display: none; }
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: #fff !important; }
+    body > *:not(#vocabPrint) { display: none !important; }
+    #vocabPrint { display: block !important; background: #fff; color: #1b2a22; }
+    #vocabPrint * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #vocabPrint .vp-doc { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+    #vocabPrint .vp-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 11mm 10mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      page-break-after: always;
+      break-after: page;
+    }
+    #vocabPrint .vp-page:last-child { page-break-after: auto; break-after: auto; }
+    #vocabPrint .vp-phd {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6mm;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #5c6b76;
+      border-bottom: 0.3mm solid #dfe5ea;
+      padding-bottom: 2mm;
+    }
+    #vocabPrint .vp-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      border: 0.35mm dashed #9aa7b4;
+      border-radius: 2mm;
+      overflow: hidden;
+    }
+    #vocabPrint .vp-fc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      padding: 7mm 6mm;
+      text-align: center;
+      border-right: 0.35mm dashed #9aa7b4;
+      border-bottom: 0.35mm dashed #9aa7b4;
+      min-height: 0;
+      overflow: hidden;
+    }
+    #vocabPrint .vp-fc:nth-child(2n) { border-right: 0; }
+    #vocabPrint .vp-fc:nth-child(n+3) { border-bottom: 0; }
+    #vocabPrint .vp-fic { width: 38mm; height: 38mm; flex: 0 0 auto; }
+    #vocabPrint .vp-fic svg { width: 100%; height: 100%; display: block; }
+    #vocabPrint .vp-fw { font-size: 32pt; font-weight: 900; letter-spacing: -1.2pt; line-height: 1.05; }
+    #vocabPrint .vp-fm { max-width: 76mm; font-size: 12.5pt; font-weight: 600; line-height: 1.35; color: #33424f; }
+    #vocabPrint .vp-fe {
+      max-width: 76mm;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      color: #2c3b47;
+      background: #eef3f8;
+      border-radius: 2.5mm;
+      padding: 2.5mm 4mm;
+    }
+    #vocabPrint .vp-wsh {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6mm;
+      border-bottom: 0.8mm solid #24352b;
+      padding-bottom: 2mm;
+    }
+    #vocabPrint .vp-wst { font-size: 16pt; font-weight: 900; letter-spacing: -0.6pt; }
+    #vocabPrint .vp-wsn { font-size: 10pt; font-weight: 700; color: #40524a; white-space: nowrap; }
+    #vocabPrint .vp-wb {
+      border: 0.3mm solid #c8d3da;
+      border-radius: 3mm;
+      padding: 4mm 5mm;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    #vocabPrint .vp-wh { display: flex; align-items: center; gap: 5mm; }
+    #vocabPrint .vp-wic { width: 21mm; height: 21mm; flex: 0 0 auto; }
+    #vocabPrint .vp-wic svg { width: 100%; height: 100%; display: block; }
+    #vocabPrint .vp-ww { font-size: 22pt; font-weight: 900; letter-spacing: -0.8pt; line-height: 1.1; }
+    #vocabPrint .vp-wm { margin-top: 1mm; font-size: 11pt; font-weight: 600; color: #33424f; }
+    #vocabPrint .vp-we { margin-top: 1mm; font-size: 9.5pt; color: #5c6b76; }
+    #vocabPrint .vp-cells { display: flex; align-items: center; gap: 5mm; margin-top: 3mm; flex-wrap: nowrap; }
+    #vocabPrint .vp-cset { display: flex; gap: 1.5mm; }
+    #vocabPrint .vp-cell {
+      position: relative;
+      width: var(--cw);
+      height: var(--cw);
+      border: 0.35mm solid #7f8f9c;
+      border-radius: 0.8mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #vocabPrint .vp-ch { font-size: calc(var(--cw) * 0.62); font-weight: 700; color: #c3ccd4; line-height: 1; }
+    #vocabPrint .vp-cl, #vocabPrint .vp-cr { position: absolute; }
+    #vocabPrint .vp-cl { left: 50%; top: 0; bottom: 0; border-left: 0.25mm dashed #b9c4ce; }
+    #vocabPrint .vp-cr { top: 50%; left: 0; right: 0; border-top: 0.25mm dashed #b9c4ce; }
+  }
 </style>
 </head>
 <body>
@@ -3132,7 +3466,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v3.2</span>
+    <span class="version-tag">v3.3</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -3252,12 +3586,17 @@
   <div id="pvBody" hidden>
     <div class="pv-head">
       <div><span class="pv-head-t">부장 전용</span> <span class="pv-state" id="pvState"></span></div>
-      <button class="pv-lockbtn" id="pvLockBtn" type="button">잠금</button>
+      <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+        <button class="pv-lockbtn" id="pvPrintBtn" type="button" hidden>인쇄하기</button>
+        <button class="pv-lockbtn" id="pvLockBtn" type="button">잠금</button>
+      </div>
     </div>
     <div class="pv-tabs" id="pvTabs" role="tablist" aria-label="전용 탭 안 보기"></div>
     <div id="pvPanel"></div>
   </div>
 </div>
+
+<div id="vocabPrint" aria-hidden="true"></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -5945,7 +6284,7 @@ const KID_MEAL_SM = {"20261201":{"d":[["기장밥",""],["바쿠테(돼지갈비�
 const KID_MEAL_KG = {"20261201":["차조밥","미니붕어빵","삼색나물","돈목살간장양념구이","총각김치","콩비지찌개"],"20261202":["10곡잡곡밥","된장찌개","다진쇠고기메추리알장조림","시금치들깨무침","모둠떡볶음","백김치","골드파인애플"],"20261203":["찰기장밥","홍합살미역국","도토리묵야채무침","소불고기","깍두기","군고구마","요구르트"],"20261204":["버섯카로틴밥","쇠고기무콩나물국","찜닭","브로콜리두부무침","배추김치","달래양념간장","황금향","구운곱창김"],"20261207":["찰옥수수밥","순살감자탕","청포묵김가루무침","부추계란볶음","파인애플소스 연어스테이크","석박지","단감"],"20261208":["차수수밥","쇠고기감자국","콩나물무침","마파두부","마늘간장소스닭봉구이","백김치","골드키위"],"20261209":["귀리밥","부추양념장","건새우아욱된장국","연두부","돼지고기보쌈","참나물사과무침","보쌈김치","두부쌈장","딸기"],"20261210":["자장밥","바지락살시금치된장국","얇은피 고기만두찜","과일샐러드","달걀후라이","깍두기","딸기요구르트"],"20261211":["강황쌀밥","차돌박이쌀국수","등갈비양념조림","시금치무침","배추김치","블루베리유기농그릭요거트"],"20261214":["아미노황금쌀밥","쇠고기된장국","순살코다리간장조림","근대무침","잡채","총각김치","한라봉"],"20261215":["홍국밥","가마보꼬어묵국","미나리무침","궁중떡볶음","가자미살카레구이","배추김치","샤인머스캣"],"20261216":["찰보리밥","들깨시래기된장국","애느타리버섯청경채무침","고구마돈육강정","깍두기","딸기생크림와플"],"20261217":["칼슘강화밥","별미콩나물무침","미역줄기볶음","미니떡갈비","석박지","귤","설렁탕"],"20261218":["칼슘강화밥","쇠고기미역국","오징어브로컬리숙회","얼갈이무침","돼지고기목살스테이크","백김치","요구르트"],"20261221":["차수수밥","차돌박이순두부찌개","호두참나물무침","고구마닭안심살양념볶음","배추김치","레몬버터 곰마들렌"],"20261222":["완두콩밥","두부새우젓국","비엔나소세지케찹볶음","애호박전","가지부각","백김치","사과"],"20261223":["찰보리밥","쇠고기뭇국","온두부*볶음김치","삼치살데리야끼구이","김자반","미니초콜릿"],"20261224":["찹쌀밥","미트스파게티","머쉬룸스프","과일샐러드","트리플치즈크러스트피자","깍두기","노티드소다팡팡초코케이크"]};
 const KID_KG_EVENTS = [["12.02","재난안전교육(대설·한파)"],["12.03","1학년 원내체험학습 · 오로라 우주체험"],["12.07~11","교육공동체 상호존중 주간"],["12.14~18","2학기 개별화교육 평가"],["12.16","원내공연 · 음악 클래식"],["12.23","수료식"],["12.24","졸업식"],["12.28~31","방과후 과정 겨울방학(긴급돌봄)"]];
 
-const PV_SUBS = [["sched", "시간표"], ["meal", "식단"], ["week", "주간"], ["record", "기록"], ["wish", "위시"]];
+const PV_SUBS = [["sched", "시간표"], ["meal", "식단"], ["week", "주간"], ["record", "기록"], ["vocab", "단어"], ["wish", "위시"]];
 
 const pvViewEl = document.getElementById("privateView");
 const pvLockCardEl = document.getElementById("pvLockCard");
@@ -6020,7 +6359,7 @@ let pvData = pvEmptyState();
 
 const pvEnc = new TextEncoder();
 
-function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] } }; }
+function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabSeeded: false }; }
 function pvEsc(s) { return msEsc(s); }
 function pvUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function pvToday() {
@@ -6121,6 +6460,19 @@ function pvNorm(raw) {
       done: !!x.done, ts: Number(x.ts) || 0
     };
   });
+  /* v3.3 — 쉬운 단어장: 단어도 보관함과 같은 암호문 안에 들어간다. */
+  if (Array.isArray(raw.vocab)) {
+    out.vocab = raw.vocab.filter(x => x && String(x.w || "").trim()).map(x => ({
+      id: String(x.id || ("v" + pvUid())),
+      w: String(x.w).trim().slice(0, 24),
+      cat: String(x.cat || "생활").slice(0, 12),
+      mean: String(x.mean || "").slice(0, 120),
+      ex: String(x.ex || "").slice(0, 160),
+      icon: String(x.icon || "note"),
+      ts: Number(x.ts) || 0
+    }));
+  }
+  out.vocabSeeded = !!raw.vocabSeeded;
   return out;
 }
 
@@ -6138,6 +6490,8 @@ async function pvLoadVault() {
     try { pvData = pvNorm(await pvDecryptVault(rec, pvKey)); }
     catch (e) { console.warn("[private] 복호화 실패", e); pvData = pvEmptyState(); }
   }
+  /* v3.3 — 보관함에 단어가 없던(처음 여는) 기기에는 30단어 스타터팩을 넣는다. */
+  vocabEnsureSeed();
 }
 
 async function pvSave() {
@@ -6231,6 +6585,7 @@ async function pvUnlock(ev) {
 }
 
 async function pvLockNow() {
+  vocabStop();
   if (pvUnlocked && pvKey) {
     const area = pvPanelEl ? pvPanelEl.querySelector("#pvMemo") : null;
     if (area) pvData.memo = area.value;
@@ -6273,9 +6628,13 @@ function pvRenderHead() {
 }
 function pvRenderPanel() {
   if (!pvPanelEl) return;
+  if (pvSub !== "vocab") vocabStop(); /* 다른 탭으로 가면 읽기를 멈춘다 */
+  const pb = document.getElementById("pvPrintBtn");
+  if (pb) pb.hidden = pvSub !== "vocab";
   if (pvSub === "meal") pvRenderMeal();
   else if (pvSub === "week") pvRenderWeek();
   else if (pvSub === "record") pvRenderRecord();
+  else if (pvSub === "vocab") pvRenderVocab();
   else if (pvSub === "wish") pvRenderWish();
   else pvRenderSched();
 }
@@ -6757,6 +7116,393 @@ function pvRecEdit(spec) {
   });
 }
 
+/* ===== v3.3 — 부장 · 단어: 쉬운 단어장 =====
+   · 스타터팩 30단어(생활·감정 말·국어 1단원·학교) — 모두 인라인 SVG 그림,
+     유치원·특수교육 눈높이의 한 줄 쉬운 뜻과 짧은 생활 예문을 함께 넣었다.
+   · 읽기: Web Speech API(speechSynthesis, ko-KR) — 단어 → 짧은 쉼 → 뜻 → 짧은 쉼 → 예문.
+     예문 박스만 누르면 예문만 읽는다. 속도는 천천히(0.72) / 보통(0.95).
+   · 인쇄: 낱말카드 4분할 · 따라 쓰기 학습지 (A4, 지금 고른 카테고리만).
+   · 저장: 단어는 부장 보관함(pvData.vocab)에 들어가 일지·할일·메모와 같은
+     PBKDF2+AES-GCM 암호문으로 Firebase/localStorage에 저장된다. */
+const VOCAB_CATS = ["생활", "감정 말", "국어 1단원", "학교"];
+const VOCAB_STARTER = [
+  { id: "v1", icon: "apple", w: "사과", cat: "생활", mean: "달콤하고 아삭한 빨간 과일이에요.", ex: "아침에 사과를 한 조각 먹었어요." },
+  { id: "v2", icon: "water", w: "물", cat: "생활", mean: "마시고 씻는 맑은 것이에요.", ex: "목이 말라서 물을 벌컥 마셨어요." },
+  { id: "v3", icon: "rice", w: "밥", cat: "생활", mean: "배고플 때 먹는 하얀 음식이에요.", ex: "점심에 밥을 맛있게 먹었어요." },
+  { id: "v4", icon: "hand", w: "손", cat: "생활", mean: "물건을 잡고 인사하는 몸의 부분이에요.", ex: "손을 씻고 밥을 먹어요." },
+  { id: "v5", icon: "house", w: "집", cat: "생활", mean: "우리가 살고 쉬는 곳이에요.", ex: "집에 오면 신발을 벗어요." },
+  { id: "v6", icon: "car", w: "자동차", cat: "생활", mean: "길에서 부릉부릉 달리는 탈것이에요.", ex: "아빠 자동차를 타고 학교에 갔어요." },
+  { id: "v7", icon: "umbrella", w: "우산", cat: "생활", mean: "비를 막아 주는 물건이에요.", ex: "비가 와서 우산을 폈어요." },
+  { id: "v8", icon: "sock", w: "양말", cat: "생활", mean: "발에 신는 따뜻한 옷이에요.", ex: "양말을 혼자서 신었어요." },
+  { id: "v9", icon: "shoe", w: "신발", cat: "생활", mean: "밖에 나갈 때 발에 신는 것이에요.", ex: "신발을 가지런히 놓아요." },
+  { id: "v10", icon: "tree", w: "나무", cat: "생활", mean: "줄기와 잎이 있는 큰 식물이에요.", ex: "나무 그늘에서 쉬었어요." },
+  { id: "v11", icon: "heart", w: "고마움", cat: "감정 말", mean: "누가 도와줘서 마음이 따뜻한 거예요.", ex: "친구가 연필을 줘서 고마웠어요." },
+  { id: "v12", icon: "happy", w: "기쁨", cat: "감정 말", mean: "좋은 일이 생겨서 웃음이 나는 마음이에요.", ex: "선물을 받아서 기뻐요." },
+  { id: "v13", icon: "sad", w: "슬픔", cat: "감정 말", mean: "속상해서 눈물이 나는 마음이에요.", ex: "친구와 헤어져서 슬펐어요." },
+  { id: "v14", icon: "angry", w: "화남", cat: "감정 말", mean: "마음에 안 들어서 열이 나는 마음이에요.", ex: "장난감을 빼앗겨서 화가 났어요." },
+  { id: "v15", icon: "scared", w: "무서움", cat: "감정 말", mean: "겁이 나서 몸이 움츠러드는 마음이에요.", ex: "어두운 방이 무서웠어요." },
+  { id: "v16", icon: "worry", w: "걱정", cat: "감정 말", mean: "일이 잘될지 마음이 조마조마한 거예요.", ex: "시험을 못 볼까 봐 걱정했어요." },
+  { id: "v17", icon: "shy", w: "부끄러움", cat: "감정 말", mean: "얼굴이 빨개지는 쑥스러운 마음이에요.", ex: "칭찬을 받아서 부끄러웠어요." },
+  { id: "v18", icon: "letter", w: "글자", cat: "국어 1단원", mean: "말을 적는 동그라미와 선이에요.", ex: "'가'를 글자로 써 보았어요." },
+  { id: "v19", icon: "word", w: "낱말", cat: "국어 1단원", mean: "뜻이 있는 말의 한 덩어리예요.", ex: "'사과', '하늘'은 낱말이에요." },
+  { id: "v20", icon: "sentence", w: "문장", cat: "국어 1단원", mean: "생각을 다 담아 끝맺은 말이에요.", ex: "'나는 학교에 가요.'라고 문장을 지었어요." },
+  { id: "v21", icon: "sound", w: "소리", cat: "국어 1단원", mean: "귀에 들리는 것이에요.", ex: "종소리를 귀로 들었어요." },
+  { id: "v22", icon: "book", w: "책", cat: "국어 1단원", mean: "이야기와 그림이 들어 있는 것이에요.", ex: "책을 소리 내어 읽었어요." },
+  { id: "v23", icon: "story", w: "이야기", cat: "국어 1단원", mean: "누가 무엇을 했는지 들려주는 말이에요.", ex: "재미있는 이야기를 들었어요." },
+  { id: "v24", icon: "poem", w: "동시", cat: "국어 1단원", mean: "짧게 쓴 노래 같은 글이에요.", ex: "동시를 함께 낭송했어요." },
+  { id: "v25", icon: "friend", w: "친구", cat: "학교", mean: "함께 놀고 사이좋은 사람이에요.", ex: "친구와 손을 잡고 걸었어요." },
+  { id: "v26", icon: "teacher", w: "선생님", cat: "학교", mean: "학교에서 가르쳐 주시는 분이에요.", ex: "선생님께 인사를 드렸어요." },
+  { id: "v27", icon: "classroom", w: "교실", cat: "학교", mean: "우리가 공부하는 방이에요.", ex: "교실에서 그림을 그렸어요." },
+  { id: "v28", icon: "clock", w: "시간표", cat: "학교", mean: "무엇을 몇 시에 하는지 적은 표예요.", ex: "시간표를 보고 책을 챙겼어요." },
+  { id: "v29", icon: "tray", w: "급식", cat: "학교", mean: "학교에서 점심으로 먹는 밥이에요.", ex: "급식 시간에 맛있는 국을 먹었어요." },
+  { id: "v30", icon: "bag", w: "책가방", cat: "학교", mean: "책과 공노을 넣고 메는 가방이에요.", ex: "책가방을 스스로 쌌어요." }
+];
+
+/* 인쇄에서도 선명한 인라인 벡터 그림 — viewBox 0 0 64 64 */
+const VOCAB_ICONS = {
+  apple: '<circle cx="33" cy="38" r="19" fill="#e8402f"/><circle cx="27" cy="31" r="7" fill="#ff7a68" opacity=".6"/><path d="M33 20c1-6 5-9 11-9 0 6-5 9-11 9Z" fill="#3fae5a"/><path d="M33 21c0-4-1-7-3-9" stroke="#7a5230" stroke-width="3" stroke-linecap="round" fill="none"/>',
+  water: '<path d="M17 13h30l-4 37a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5Z" fill="#e4f3ff" stroke="#8fc3ea" stroke-width="2.6"/><path d="M19.6 32h24.8l-2.4 19a4 4 0 0 1-4 3.4H26a4 4 0 0 1-4-3.4Z" fill="#4aa8e8"/>',
+  rice: '<path d="M9 31h46c0 13-9 22-23 22S9 44 9 31Z" fill="#f8f4ec" stroke="#c9b79a" stroke-width="2.6"/><path d="M20 31c0-7 5-11 12-11s12 4 12 11Z" fill="#ffffff" stroke="#e0d3bf" stroke-width="2"/><path d="M26 15c2-2 2-4 0-6M35 14c2-2 2-4 0-6" stroke="#cfd8dd" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
+  hand: '<path d="M20 35V19a4 4 0 0 1 8 0v9-14a4 4 0 0 1 8 0v14-11a4 4 0 0 1 8 0v17-9a4 4 0 0 1 8 0v15c0 9-7 15-16 15s-16-6-16-16Z" fill="#ffcaa6" stroke="#e59b6f" stroke-width="2.4" stroke-linejoin="round"/>',
+  house: '<path d="M32 7 5 30h8v25h38V30h8Z" fill="#fff1dc" stroke="#d9a86c" stroke-width="2.6" stroke-linejoin="round"/><rect x="26" y="37" width="12" height="18" rx="2" fill="#c58a4a"/><rect x="15" y="32" width="9" height="9" rx="2" fill="#a9d6f0"/>',
+  car: '<rect x="6" y="29" width="52" height="17" rx="7" fill="#4f8ef7"/><path d="M16 29 24 17h17l8 12Z" fill="#7fb2ff"/><rect x="27" y="20" width="13" height="8" rx="2" fill="#eaf2ff"/><circle cx="19" cy="47" r="6" fill="#2c3b4a"/><circle cx="19" cy="47" r="2.2" fill="#cfd8e3"/><circle cx="46" cy="47" r="6" fill="#2c3b4a"/><circle cx="46" cy="47" r="2.2" fill="#cfd8e3"/>',
+  umbrella: '<path d="M32 8c14 0 24 10 24 22H8C8 18 18 8 32 8Z" fill="#f0703c"/><path d="M32 9v33a8 8 0 0 1-16 0" fill="none" stroke="#6b4a34" stroke-width="4" stroke-linecap="round"/><path d="M32 9c-8 0-12 8-12 21M32 9c8 0 12 8 12 21" fill="none" stroke="#ffffff" stroke-width="2.2" opacity=".55"/>',
+  sock: '<path d="M22 9h16v27c8 2 12 6 12 12 0 6-5 9-11 9-7 0-13-4-17-10V9Z" fill="#ffd6e0" stroke="#e08fa6" stroke-width="2.4" stroke-linejoin="round"/><rect x="22" y="9" width="16" height="8" rx="2" fill="#e08fa6" opacity=".55"/>',
+  shoe: '<path d="M8 44V29h10l8 8h12c8 0 12 2 16 7H8Z" fill="#5d6b7a"/><path d="M8 44h50v6a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#f2f5f8" stroke="#c3ccd6" stroke-width="2"/><path d="M19 31v11M27 38v6" stroke="#ffffff" stroke-width="2.6" opacity=".75" stroke-linecap="round"/>',
+  tree: '<rect x="28" y="36" width="8" height="22" rx="3" fill="#9a6b41"/><circle cx="32" cy="26" r="16" fill="#5cb56b"/><circle cx="20" cy="33" r="10" fill="#6fc27c"/><circle cx="44" cy="33" r="10" fill="#4aa35a"/>',
+  heart: '<path d="M32 55S6 39 6 22a13 13 0 0 1 26-4 13 13 0 0 1 26 4c0 17-26 33-26 33Z" fill="#ef4b5f"/>',
+  happy: '<circle cx="32" cy="32" r="24" fill="#ffc531"/><circle cx="23" cy="27" r="3.4" fill="#3b2a10"/><circle cx="41" cy="27" r="3.4" fill="#3b2a10"/><path d="M21 38c3 6 7 9 11 9s8-3 11-9" fill="none" stroke="#3b2a10" stroke-width="3.4" stroke-linecap="round"/>',
+  sad: '<circle cx="32" cy="32" r="24" fill="#9ec2e6"/><circle cx="23" cy="28" r="3.2" fill="#22374d"/><circle cx="41" cy="28" r="3.2" fill="#22374d"/><path d="M22 46c3-6 7-8 10-8s7 2 10 8" fill="none" stroke="#22374d" stroke-width="3.2" stroke-linecap="round"/><path d="M42 32c3 4 4 6 4 9a4 4 0 0 1-8 0c0-3 1-5 4-9Z" fill="#5aa6e8"/>',
+  angry: '<circle cx="32" cy="32" r="24" fill="#ef6b5a"/><circle cx="23" cy="30" r="3.2" fill="#3f1a12"/><circle cx="41" cy="30" r="3.2" fill="#3f1a12"/><path d="M17 20l10 6M47 20l-10 6" stroke="#3f1a12" stroke-width="3" stroke-linecap="round"/><path d="M23 46c3-5 6-6 9-6s6 1 9 6" fill="none" stroke="#3f1a12" stroke-width="3.2" stroke-linecap="round"/>',
+  scared: '<path d="M32 8c11 0 18 8 18 19v27l-6-5-6 5-6-5-6 5-6-5-6 5V27C14 16 21 8 32 8Z" fill="#e3edf8" stroke="#a9bfd6" stroke-width="2.4" stroke-linejoin="round"/><circle cx="25" cy="27" r="3.6" fill="#41556b"/><circle cx="39" cy="27" r="3.6" fill="#41556b"/><ellipse cx="32" cy="38" rx="5" ry="6" fill="#41556b"/>',
+  worry: '<circle cx="32" cy="32" r="24" fill="#ffd98a"/><circle cx="23" cy="31" r="3.2" fill="#5a4318"/><circle cx="41" cy="31" r="3.2" fill="#5a4318"/><path d="M18 21l9 4M46 21l-9 4" stroke="#5a4318" stroke-width="2.8" stroke-linecap="round" fill="none"/><path d="M26 45h12" stroke="#5a4318" stroke-width="3.2" stroke-linecap="round"/><path d="M49 14c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8Z" fill="#5aa6e8"/>',
+  shy: '<circle cx="32" cy="32" r="24" fill="#ffd1c2"/><circle cx="23" cy="30" r="3.2" fill="#7a3f2f"/><circle cx="41" cy="30" r="3.2" fill="#7a3f2f"/><ellipse cx="17" cy="39" rx="5.5" ry="3.2" fill="#f28b8b" opacity=".85"/><ellipse cx="47" cy="39" rx="5.5" ry="3.2" fill="#f28b8b" opacity=".85"/><path d="M28 40h8" stroke="#7a3f2f" stroke-width="3" stroke-linecap="round"/>',
+  letter: '<rect x="11" y="9" width="42" height="46" rx="6" fill="#eef4ff" stroke="#9db8e0" stroke-width="2.4"/><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" fill="#2a4d7f" font-family="inherit">가</text>',
+  word: '<rect x="5" y="18" width="25" height="28" rx="6" fill="#ffffff" stroke="#9db8e0" stroke-width="2.4"/><rect x="34" y="18" width="25" height="28" rx="6" fill="#ffffff" stroke="#9db8e0" stroke-width="2.4"/><text x="17.5" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#2a4d7f" font-family="inherit">낱</text><text x="46.5" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#2a4d7f" font-family="inherit">말</text>',
+  sentence: '<rect x="9" y="9" width="46" height="46" rx="6" fill="#ffffff" stroke="#9db8e0" stroke-width="2.4"/><path d="M18 22h28M18 31h28M18 40h18" stroke="#8fa8c8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="42" cy="40" r="2.6" fill="#2a4d7f"/>',
+  sound: '<path d="M9 26h9l11-9v30l-11-9H9Z" fill="#5a9be8"/><path d="M36 22c6 5 6 15 0 20M42 15c10 8 10 26 0 34" fill="none" stroke="#5a9be8" stroke-width="3.4" stroke-linecap="round"/>',
+  book: '<path d="M32 18c-6-4-14-5-22-4v32c8-1 16 0 22 4Z" fill="#ffffff" stroke="#8aa6c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 18c6-4 14-5 22-4v32c-8-1-16 0-22 4Z" fill="#f2f6fb" stroke="#8aa6c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25c4 0 8 1 12 3M14 33c4 0 8 1 12 3M50 25c-4 0-8 1-12 3M50 33c-4 0-8 1-12 3" stroke="#b7c9dc" stroke-width="2" stroke-linecap="round" fill="none"/>',
+  story: '<path d="M12 11h40a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H30l-10 10V43h-8a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6Z" fill="#fde2ef" stroke="#dd8cae" stroke-width="2.4" stroke-linejoin="round"/><circle cx="22" cy="27" r="3" fill="#dd8cae"/><circle cx="32" cy="27" r="3" fill="#dd8cae"/><circle cx="42" cy="27" r="3" fill="#dd8cae"/>',
+  poem: '<rect x="10" y="8" width="44" height="48" rx="6" fill="#ffffff" stroke="#b8c6d6" stroke-width="2.4"/><path d="M18 20h28M18 28h20" stroke="#b8c6d6" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M40 45V31l8-2v11" fill="none" stroke="#e0763c" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="45" r="4" fill="#e0763c"/><circle cx="45" cy="41" r="4" fill="#e0763c"/>',
+  friend: '<circle cx="21" cy="22" r="9" fill="#7fb2ff"/><circle cx="43" cy="24" r="8" fill="#ffa7c4"/><path d="M5 51c0-9 7-15 16-15s16 6 16 15Z" fill="#4f8ef7"/><path d="M30 51c0-8 6-13 13-13s13 5 13 13Z" fill="#f07aa3"/>',
+  teacher: '<rect x="25" y="7" width="33" height="25" rx="4" fill="#e8f1e8" stroke="#7fae8a" stroke-width="2.2"/><path d="M31 16h21M31 23h14" stroke="#a7c9b0" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="18" r="7" fill="#f2c49b"/><path d="M4 47c0-8 5-13 12-13s12 5 12 13Z" fill="#4a8fb8"/><path d="M21 45l10-8" stroke="#4a8fb8" stroke-width="3.2" stroke-linecap="round" fill="none"/>',
+  classroom: '<rect x="6" y="11" width="52" height="35" rx="4" fill="#3f5a48"/><rect x="10" y="15" width="44" height="27" rx="2" fill="#4e6f59"/><path d="M16 23h14M16 31h22" stroke="#e6f2e8" stroke-width="2.4" stroke-linecap="round" opacity=".85" fill="none"/><rect x="24" y="46" width="16" height="6" rx="2" fill="#c58a4a"/>',
+  clock: '<circle cx="32" cy="32" r="24" fill="#ffffff" stroke="#5aa6e8" stroke-width="3"/><path d="M32 17v15l11 7" stroke="#2a4d7f" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="32" r="3.2" fill="#2a4d7f"/>',
+  tray: '<path d="M6 33h52v6a10 10 0 0 1-10 10H16A10 10 0 0 1 6 39Z" fill="#c3ccd6"/><circle cx="22" cy="23" r="10" fill="#ffffff" stroke="#c9b79a" stroke-width="2.4"/><path d="M44 10v22M40 10v8a4 4 0 0 0 8 0v-8" fill="none" stroke="#8fa0b0" stroke-width="2.8" stroke-linecap="round"/>',
+  bag: '<path d="M16 24a16 16 0 0 1 32 0v31a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4Z" fill="#4f8ef7"/><path d="M22 24a10 10 0 0 1 20 0" fill="none" stroke="#2a4d7f" stroke-width="3.4"/><rect x="23" y="38" width="18" height="12" rx="4" fill="#cfe2ff"/><path d="M16 33h32" stroke="#2a4d7f" stroke-width="2.2" opacity=".5"/>',
+  note: '<rect x="12" y="8" width="40" height="48" rx="6" fill="#ffffff" stroke="#b8c6d6" stroke-width="2.4"/><path d="M20 20h24M20 28h24M20 36h14" stroke="#b8c6d6" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M37 47l11-11 4 4-11 11-5 1Z" fill="#e0a13c"/>'
+};
+
+let vocabCat = "전체";
+let vocabRate = 0.95;
+try { const r = Number(localStorage.getItem("set.vocab.rate")); if (r >= 0.5 && r <= 1.2) vocabRate = r; } catch (e) {}
+let vocabEditId = "";
+let vocabDelArm = "";
+let vocabPrintPanel = false;
+let vocabTimer = null;
+let vocabGuards = [];
+
+function vocabIcon(key) {
+  const body = VOCAB_ICONS[key] || VOCAB_ICONS.note;
+  return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + body + "</svg>";
+}
+function vocabStarterCopy() {
+  return VOCAB_STARTER.map(x => ({ id: x.id, icon: x.icon, w: x.w, cat: x.cat, mean: x.mean, ex: x.ex, ts: 0 }));
+}
+/* 처음 여는 기기(보관함에 단어가 없던 상태)에는 스타터팩을 한 번만 넣는다. */
+function vocabEnsureSeed() {
+  if (pvData.vocabSeeded) return;
+  pvData.vocab = vocabStarterCopy();
+  pvData.vocabSeeded = true;
+  pvQueueSave(600);
+}
+function vocabFind(id) { return pvData.vocab.find(x => x.id === id) || null; }
+function vocabList() {
+  return vocabCat === "전체" ? pvData.vocab.slice() : pvData.vocab.filter(w => w.cat === vocabCat);
+}
+function vocabCatList() {
+  const out = VOCAB_CATS.slice();
+  pvData.vocab.forEach(w => { if (w.cat && out.indexOf(w.cat) < 0) out.push(w.cat); });
+  return out.filter(c => pvData.vocab.some(w => w.cat === c));
+}
+function vocabBadgeCls(cat) {
+  const i = VOCAB_CATS.indexOf(cat);
+  return "c" + (i >= 0 ? i : 4);
+}
+
+/* ---- 읽기 (Web Speech API) ---- */
+function vocabVoice() {
+  if (!window.speechSynthesis) return null;
+  let vs = [];
+  try { vs = speechSynthesis.getVoices() || []; } catch (e) { return null; }
+  return vs.find(v => /^ko[-_]KR$/i.test(v.lang)) || vs.find(v => /^ko/i.test(v.lang)) || null;
+}
+function vocabStop() {
+  if (vocabTimer) { clearTimeout(vocabTimer); vocabTimer = null; }
+  vocabGuards.forEach(g => clearTimeout(g));
+  vocabGuards = [];
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  if (pvPanelEl) pvPanelEl.querySelectorAll(".vp-card.speaking").forEach(c => c.classList.remove("speaking"));
+}
+function vocabSentence(t) {
+  const s = String(t || "").trim();
+  return /[.?!…~]$/.test(s) ? s : s + ".";
+}
+function vocabSpeakParts(parts, cardId) {
+  vocabStop();
+  if (!window.speechSynthesis) { showToast("이 브라우저에서는 읽기를 쓸 수 없어요"); return; }
+  const list = parts.map(t => String(t || "").trim()).filter(Boolean);
+  if (!list.length) return;
+  const voice = vocabVoice();
+  if (cardId && pvPanelEl) {
+    const c = pvPanelEl.querySelector('[data-vocab-id="' + cardId + '"]');
+    if (c) c.classList.add("speaking");
+  }
+  let i = 0;
+  const step = () => {
+    if (i >= list.length) { vocabStop(); return; }
+    const text = list[i++];
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    if (voice) u.voice = voice;
+    u.rate = vocabRate;
+    u.pitch = 1;
+    let done = false;
+    const next = () => {
+      if (done) return;
+      done = true;
+      if (i < list.length) vocabTimer = setTimeout(step, 340); /* 짧은 쉼 */
+      else vocabStop();
+    };
+    u.onend = next;
+    u.onerror = next;
+    /* onend가 오지 않는 기기를 대비한 안전장치 */
+    vocabGuards.push(setTimeout(next, 1600 + text.length * 380));
+    try { speechSynthesis.speak(u); } catch (e) { next(); }
+  };
+  step();
+}
+function vocabSpeakWord(id) {
+  const w = vocabFind(id);
+  if (!w) return;
+  vocabSpeakParts([w.w, w.mean ? vocabSentence(w.mean) : "", w.ex ? vocabSentence(w.ex) : ""], id);
+}
+function vocabSpeakExample(id) {
+  const w = vocabFind(id);
+  if (!w || !String(w.ex || "").trim()) { showToast("예문이 아직 없어요"); return; }
+  vocabSpeakParts([vocabSentence(w.ex)], id);
+}
+function vocabSetRate(r) {
+  vocabRate = r;
+  try { localStorage.setItem("set.vocab.rate", String(r)); } catch (e) {}
+  if (!pvPanelEl) return;
+  pvPanelEl.querySelectorAll("[data-vocab-rate]").forEach(b => {
+    const on = Math.abs(Number(b.getAttribute("data-vocab-rate")) - r) < 0.001;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  showToast(r < 0.8 ? "천천히 읽기" : "보통 속도로 읽기");
+}
+
+/* ---- 화면 ---- */
+function vocabCardHTML(w) {
+  if (vocabEditId === w.id) {
+    const opts = VOCAB_CATS.concat(["기타"]).filter(c => c !== "기타" || w.cat === "기타");
+    return '<div class="vp-card" data-vocab-id="' + pvEsc(w.id) + '">' +
+      '<div class="vp-form" data-vocab-editform="' + pvEsc(w.id) + '">' +
+        '<div class="vp-frow2"><input class="pv-in" id="vocabEditWord" type="text" maxlength="24" value="' + pvEsc(w.w) + '" aria-label="단어"><select class="pv-in vp-sel" id="vocabEditCat" aria-label="카테고리">' +
+          opts.map(c => '<option value="' + pvEsc(c) + '"' + (w.cat === c ? " selected" : "") + '>' + pvEsc(c) + "</option>").join("") + "</select></div>" +
+        '<input class="pv-in" id="vocabEditMean" type="text" maxlength="120" value="' + pvEsc(w.mean) + '" placeholder="쉬운 뜻 한 줄" aria-label="쉬운 뜻">' +
+        '<input class="pv-in" id="vocabEditEx" type="text" maxlength="160" value="' + pvEsc(w.ex) + '" placeholder="생활 예문" aria-label="생활 예문">' +
+        '<div class="vp-acts"><button type="button" class="vp-act" data-vocab-cancel="1">취소</button>' +
+          '<button type="button" class="pv-add" data-vocab-save="' + pvEsc(w.id) + '">저장</button></div>' +
+      "</div></div>";
+  }
+  const armed = vocabDelArm === w.id;
+  return '<article class="vp-card" data-vocab-id="' + pvEsc(w.id) + '">' +
+    '<div class="vp-main">' +
+      '<button type="button" class="vp-saywrap" data-vocab-say="' + pvEsc(w.id) + '" aria-label="' + pvEsc(w.w) + ' 읽어 주기">' +
+        '<span class="vp-ico">' + vocabIcon(w.icon) + "</span>" +
+        '<span class="vp-text"><span class="vp-badge ' + vocabBadgeCls(w.cat) + '">' + pvEsc(w.cat) + "</span>" +
+          '<span class="vp-word">' + pvEsc(w.w) + "</span>" +
+          '<span class="vp-mean">' + pvEsc(w.mean || "쉬운 뜻을 적어 주세요") + "</span></span>" +
+      "</button>" +
+      '<button type="button" class="vp-listen" data-vocab-say="' + pvEsc(w.id) + '" aria-label="듣기">🔊 듣기</button>' +
+    "</div>" +
+    '<button type="button" class="vp-ex" data-vocab-ex="' + pvEsc(w.id) + '" aria-label="예문만 듣기">' +
+      '<span class="vp-exlab">예문</span><span class="vp-extx">' + pvEsc(w.ex || "예문을 적어 주세요") + "</span>" +
+    "</button>" +
+    '<div class="vp-acts">' +
+      '<button type="button" class="vp-act" data-vocab-edit="' + pvEsc(w.id) + '">✎ 고치기</button>' +
+      '<button type="button" class="vp-act' + (armed ? " danger" : "") + '" data-vocab-del="' + pvEsc(w.id) + '">' + (armed ? "정말 삭제" : "✕ 삭제") + "</button>" +
+    "</div></article>";
+}
+
+function pvRenderVocab() {
+  vocabEnsureSeed();
+  const all = pvData.vocab;
+  if (vocabCat !== "전체" && !all.some(w => w.cat === vocabCat)) vocabCat = "전체";
+  const list = vocabList();
+  const cats = ["전체"].concat(vocabCatList());
+  const chips = cats.map(c => {
+    const n = c === "전체" ? all.length : all.filter(w => w.cat === c).length;
+    const on = vocabCat === c;
+    return '<button type="button" class="pv-pill' + (on ? " on" : "") + '" data-vocab-cat="' + pvEsc(c) + '" aria-pressed="' + (on ? "true" : "false") + '">' + pvEsc(c) + (n ? " " + n : "") + "</button>";
+  }).join("");
+  const rates = [[0.72, "천천히"], [0.95, "보통"]].map(pair => {
+    const on = Math.abs(vocabRate - pair[0]) < 0.001;
+    return '<button type="button" class="vp-rbtn' + (on ? " on" : "") + '" data-vocab-rate="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + pair[1] + "</button>";
+  }).join("");
+  const catOpts = VOCAB_CATS.concat(["기타"]).map(c => '<option value="' + pvEsc(c) + '"' + (vocabCat === c ? " selected" : "") + '>' + pvEsc(c) + "</option>").join("");
+  const cards = list.length
+    ? list.map(vocabCardHTML).join("")
+    : '<div class="vp-empty">' + (all.length ? "이 카테고리에는 아직 단어가 없어요" : "아직 단어가 없어요") + "<br>위에서 단어를 추가해 보세요</div>";
+  let panel = "";
+  if (vocabPrintPanel) {
+    panel = '<div class="vp-mask" data-vocab-mask="1"><div class="vp-panel" role="dialog" aria-label="인쇄 형태 선택">' +
+      '<div class="vp-panel-h">인쇄 형태</div>' +
+      '<p class="vp-panel-s">A4 · ' + pvEsc(vocabCat === "전체" ? "전체" : vocabCat) + " " + list.length + "개 · 지금 고른 카테고리로 인쇄해요</p>" +
+      '<button type="button" class="vp-popt" data-vocab-printmode="card"><b>낱말카드형</b><span>한 장에 4개 · 점선으로 오려서 쓰기</span></button>' +
+      '<button type="button" class="vp-popt" data-vocab-printmode="worksheet"><b>따라 쓰기 학습지형</b><span>이름·날짜 · 두 번 따라 쓰고 한 번 혼자 쓰기</span></button>' +
+      '<button type="button" class="vp-pclose" data-vocab-mask="1">닫기</button></div></div>';
+  }
+  pvPanelEl.innerHTML = '<div class="pv-stack vp">' +
+    '<div class="vp-rate"><span class="vp-rate-t">읽기 속도</span>' + rates + "</div>" +
+    '<div class="pv-card"><div class="pv-h"><span>단어 추가</span><span class="n">' + all.length + '개</span></div>' +
+      '<div class="vp-form">' +
+        '<div class="vp-frow2"><input class="pv-in" id="vocabWord" type="text" maxlength="24" enterkeyhint="done" placeholder="단어 (예: 배려, 사과…)" aria-label="새 단어">' +
+          '<button type="button" class="pv-add" data-vocab-add="1">＋ 추가</button></div>' +
+        '<div class="vp-frow2"><select class="pv-in vp-sel" id="vocabCat" aria-label="카테고리">' + catOpts + "</select>" +
+          '<input class="pv-in" id="vocabMean" type="text" maxlength="120" placeholder="쉬운 뜻 한 줄" aria-label="쉬운 뜻"></div>' +
+        '<input class="pv-in" id="vocabEx" type="text" maxlength="160" placeholder="생활 예문 (예: 아침에 사과를 먹었어요.)" aria-label="생활 예문">' +
+      "</div></div>" +
+    '<div class="pv-pills vp-chips" role="group" aria-label="카테고리">' + chips + "</div>" +
+    '<div class="pv-stack" id="vocabCards">' + cards + "</div>" +
+    '<p class="pv-src pv-src-foot">단어·뜻·예문은 부장 보관함에 암호화해 저장돼요 · 읽기는 이 기기의 한국어 음성</p>' +
+    panel +
+  "</div>";
+}
+
+/* ---- 추가 · 수정 · 삭제 ---- */
+function vocabAddWord() {
+  const wi = pvPanelEl.querySelector("#vocabWord");
+  const mi = pvPanelEl.querySelector("#vocabMean");
+  const ei = pvPanelEl.querySelector("#vocabEx");
+  const ci = pvPanelEl.querySelector("#vocabCat");
+  const word = ((wi && wi.value) || "").trim();
+  if (!word) { if (wi) wi.focus(); showToast("단어를 적어 주세요"); return; }
+  const cat = (ci && ci.value) || "생활";
+  pvData.vocab.push({
+    id: "v" + pvUid(), icon: "note", w: word.slice(0, 24), cat,
+    mean: ((mi && mi.value) || "").trim().slice(0, 120),
+    ex: ((ei && ei.value) || "").trim().slice(0, 160),
+    ts: Date.now()
+  });
+  vocabCat = cat;
+  vocabEditId = "";
+  vocabDelArm = "";
+  pvQueueSave(200);
+  pvRenderVocab();
+  showToast("단어를 추가했어요");
+}
+function vocabStartEdit(id) {
+  vocabEditId = id;
+  vocabDelArm = "";
+  pvRenderVocab();
+  const f = pvPanelEl.querySelector("#vocabEditWord");
+  if (f) { try { f.focus(); f.select(); } catch (e) {} }
+}
+function vocabSaveEdit(id) {
+  const w = vocabFind(id);
+  if (!w) return;
+  const wi = pvPanelEl.querySelector("#vocabEditWord");
+  const mi = pvPanelEl.querySelector("#vocabEditMean");
+  const ei = pvPanelEl.querySelector("#vocabEditEx");
+  const ci = pvPanelEl.querySelector("#vocabEditCat");
+  const word = ((wi && wi.value) || "").trim();
+  if (!word) { if (wi) wi.focus(); showToast("단어를 적어 주세요"); return; }
+  w.w = word.slice(0, 24);
+  w.cat = (ci && ci.value) || w.cat;
+  w.mean = ((mi && mi.value) || "").trim().slice(0, 120);
+  w.ex = ((ei && ei.value) || "").trim().slice(0, 160);
+  vocabEditId = "";
+  pvQueueSave(200);
+  pvRenderVocab();
+  showToast("단어를 고쳤어요");
+}
+function vocabAskDelete(id) {
+  if (vocabDelArm !== id) { vocabDelArm = id; pvRenderVocab(); showToast("한 번 더 누르면 지워요"); return; }
+  pvData.vocab = pvData.vocab.filter(x => x.id !== id);
+  vocabDelArm = "";
+  if (vocabEditId === id) vocabEditId = "";
+  pvQueueSave(150);
+  pvRenderVocab();
+  showToast("단어를 지웠어요");
+}
+
+/* ---- A4 인쇄 ---- */
+function vocabCellsHTML(word) {
+  const chars = Array.from(String(word || "")).filter(ch => ch.trim()).slice(0, 6);
+  const n = Math.max(1, chars.length);
+  const avail = 168; /* mm — A4 좌우 여백과 블록 안쪽 여백을 뺀 폭 */
+  const cell = Math.max(6, Math.min(20, Math.floor(((avail - 1.5 * (n - 1) - 10) / (3 * n)) * 2) / 2));
+  let sets = "";
+  for (let s = 0; s < 3; s++) {
+    sets += '<div class="vp-cset">' + (chars.length ? chars.map(ch =>
+      '<span class="vp-cell" style="--cw:' + cell + 'mm">' +
+        (s < 2 ? '<span class="vp-ch">' + pvEsc(ch) + "</span>" : "") +
+        '<span class="vp-cl"></span><span class="vp-cr"></span></span>'
+    ).join("") : '<span class="vp-cell" style="--cw:' + cell + 'mm"><span class="vp-cl"></span><span class="vp-cr"></span></span>') + "</div>";
+  }
+  return '<div class="vp-cells">' + sets + "</div>";
+}
+function vocabCardsHTML(list) {
+  const pages = [];
+  for (let i = 0; i < list.length; i += 4) pages.push(list.slice(i, i + 4));
+  return '<div class="vp-doc">' + pages.map((pg, pi) => {
+    const cells = pg.map(w =>
+      '<div class="vp-fc"><span class="vp-fic">' + vocabIcon(w.icon) + "</span>" +
+        '<span class="vp-fw">' + pvEsc(w.w) + "</span>" +
+        '<span class="vp-fm">' + pvEsc(w.mean || "") + "</span>" +
+        (w.ex ? '<span class="vp-fe">' + pvEsc(w.ex) + "</span>" : "") +
+      "</div>");
+    while (cells.length < 4) cells.push('<div class="vp-fc"></div>');
+    return '<div class="vp-page">' +
+      '<div class="vp-phd"><span>쉬운 단어장 · 낱말카드 (A4 4분할)</span><span>' + pvEsc(vocabCat === "전체" ? "전체" : vocabCat) + " " + list.length + "개" + (pages.length > 1 ? " · " + (pi + 1) + "/" + pages.length : "") + "</span></div>" +
+      '<div class="vp-grid">' + cells.join("") + "</div></div>";
+  }).join("") + "</div>";
+}
+function vocabWorksheetHTML(list) {
+  const pages = [];
+  for (let i = 0; i < list.length; i += 4) pages.push(list.slice(i, i + 4));
+  return '<div class="vp-doc">' + pages.map((pg, pi) =>
+    '<div class="vp-page">' +
+      '<div class="vp-wsh"><span class="vp-wst">쉬운 단어장 따라 쓰기' + (pages.length > 1 ? " (" + (pi + 1) + "/" + pages.length + ")" : "") + '</span>' +
+        '<span class="vp-wsn">이름: ______________ &nbsp; 날짜: ______월 ______일</span></div>' +
+      pg.map(w => '<div class="vp-wb"><div class="vp-wh"><span class="vp-wic">' + vocabIcon(w.icon) + "</span>" +
+        "<span><span class=\"vp-ww\">" + pvEsc(w.w) + "</span>" +
+        '<span class="vp-wm" style="display:block">' + pvEsc(w.mean || "") + "</span>" +
+        '<span class="vp-we" style="display:block">예문: ' + pvEsc(w.ex || "") + "</span></span></div>" +
+        vocabCellsHTML(w.w) + "</div>").join("") +
+    "</div>").join("") + "</div>";
+}
+function vocabDoPrint(mode) {
+  const list = vocabList();
+  if (!list.length) { showToast("인쇄할 단어가 없어요"); vocabPrintPanel = false; pvRenderVocab(); return; }
+  const el = document.getElementById("vocabPrint");
+  vocabPrintPanel = false;
+  pvRenderVocab();
+  if (!el) { showToast("인쇄 준비를 못 했어요"); return; }
+  el.innerHTML = mode === "worksheet" ? vocabWorksheetHTML(list) : vocabCardsHTML(list);
+  el.hidden = false;
+  el.setAttribute("data-mode", mode);
+  try { window.print(); } catch (e) { console.warn("[vocab] 인쇄 실패", e); }
+}
+window.addEventListener("afterprint", () => {
+  const el = document.getElementById("vocabPrint");
+  if (el) { el.innerHTML = ""; el.hidden = true; }
+});
+
 /* ---- 입력 처리 ---- */
 function pvAddJournal() {
   const t = pvPanelEl.querySelector("#pvJText");
@@ -6969,6 +7715,12 @@ async function pvSaveMemo(manual) {
 /* ---- 이벤트 ---- */
 if (pvFormEl) pvFormEl.addEventListener("submit", pvUnlock);
 if (pvLockBtnEl) pvLockBtnEl.addEventListener("click", () => { pvLockNow(); });
+const pvPrintBtnEl = document.getElementById("pvPrintBtn");
+if (pvPrintBtnEl) pvPrintBtnEl.addEventListener("click", () => {
+  if (pvSub !== "vocab") return;
+  vocabPrintPanel = true;
+  pvRenderVocab();
+});
 if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
   const b = e.target.closest("[data-pv-tab]");
   if (!b) return;
@@ -6978,6 +7730,26 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
 });
 if (pvPanelEl) {
   pvPanelEl.addEventListener("click", e => {
+    /* v3.3 — 단어: 읽기 · 카테고리 · 추가/수정/삭제 · 인쇄 */
+    const vEx = e.target.closest("[data-vocab-ex]");
+    if (vEx) { vocabSpeakExample(vEx.getAttribute("data-vocab-ex")); return; }
+    const vSay = e.target.closest("[data-vocab-say]");
+    if (vSay) { vocabSpeakWord(vSay.getAttribute("data-vocab-say")); return; }
+    const vCat = e.target.closest("[data-vocab-cat]");
+    if (vCat) { vocabCat = vCat.getAttribute("data-vocab-cat"); vocabEditId = ""; vocabDelArm = ""; pvRenderVocab(); return; }
+    const vRate = e.target.closest("[data-vocab-rate]");
+    if (vRate) { vocabSetRate(Number(vRate.getAttribute("data-vocab-rate"))); return; }
+    if (e.target.closest("[data-vocab-add]")) { vocabAddWord(); return; }
+    const vSave = e.target.closest("[data-vocab-save]");
+    if (vSave) { vocabSaveEdit(vSave.getAttribute("data-vocab-save")); return; }
+    if (e.target.closest("[data-vocab-cancel]")) { vocabEditId = ""; pvRenderVocab(); return; }
+    const vEdit = e.target.closest("[data-vocab-edit]");
+    if (vEdit) { vocabStartEdit(vEdit.getAttribute("data-vocab-edit")); return; }
+    const vDel = e.target.closest("[data-vocab-del]");
+    if (vDel) { vocabAskDelete(vDel.getAttribute("data-vocab-del")); return; }
+    const vMode = e.target.closest("[data-vocab-printmode]");
+    if (vMode) { vocabDoPrint(vMode.getAttribute("data-vocab-printmode")); return; }
+    if (e.target.closest("[data-vocab-mask]")) { vocabPrintPanel = false; pvRenderVocab(); return; }
     const kday = e.target.closest("[data-pv-kday]");
     if (kday) { pvKidDay = kday.getAttribute("data-pv-kday"); pvRenderSched(); return; }
     const mnav = e.target.closest("[data-pv-mnav]");
@@ -7045,6 +7817,12 @@ if (pvPanelEl) {
     if (t.id === "pvJText") { e.preventDefault(); pvAddJournal(); }
     else if (t.id === "pvTodoText") { e.preventDefault(); pvAddTodo(); }
     else if (t.id === "pvWishInput" || t.id === "pvWishPrice") { e.preventDefault(); pvAddWish(); }
+    else if (t.id === "vocabWord") { e.preventDefault(); vocabAddWord(); }
+    else if (t.id === "vocabEditWord" || t.id === "vocabEditMean" || t.id === "vocabEditEx") {
+      e.preventDefault();
+      const f = t.closest("[data-vocab-editform]");
+      if (f) vocabSaveEdit(f.getAttribute("data-vocab-editform"));
+    }
   });
 }
 
