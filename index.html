@@ -2934,10 +2934,10 @@
   /* 주간 (내부 공유 컴포넌트를 #pvPanel 안에서만 키운다) — v3.2 더 크고 선명하게 */
   #pvPanel .msw-table { margin-top: 13px; }
   #pvPanel .msw-table th, #pvPanel .msw-table td { padding: 11px 1px; }
-  #pvPanel .msw-table thead th { font-size: 13.5px; padding: 10px 1px; }
-  #pvPanel .msw-table th.p { width: 29px; font-size: 13px; }
+  #pvPanel .msw-table thead th { font-size: 14px; padding: 10px 1px; }
+  #pvPanel .msw-table th.p { width: 29px; font-size: 13.5px; }
   #pvPanel .msw-table td.off { font-size: 13px; }
-  #pvPanel .ms-s { font-size: 13.5px; padding: 5px 3px; border-radius: 9px; letter-spacing: -0.7px; }
+  #pvPanel .ms-s { font-size: 14px; padding: 5px 3px; border-radius: 9px; letter-spacing: -0.8px; }
   #pvPanel .ms-s i { font-size: 10px; }
   #pvPanel .msw-day { padding: 9px 2px; }
   #pvPanel .msw-day summary { font-size: 14.5px; }
@@ -2951,9 +2951,9 @@
   .pv-events li { grid-template-columns: 68px minmax(0, 1fr); gap: 7px; font-size: 13.5px; line-height: 1.45; }
 
   /* ===== v3.2 — 주간: 상단 정보·표 글씨를 더 크게 (390 폭 안에서 깨지지 않게) ===== */
-  .pv-wkcard .pv-h { font-size: 17px; letter-spacing: -0.7px; margin-bottom: 9px; }
+  .pv-wkcard .pv-h { font-size: 18px; letter-spacing: -0.7px; margin-bottom: 9px; }
   .pv-wkcard .pv-h .n { font-size: 12.5px; }
-  .pv-wkcard .pv-wcls { font-size: 13px; padding: 4px 9px; margin-left: 6px; }
+  .pv-wkcard .pv-wcls { font-size: 13.5px; padding: 4px 9px; margin-left: 6px; }
   .pv-wkcard .pv-src { font-size: 12.5px; line-height: 1.5; color: #5d6a62; }
   .pv-kgcard .pv-events li { font-size: 13.5px; }
 
@@ -6519,9 +6519,9 @@ const PV_MEAL_ORDER = { "밥": 10, "면": 12, "국": 20, "주찬": 30, "반찬":
 function pvMealCat(n) {
   const s = String(n || "");
   if (/김치|깍두기|석박지|짠지|동치미/.test(s)) return "김치";
-  if (/우유|주스|에이드|스무디|라떼|식혜|수정과|두유|요구르트|요거트/.test(s)) return "음료";
+  if (/우유|주스|에이드|스무디|라떼|식혜|수정과|두유/.test(s)) return "음료";
   if (/무침|나물|생채|겉절이|장아찌|자반/.test(s)) return "반찬";
-  if (/한라봉|귤|사과|단감|키위|바나나|딸기|포도|샤인머스캣|파인애플|수박|멜론|복숭아|자두|망고|오렌지|블루베리|황금향|석류|무화과|대추|과일/.test(s)) return "후식";
+  if (/요구르트|요거트|요플레|한라봉|귤|사과|단감|키위|바나나|딸기|포도|샤인머스캣|파인애플|수박|멜론|복숭아|자두|망고|오렌지|블루베리|황금향|석류|무화과|대추|과일/.test(s)) return "후식";
   if (/케이크|와플|마들렌|쿠키|파이|푸딩|젤리|아이스크림|빙수|초콜릿|붕어빵|약과|도넛|머핀|브라우니|타르트|마카롱|화채|샐러드/.test(s)) return "후식";
   if (/밥|죽$|카레라이스|카레밥|리조또|그라탕/.test(s)) return "밥";
   if (/국수|스파게티|파스타|우동|칼국수|라면|쫄면|냉면|자장|짜장|마카로니/.test(s)) return "면";
