@@ -2203,6 +2203,7 @@
     margin: 0 0 9px;
   }
   .pv-h .n { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .pv-hright { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
   .pv-hint { font-size: 10.5px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; }
 
   .pv-pills {
@@ -2853,6 +2854,7 @@
     padding: 8px 0;
     border-top: 1px solid #f2ddd2;
   }
+  .pv-mrows li .vp-spk { margin-left: auto; margin-top: -2px; }
   .pv-mrows li:first-child { border-top: 0; }
   .pv-mcard.kg .pv-mrows li { border-top-color: #dfece5; }
   .pv-mtag {
@@ -2872,6 +2874,7 @@
   }
   .pv-mcard.kg .pv-mtag { background: #e3f2e9; color: #2a7b56; }
   .pv-mnm {
+    flex: 1 1 auto;
     min-width: 0;
     font-size: 14px;
     font-weight: 700;
@@ -3590,7 +3593,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v3.7</span>
+    <span class="version-tag">v3.8</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -7064,7 +7067,8 @@ function pvMealCard(o) {
   const items = pvMealItems(o.data);
   const body = items.length
     ? '<ul class="pv-mrows">' + items.map(it =>
-        '<li><span class="pv-mtag">' + pvEsc(it.c) + '</span><span class="pv-mnm">' + pvEsc(it.n) + "</span></li>"
+        '<li><span class="pv-mtag">' + pvEsc(it.c) + '</span><span class="pv-mnm">' + pvEsc(it.n) + "</span>" +
+          ttsSpkBtn(it.n, it.n + " 듣기", "sm") + "</li>"
       ).join("") + "</ul>"
     : '<div class="pv-mempty">' + pvEsc(o.miss) + "</div>";
   const note = o.note ? '<span class="pv-mnote">' + pvEsc(o.note) + "</span>" : "";
@@ -7201,7 +7205,7 @@ function pvRenderRecord() {
   let add = "";
   if (pvRec === "memo") {
     add = '<div class="pv-card">' +
-      '<div class="pv-h"><span>개인 메모</span><span class="n">자동 저장</span></div>' +
+      '<div class="pv-h"><span>개인 메모</span><span class="pv-hright">' + ttsSpkMemoBtn("sm") + '<span class="n">자동 저장</span></span></div>' +
       '<textarea class="pv-area" id="pvMemo" aria-label="메모" placeholder="자유롭게 적어 두세요">' + pvEsc(pvData.memo) + "</textarea>" +
       '<div class="pv-memofoot"><span class="pv-state" id="pvMemoState">' + (pvData.memo ? "불러옴" : "비어 있음") + "</span>" +
       '<button type="button" class="pv-btn" data-pv-save="memo">저장</button></div></div>';
@@ -7231,7 +7235,7 @@ function pvRenderRecord() {
   let memoCard = "";
   if (pvRec === "all" && c.memo) {
     const s = String(pvData.memo || "").replace(/\s+/g, " ").trim();
-    memoCard = '<div class="pv-card"><div class="pv-h"><span>메모</span><span class="n">자동 저장</span></div>' +
+    memoCard = '<div class="pv-card"><div class="pv-h"><span>메모</span><span class="pv-hright">' + ttsSpkMemoBtn("sm") + '<span class="n">자동 저장</span></span></div>' +
       '<button type="button" class="pv-memojump" data-pv-rec="memo">' + pvEsc(s.slice(0, 140)) + (s.length > 140 ? "…" : "") + "</button></div>";
   }
   const listCard = '<div class="pv-card">' +
@@ -7627,6 +7631,27 @@ function vocabSpkBtn(id, part, label, size) {
   return '<button type="button" class="vp-spk' + (size ? " " + size : "") + '"' +
     ' data-vocab-id="' + pvEsc(id) + '" data-vocab-part="' + part + '"' +
     ' aria-pressed="false" aria-label="' + pvEsc(label) + '">' + VOCAB_SPK_SVG + "</button>";
+}
+/* v3.8 — 메모·식단 메뉴도 같은 아이콘·같은 목소리·같은 IndexedDB 음성 캐시(set-tts-cache)를 쓴다. */
+function ttsSpkBtn(text, label, size) {
+  return '<button type="button" class="vp-spk tts-spk' + (size ? " " + size : "") + '"' +
+    ' data-tts="' + pvEsc(text) + '" aria-pressed="false" aria-label="' + pvEsc(label || "듣기") + '">' + VOCAB_SPK_SVG + "</button>";
+}
+function ttsSpkMemoBtn(size) {
+  return '<button type="button" class="vp-spk tts-spk' + (size ? " " + size : "") + '"' +
+    ' data-tts-memo="1" aria-pressed="false" aria-label="메모 읽어 주기">' + VOCAB_SPK_SVG + "</button>";
+}
+function ttsPlay(btn) {
+  if (!btn) return;
+  const isMemo = btn.hasAttribute("data-tts-memo");
+  const text = String(isMemo ? (pvData.memo || "") : (btn.getAttribute("data-tts") || "")).trim();
+  if (!text) { showToast(isMemo ? "메모가 비어 있어요" : "읽을 내용이 없어요"); return; }
+  if (btn.classList.contains("is-playing")) { vocabStop(); return; }
+  const spoken = vocabSentence(text);
+  /* vocabSpeak 첫 줄의 vocabStop()이 표시를 지우므로 재생을 건 뒤에 켠다. */
+  vocabSpeak(spoken, [spoken], "", "plain");
+  btn.classList.add("is-playing");
+  btn.setAttribute("aria-pressed", "true");
 }
 /* 누른 순간(사용자 제스처)에 무음을 한 번 재생해 아이폰의 자동재생 잠금을 풀어 둔다 */
 function vocabAudioPrime() {
@@ -8303,6 +8328,9 @@ if (pvPanelEl) {
     /* v3.7 — 단어·뜻·예문 각각의 스피커 아이콘으로 그 부분만 읽기 */
     const vPart = e.target.closest("[data-vocab-part]");
     if (vPart) { vocabSpeakPart(vPart.getAttribute("data-vocab-id"), vPart.getAttribute("data-vocab-part")); return; }
+    /* v3.8 — 메모·식단 메뉴 읽기(같은 ElevenLabs 목소리·같은 캐시) */
+    const ttsBtnEl = e.target.closest("[data-tts],[data-tts-memo]");
+    if (ttsBtnEl) { ttsPlay(ttsBtnEl); return; }
     if (e.target.closest("[data-vocab-prev]")) { vocabPreviewVoice(e.target.closest("[data-vocab-prev]")); return; }
     if (e.target.closest("[data-vocab-add]")) { vocabAddWord(); return; }
     const vSave = e.target.closest("[data-vocab-save]");
