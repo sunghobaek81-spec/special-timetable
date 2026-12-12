@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- 임시 검증용(390×844) — 검증이 끝나면 삭제한다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SET v3.0 390 검증</title>
+<style>
+  html, body { margin: 0; background: #e9ece7; font: 12px/1.4 -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .wrap { display: flex; gap: 16px; padding: 12px; align-items: flex-start; }
+  iframe { width: 390px; height: 844px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  pre { max-width: 900px; white-space: pre-wrap; word-break: break-all; background: #fff; padding: 10px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="f" src="./index.html?me=sh81b" title="SET 390"></iframe>
+  <pre id="out">loading…</pre>
+</div>
+<script>
+  var f = document.getElementById("f");
+  var out = document.getElementById("out");
+  var errs = [];
+  window.__errs = errs;
+
+  function hook() {
+    try {
+      f.contentWindow.addEventListener("error", function (e) { errs.push("error: " + e.message); });
+      f.contentWindow.addEventListener("unhandledrejection", function (e) { errs.push("reject: " + (e.reason && e.reason.message || e.reason)); });
+      var ce = f.contentWindow.console.error;
+      f.contentWindow.console.error = function () {
+        errs.push("console.error: " + Array.prototype.slice.call(arguments).join(" "));
+        return ce.apply(f.contentWindow.console, arguments);
+      };
+    } catch (e) { errs.push("hook failed: " + e.message); }
+  }
+
+  window.setTab = function (id) {
+    var d = f.contentDocument;
+    var b = d.querySelector('[data-pv-tab="' + id + '"]');
+    if (!b) return "no tab " + id;
+    b.click();
+    return "clicked " + id;
+  };
+  window.setDay = function (day) {
+    var d = f.contentDocument;
+    var b = d.querySelector('[data-pv-kday="' + day + '"]');
+    if (!b) return "no day " + day;
+    b.click();
+    return "day " + day;
+  };
+  window.setWeekClass = function (c) {
+    var d = f.contentDocument;
+    var b = d.querySelector('[data-pv-wcls="' + c + '"]');
+    if (!b) return "no class " + c;
+    b.click();
+    return "class " + c;
+  };
+  window.setRec = function (v) {
+    var d = f.contentDocument;
+    var b = d.querySelector('[data-pv-rec="' + v + '"]');
+    if (!b) return "no rec " + v;
+    b.click();
+    return "rec " + v;
+  };
+  window.mealStep = function (dir) {
+    var d = f.contentDocument;
+    var b = d.querySelector('[data-pv-mnav="' + dir + '"]');
+    if (!b) return "no nav " + dir;
+    b.click();
+    return "nav " + dir;
+  };
+
+  window.metrics = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (!d) return { error: "no document" };
+    var tabs = [].map.call(d.querySelectorAll("[data-pv-tab]"), function (b) { return b.textContent; });
+    var panel = d.getElementById("pvPanel");
+    var txt = panel ? (panel.innerText || "").replace(/\s+/g, " ").trim() : "";
+    return {
+      url: w.location.href,
+      innerWidth: w.innerWidth,
+      innerHeight: w.innerHeight,
+      scrollWidth: d.documentElement.scrollWidth,
+      version: (d.querySelector(".version-tag") || {}).textContent,
+      meMode: d.documentElement.getAttribute("data-me"),
+      unlocked: !d.getElementById("pvBody").hidden,
+      tabs: tabs,
+      activeTab: (d.querySelector(".pv-tab.on") || {}).textContent,
+      panelLen: txt.length,
+      panelHead: txt.slice(0, 260),
+      cards: d.querySelectorAll("#pvPanel .pv-card").length,
+      tables: d.querySelectorAll("#pvPanel table").length,
+      journal: (w.pvData && w.pvData.journal.length) || 0,
+      todos: (w.pvData && w.pvData.todos.length) || 0,
+      memoLen: (w.pvData && w.pvData.memo.length) || 0,
+      wish: (w.pvData && w.pvData.budget.items.length) || 0,
+      errors: errs.slice(0, 12)
+    };
+  };
+  function paint() {
+    try { out.textContent = JSON.stringify(window.metrics(), null, 1); } catch (e) { out.textContent = "ERR " + e; }
+  }
+  f.addEventListener("load", function () { hook(); setTimeout(paint, 700); setTimeout(paint, 2000); });
+  setInterval(paint, 2500);
+</script>
+</body>
+</html>
