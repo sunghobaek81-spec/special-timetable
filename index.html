@@ -7781,8 +7781,9 @@ let vocabPreviewText = "안녕하세요. 이 목소리로 단어를 읽어 드�
 function vocabPreviewVoice(btn) {
   if (btn && btn.classList.contains("is-playing")) { vocabStop(); return; }
   if (pvPanelEl) pvPanelEl.querySelectorAll(".vp-prev.is-playing").forEach(b => b.classList.remove("is-playing"));
-  if (btn) btn.classList.add("is-playing");
+  /* vocabSpeak 첫 줄의 vocabStop()이 표시를 지우므로, 시작한 뒤에 표시를 켠다. */
   vocabSpeak(vocabPreviewText, [vocabPreviewText], "", "preview");
+  if (btn) btn.classList.add("is-playing");
 }
 /* ---- 화면 ---- */
 function vocabCardHTML(w) {
