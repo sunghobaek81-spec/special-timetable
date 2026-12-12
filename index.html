@@ -6257,7 +6257,7 @@ function pvMealCard(who, sub, data, miss) {
   ).join("") + "</ul>";
   const kcal = data && data.k ? '<span class="pv-kcal">' + pvEsc(data.k) + " kcal</span>" : "";
   return '<div class="pv-card"><div class="pv-h"><span>' + who +
-    ' <em class="pv-sub">' + pvEsc(sub) + "</em></span>" + kcal + "</div>" + body + "</div>";
+    ' <em class="pv-sub">· ' + pvEsc(sub) + "</em></span>" + kcal + "</div>" + body + "</div>";
 }
 function pvRenderMeal() {
   if (!/^\d{8}$/.test(pvMealYmd)) pvMealYmd = pvMealFocus();
@@ -6282,7 +6282,7 @@ function pvRenderMeal() {
   pvPanelEl.innerHTML = '<div class="pv-stack">' + bar +
     pvMealCard("서아", "인천송명초 4학년", sm, smMiss) +
     pvMealCard("건우", "인천송도꿈유치원 3학년", kg, kgMiss) +
-    '<p class="pv-src pv-src-foot">서아는 나이스(NEIS) 실시간 조회 · 건우는 유치원 홈페이지에 올라온 12월 중식이에요</p>' +
+    '<p class="pv-src pv-src-foot">서아는 나이스(NEIS) 실시간 · 건우는 유치원 홈페이지 12월 중식</p>' +
   "</div>";
 }
 
