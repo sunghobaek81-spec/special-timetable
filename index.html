@@ -2808,15 +2808,172 @@
   .pv-wcls {
     display: inline-block;
     margin-left: 5px;
-    padding: 2px 7px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: 800;
     letter-spacing: -0.2px;
     vertical-align: 1px;
   }
+
+  /* ===== v3.1 — 390 폰 화면에 꿈 차게: 부장 탭 전체 글씨·패딩·줄간격 상향 ===== */
+  .pv-view { padding: 12px 12px 34px; }
+  .pv-head { margin: 0 2px 11px; }
+  .pv-head-t { font-size: 12.5px; }
+  .pv-state { font-size: 12px; }
+  .pv-lockbtn { font-size: 12.5px; padding: 6px 13px; }
+  .pv-tabs { gap: 6px; margin-bottom: 12px; }
+  .pv-tab { font-size: 14.5px; padding: 11px 0; }
+
+  .pv-stack { gap: 12px; }
+  .pv-card { padding: 15px 14px; border-radius: 16px; }
+  .pv-h { font-size: 14px; margin: 0 0 11px; }
+  .pv-h .n { font-size: 12px; }
+  .pv-src { font-size: 11.5px; line-height: 1.5; }
+  .pv-sub { font-size: 11.5px; }
+  .pv-empty { padding: 22px 4px; font-size: 13px; }
+
+  /* 시간표 */
+  .pv-kdays { gap: 5px; }
+  .pv-kday { font-size: 14.5px; padding: 11px 0; border-radius: 12px; }
+  .pv-tl { grid-template-columns: 46px auto minmax(0, 1fr) auto; gap: 8px; padding: 12px 0; }
+  .pv-tt { font-size: 13.5px; }
+  .pv-kb { min-width: 40px; font-size: 11.5px; padding: 5px 8px; }
+  .pv-tn { font-size: 15px; }
+  .pv-te { font-size: 12.5px; }
+
+  /* 식단 */
+  .pv-mbar { gap: 7px; }
+  .pv-mnav { width: 40px; height: 40px; font-size: 13.5px; border-radius: 12px; }
+  .pv-mdate { font-size: 15.5px; }
+  .pv-mtag { font-size: 10.5px; padding: 2px 7px; }
+  .pv-mtoday { font-size: 12.5px; padding: 9px 12px; }
+  .pv-meal { margin: 10px 0 0; gap: 13px; }
+  .pv-meal li { padding: 1px 0 1px 16px; font-size: 16.5px; line-height: 1.55; }
+  .pv-meal li::before { width: 6px; height: 6px; }
+  .pv-kcal { font-size: 13px; }
+
+  /* 주간 (내부 공유 컴포넌트를 #pvPanel 안에서만 키운다) */
+  #pvPanel .msw-table { margin-top: 12px; }
+  #pvPanel .msw-table th, #pvPanel .msw-table td { padding: 8px 1px; }
+  #pvPanel .msw-table thead th { font-size: 12px; padding: 8px 1px; }
+  #pvPanel .msw-table th.p { width: 30px; font-size: 11.5px; }
+  #pvPanel .msw-table td.off { font-size: 12px; }
+  #pvPanel .ms-s { font-size: 12px; padding: 4px 3px; border-radius: 8px; }
+  #pvPanel .ms-s i { font-size: 9px; }
+  #pvPanel .msw-day { padding: 9px 2px; }
+  #pvPanel .msw-day summary { font-size: 14.5px; }
+  #pvPanel .msw-day summary .cv { font-size: 12px; }
+  #pvPanel .msw-day ul { margin: 9px 0 0; padding: 0 0 0 16px; }
+  #pvPanel .msw-day li { font-size: 12.5px; line-height: 1.5; margin-bottom: 7px; }
+  #pvPanel .msw-day li span.pg { font-size: 11.5px; }
+  #pvPanel .msw-notes { font-size: 13.5px; line-height: 1.6; }
+  #pvPanel .msw-notes li { margin-bottom: 9px; }
+  .pv-events { gap: 9px; }
+  .pv-events li { grid-template-columns: 68px minmax(0, 1fr); gap: 7px; font-size: 13.5px; line-height: 1.45; }
+
+  /* 기록 */
+  .pv-pills { gap: 5px; margin-bottom: 10px; }
+  .pv-pill { font-size: 12.5px; padding: 5px 11px; }
+  .pv-in { padding: 10px 12px; font-size: 14.5px; }
+  .pv-row, .pv-row + .pv-row { gap: 6px; }
+  .pv-row + .pv-row { margin-top: 6px; }
+  .pv-row .pv-in.pv-date { width: 124px; font-size: 13px; padding: 10px 8px; }
+  .pv-add { font-size: 13px; padding: 11px 13px; border-radius: 11px; }
+  .pv-list { gap: 7px; margin-top: 12px; }
+  .pv-item { gap: 9px; padding: 10px 10px; border-radius: 12px; font-size: 14px; line-height: 1.5; }
+  .pv-meta { font-size: 11.5px; margin-bottom: 2px; }
+  .pv-check { width: 22px; height: 22px; font-size: 13px; border-radius: 6px; }
+  .pv-del { font-size: 16px; padding: 3px 4px; }
+  .pv-txbtn { font-size: 14px; line-height: 1.5; }
+  .pv-memojump { font-size: 13.5px; }
+  .pv-area { min-height: 240px; font-size: 15px; line-height: 1.7; padding: 12px 13px; }
+  .pv-editin { font-size: 14px; padding: 9px 10px; }
+
+  /* 위시 */
+  .pv-wgrid { gap: 11px; }
+  .pv-wbody { gap: 7px; padding: 9px 10px 10px; }
+  .pv-wtitle { font-size: 13px; }
+  .pv-wprice { font-size: 14px; }
+  .pv-wlink { font-size: 11.5px; }
+
+  /* ===== v3.1 — 전용 화면(?me=sh81b)의 미송·출근부·시간표도 390에 꿈 차게 (공용 주소는 그대로) ===== */
+  /* 미송 — 식단 · 주간 · 안내 · 연락처 */
+  html[data-me="1"] .ms-main { padding: 13px 12px 10px; gap: 13px; }
+  html[data-me="1"] .ms-spill { font-size: 14.5px; padding: 11px 4px; }
+  html[data-me="1"] .msc-card { padding: 15px 14px 13px; }
+  html[data-me="1"] .msc-title { font-size: 17px; }
+  html[data-me="1"] .msc-badge { font-size: 12.5px; padding: 6px 11px; }
+  html[data-me="1"] .msc-seg button { font-size: 13px; padding: 7px 9px; }
+  html[data-me="1"] .msc-trow { padding: 11px 8px; }
+  html[data-me="1"] .msc-trow .lab { font-size: 14.5px; }
+  html[data-me="1"] .msc-trow .tme { font-size: 13.5px; }
+  html[data-me="1"] .msc-note { font-size: 11.5px; }
+  html[data-me="1"] .msc-lunchrow { padding: 11px 4px; }
+  html[data-me="1"] .msc-lunchrow .when { font-size: 13px; }
+  html[data-me="1"] .msc-lunchrow .tme { font-size: 13.5px; }
+  html[data-me="1"] .msc-lunchrow .g { font-size: 12px; }
+  html[data-me="1"] .msc-foot { font-size: 11.5px; }
+  html[data-me="1"] .msm-datelab { font-size: 18.5px; }
+  html[data-me="1"] .msm-nav { width: 42px; height: 42px; font-size: 14px; }
+  html[data-me="1"] .msm-todaybtn { font-size: 13px; padding: 9px 12px; }
+  html[data-me="1"] .msm-list { gap: 7px; margin-top: 11px; }
+  html[data-me="1"] .msm-row { padding: 13px 13px; }
+  html[data-me="1"] .msm-nm { font-size: 15.5px; }
+  html[data-me="1"] .msm-al { font-size: 12px; }
+  html[data-me="1"] .msm-empty { font-size: 13.5px; }
+  html[data-me="1"] .msm-empty .sub { font-size: 12px; }
+  html[data-me="1"] .msc-search { font-size: 14px; padding: 12px 13px; }
+  html[data-me="1"] .msc-search::placeholder { font-size: 13px; }
+  html[data-me="1"] .msc-hit { padding: 12px 4px; }
+  html[data-me="1"] .msc-hit .nm { font-size: 14.5px; }
+  html[data-me="1"] .msc-hit .fb { font-size: 11.5px; padding: 5px 7px; }
+  html[data-me="1"] .msc-hit .ct { font-size: 11.5px; }
+  html[data-me="1"] .msc-floorbtn { font-size: 14px; padding: 10px 0; }
+  html[data-me="1"] .msc-gcat { font-size: 11.5px; }
+  html[data-me="1"] .msc-room { font-size: 12.5px; }
+  html[data-me="1"] .msc-sum .k { font-size: 11.5px; }
+  html[data-me="1"] .msc-sum .v { font-size: 14.5px; }
+  html[data-me="1"] #misongView .msw-table th, html[data-me="1"] #misongView .msw-table td { padding: 8px 1px; }
+  html[data-me="1"] #misongView .msw-table thead th { font-size: 12px; }
+  html[data-me="1"] #misongView .msw-table th.p { font-size: 11.5px; }
+  html[data-me="1"] #misongView .ms-s { font-size: 11.5px; padding: 4px 2px; }
+  html[data-me="1"] #misongView .msw-notes { font-size: 13.5px; line-height: 1.6; }
+  html[data-me="1"] #misongView .msw-day summary { font-size: 14.5px; }
+  html[data-me="1"] #misongView .msw-day li { font-size: 12.5px; line-height: 1.5; }
+
+  /* 출근부 */
+  html[data-me="1"] .att-view { padding: 12px 10px calc(26px + env(safe-area-inset-bottom)); }
+  html[data-me="1"] .att-people { gap: 5px; margin-bottom: 11px; }
+  html[data-me="1"] .att-person { font-size: 14px; padding: 10px 2px; }
+  html[data-me="1"] .att-monthbar { gap: 8px; margin-bottom: 11px; }
+  html[data-me="1"] .att-nav { flex: 0 0 34px; width: 34px; height: 34px; font-size: 11px; }
+  html[data-me="1"] .att-monthlabel { font-size: 16.5px; }
+  html[data-me="1"] .att-sumtop { font-size: 12.5px; padding: 7px 10px; }
+  html[data-me="1"] .att-cal { padding: 10px 7px 11px; }
+  html[data-me="1"] .att-dow { font-size: 12.5px; padding-bottom: 6px; }
+  html[data-me="1"] .att-day { min-height: 48px; }
+  html[data-me="1"] .att-day .dnum { font-size: 13.5px; }
+  html[data-me="1"] .att-dur { font-size: 10.5px; padding: 2px 4px; }
+  html[data-me="1"] .att-defcard { padding: 9px 11px; margin-bottom: 11px; }
+  html[data-me="1"] .att-def-label, html[data-me="1"] .att-def-dur { font-size: 12.5px; }
+  html[data-me="1"] .att-def-value { font-size: 14.5px; }
+  html[data-me="1"] .att-def-btn { font-size: 13px; padding: 7px 11px; }
+  html[data-me="1"] .att-sumcard { margin-top: 11px; padding: 11px 12px; }
+  html[data-me="1"] .att-sumrow { min-height: 24px; }
+  html[data-me="1"] .att-sumrow .k { font-size: 13.5px; }
+
+  /* 시간표 */
+  html[data-me="1"] .pill { font-size: 13.5px; padding: 6px 12px; }
+  html[data-me="1"] thead th { font-size: 12.5px; }
+  html[data-me="1"] .time-col { font-size: 12.5px; }
+  html[data-me="1"] td.cell { height: 58px; }
+  html[data-me="1"] .chip { font-size: 13px; padding: 3px 8px; }
+  html[data-me="1"] .status-card-title { font-size: 15px; }
+  html[data-me="1"] .status-table thead th { font-size: 12.5px; }
+  html[data-me="1"] .status-table td { font-size: 12.5px; }
   /* 주간 — 유치원 학사일정 */
   .pv-events { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
   .pv-events li {
@@ -6321,7 +6478,7 @@ function pvRenderWeek() {
   while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
   let total = 0;
   rows.forEach(r => { total += r.filter(Boolean).length; });
-  let table = '<table class="msw-table"><colgroup><col style="width:26px"><col><col><col><col><col></colgroup>' +
+  let table = '<table class="msw-table"><colgroup><col style="width:30px"><col><col><col><col><col></colgroup>' +
     '<thead><tr><th class="p">교시</th>' + MSW_DAYS.map(d => "<th>" + d + "</th>").join("") + "</tr></thead><tbody>";
   rows.forEach((r, i) => {
     table += '<tr><th class="p">' + (i + 1) + "</th>" + r.map(mswCellHTML).join("") + "</tr>";

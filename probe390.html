@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- 임시 검증용(390×844) — 검증이 끝나면 삭제한다. -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SET v3.1 390 검증</title>
+<style>
+  html, body { margin: 0; background: #e9ece7; font: 12px/1.4 -apple-system, "Apple SD Gothic Neo", sans-serif; }
+  .wrap { display: flex; gap: 16px; padding: 12px; align-items: flex-start; }
+  iframe { width: 390px; height: 844px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  pre { max-width: 700px; white-space: pre-wrap; word-break: break-all; background: #fff; padding: 10px; border-radius: 10px; margin: 0; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <iframe id="f" src="./index.html?me=sh81b" title="SET 390"></iframe>
+  <pre id="out">loading…</pre>
+</div>
+<script>
+  var f = document.getElementById("f");
+  var out = document.getElementById("out");
+  var errs = [];
+  window.__errs = errs;
+
+  function hook() {
+    try {
+      f.contentWindow.addEventListener("error", function (e) { errs.push("error: " + e.message); });
+      f.contentWindow.addEventListener("unhandledrejection", function (e) { errs.push("reject: " + (e.reason && e.reason.message || e.reason)); });
+      var ce = f.contentWindow.console.error;
+      f.contentWindow.console.error = function () {
+        errs.push("console.error: " + Array.prototype.slice.call(arguments).join(" "));
+        return ce.apply(f.contentWindow, arguments);
+      };
+    } catch (e) { errs.push("hook failed: " + e.message); }
+  }
+
+  function label(el) {
+    var t = (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 34);
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + "." + String(el.className || "").split(" ").slice(0, 3).join(".") + " " + JSON.stringify(t);
+  }
+  // 가로 스크롤이 의도된 컨테이너는 제외한다
+  function insideScroller(el) {
+    return !!(el.closest && el.closest(".row-scroll, .subbar, .grid-wrap"));
+  }
+
+  window.audit = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (!d) return { error: "no document" };
+    var vw = w.innerWidth;
+    var clipped = [], offRight = [], offLeft = [], vClip = [];
+    var all = d.body.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (!el.getClientRects().length) continue;
+      var cs = w.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") continue;
+      var r = el.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) continue;
+      if (!insideScroller(el)) {
+        if (r.right > vw + 0.5) offRight.push(label(el) + " right=" + Math.round(r.right));
+        if (r.left < -0.5) offLeft.push(label(el) + " left=" + Math.round(r.left));
+      }
+      var ox = cs.overflowX, oy = cs.overflowY;
+      if ((ox === "hidden" || ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 1) {
+        clipped.push(label(el) + " " + el.scrollWidth + ">" + el.clientWidth);
+      }
+      if (oy === "hidden" && el.scrollHeight > el.clientHeight + 2 && el !== d.body && el !== d.documentElement) {
+        vClip.push(label(el) + " " + el.scrollHeight + ">" + el.clientHeight);
+      }
+    }
+    return {
+      url: w.location.href.replace(location.origin + location.pathname, ""),
+      tab: (d.querySelector(".tab.active") || {}).textContent,
+      sub: (d.querySelector(".ms-spill.active") || {}).textContent || (d.querySelector(".pv-tab.on") || {}).textContent || "",
+      version: (d.querySelector(".version-tag") || {}).textContent,
+      innerWidth: vw,
+      scrollWidth: d.documentElement.scrollWidth,
+      overflowX: d.documentElement.scrollWidth > vw,
+      clipped: clipped.slice(0, 6),
+      clippedN: clipped.length,
+      offRight: offRight.slice(0, 6),
+      offRightN: offRight.length,
+      offLeft: offLeft.slice(0, 4),
+      vClipN: vClip.length,
+      vClip: vClip.slice(0, 4),
+      errors: errs.slice(0, 8)
+    };
+  };
+
+  window.setPv = function (id) {
+    var b = f.contentDocument.querySelector('[data-pv-tab="' + id + '"]');
+    if (!b) return "no pv tab " + id;
+    b.click(); return "pv " + id;
+  };
+  window.fit = function () { return "ok"; };
+  function paint() {
+    try { out.textContent = JSON.stringify(window.audit(), null, 1); } catch (e) { out.textContent = "ERR " + e; }
+  }
+  f.addEventListener("load", function () { hook(); setTimeout(paint, 800); setTimeout(paint, 2200); });
+  setInterval(paint, 3000);
+</script>
+</body>
+</html>
