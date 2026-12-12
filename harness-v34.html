@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SET v3.4 검수 (390×844)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #dfe6e1; }
+  #frame { width: 390px; height: 844px; overflow: hidden; background: #fff; }
+  #frame iframe { width: 390px; height: 844px; border: 0; display: block; }
+</style>
+</head>
+<body>
+<div id="frame"><iframe id="f" src="/special-timetable/?me=sh81b" title="SET v3.4 검수"></iframe></div>
+<script>
+  window.__errs = [];
+  window.__notes = [];
+  var f = document.getElementById("f");
+  f.addEventListener("load", function () {
+    try {
+      var w = f.contentWindow;
+      w.addEventListener("error", function (e) {
+        window.__errs.push("error: " + (e.message || e.type));
+      });
+      w.addEventListener("unhandledrejection", function (e) {
+        window.__errs.push("reject: " + (e.reason && e.reason.message || e.reason));
+      });
+      var d = w.document;
+      window.__notes.push("innerWidth=" + w.innerWidth + " innerHeight=" + w.innerHeight);
+      window.__notes.push("scrollWidth=" + d.documentElement.scrollWidth + " scrollHeight=" + d.documentElement.scrollHeight);
+      window.__notes.push("title=" + d.title + " version=" + (d.querySelector(".version-tag") || {}).textContent);
+      var de = d.documentElement;
+      var over = [];
+      d.querySelectorAll("body *").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && (r.right > 391 || r.left < -1)) {
+          over.push((el.className && String(el.className).slice(0, 40) || el.tagName) + "@" + Math.round(r.left) + "~" + Math.round(r.right));
+        }
+      });
+      window.__overflow = over.slice(0, 12);
+    } catch (e) { window.__errs.push("hook: " + e.message); }
+  });
+</script>
+</body>
+</html>
