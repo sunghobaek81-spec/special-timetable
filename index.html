@@ -4622,8 +4622,8 @@ function mswLoad() {
   const keys = mswOptions().map(x => x.key);
   let g = o ? o.g : null;
   if (setMeOn) {
-    if (g === "3" || g === "4") g = "ms" + g;   /* 지난 버전에 보던 미송 3·4학년은 그대로 이어 준다 */
-    if (keys.indexOf(g) === -1) g = "sm4";       /* 기본 선택은 송명 4학년 */
+    /* 지난 버전의 학년(1~6) 기억은 4개 버튼에 없으므로 무시하고, 기본 선택은 송명 4학년 */
+    if (keys.indexOf(g) === -1) g = "sm4";
   } else if (keys.indexOf(g) === -1) {
     g = "4";
   }
