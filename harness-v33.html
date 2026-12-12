@@ -6485,20 +6485,24 @@ function pvNorm(raw) {
 
 async function pvLoadVault() {
   let rec = null;
+  let readFailed = false;
   const ref = pvVaultRef();
   if (ref) {
     try { rec = (await ref.once("value")).val(); }
-    catch (e) { console.warn("[private] 불러오기 실패", e); }
+    catch (e) { readFailed = true; console.warn("[private] 불러오기 실패", e); }
   }
   if (!rec || !rec.ct) {
     try { const s = localStorage.getItem(PV_LS_VAULT); if (s) rec = JSON.parse(s); } catch (e) {}
   }
   if (rec && rec.ct && rec.iv && pvKey) {
     try { pvData = pvNorm(await pvDecryptVault(rec, pvKey)); }
-    catch (e) { console.warn("[private] 복호화 실패", e); pvData = pvEmptyState(); }
+    catch (e) { console.warn("[private] 복호화 실패", e); pvData = pvEmptyState(); readFailed = true; }
   }
-  /* v3.3 — 보관함에 단어가 없던(처음 여는) 기기에는 30단어 스타터팩을 넣는다. */
-  vocabEnsureSeed();
+  /* v3.3 — 보관함에 단어가 없던(처음 여는) 기기에는 30단어 스타터팩을 넣는다.
+     단, 기존 보관함을 읽지 못했을 때는 저장하지 않는다(덮어쓰기 방지).
+     읽지 못한 채로 저장하면 일지·물품이 통째로 지워질 수 있기 때문. */
+  const canSave = !readFailed && (!rec || !!(rec && rec.ct));
+  vocabEnsureSeed(canSave);
 }
 
 async function pvSave() {
@@ -7217,11 +7221,11 @@ function vocabStarterCopy() {
   return VOCAB_STARTER.map(x => ({ id: x.id, icon: x.icon, w: x.w, cat: x.cat, mean: x.mean, ex: x.ex, ts: 0 }));
 }
 /* 처음 여는 기기(보관함에 단어가 없던 상태)에는 스타터팩을 한 번만 넣는다. */
-function vocabEnsureSeed() {
+function vocabEnsureSeed(canSave) {
   if (pvData.vocabSeeded) return;
   pvData.vocab = vocabStarterCopy();
   pvData.vocabSeeded = true;
-  pvQueueSave(600);
+  if (canSave !== false) pvQueueSave(600);
 }
 function vocabFind(id) { return pvData.vocab.find(x => x.id === id) || null; }
 function vocabList() {
@@ -7346,7 +7350,7 @@ function vocabCardHTML(w) {
 }
 
 function pvRenderVocab() {
-  vocabEnsureSeed();
+  vocabEnsureSeed(false); /* 그리면서 저장하지 않는다 — 저장은 pvLoadVault가 판단한다 */
   const all = pvData.vocab;
   if (vocabCat !== "전체" && !all.some(w => w.cat === vocabCat)) vocabCat = "전체";
   const list = vocabList();
