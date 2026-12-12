@@ -3467,30 +3467,58 @@
   @keyframes vpSpin { to { transform: rotate(360deg); } }
   .vp-gen.vp-fail { background: #fff6e5; border-color: #f3e2c0; color: #9a5b00; }
   .vp-act.again { color: var(--accent); }
-  .vp-key {
-    margin-top: 3px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
-    padding: 0 12px;
+  /* ===== v3.6 — 설정은 화면에서 조용히: 평소엔 오른쪽 작은 ⚙ 하나, 누를 때만 열린다 ===== */
+  .vp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: -2px;
   }
+  .vp-foot .vp-readstate { margin-right: auto; font-size: 10.5px; font-weight: 600; letter-spacing: -0.2px; color: #b3bdb7; }
+  .vp-key { border: 0; background: transparent; padding: 0; }
   .vp-key > summary {
     list-style: none;
     cursor: pointer;
-    padding: 11px 0;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    color: var(--muted);
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    color: #c2cbc5;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
   }
   .vp-key > summary::-webkit-details-marker { display: none; }
-  .vp-keystate { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--accent); }
+  .vp-key[open] > summary { color: var(--muted); background: var(--bg); }
+  .vp-keyset {
+    margin-top: 6px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    display: grid;
+    gap: 6px;
+  }
+  .vp-keyset .vp-frow2 { gap: 5px; }
+  .vp-keyset .pv-add { padding: 0 11px; font-size: 12px; }
+  .vp-voice {
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px; /* v2.5 — 아이폰 확대 방지 */
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 9px;
+  }
+  .vp-keystate { font-size: 10.5px; font-weight: 700; color: var(--accent); white-space: nowrap; }
   .vp-keystate.off { color: #b7791f; }
-  .vp-key .vp-frow2 { padding-bottom: 11px; }
-  .vp-keyhint { margin: 0 0 8px; font-size: 11px; font-weight: 600; line-height: 1.45; color: var(--muted); }
+  .vp-keyhint { margin: 0; font-size: 10.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.2px; color: var(--muted); }
 
   /* ===== v3.5 — 인쇄 미리보기 (자동 프린트가 차단되는 아이폰 대비) ===== */
   #vocabPreview { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; background: #e9edf1; }
@@ -3521,7 +3549,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v3.5</span>
+    <span class="version-tag">v3.6</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -6425,7 +6453,7 @@ let pvData = pvEmptyState();
 
 const pvEnc = new TextEncoder();
 
-function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabClean: false, geminiKey: "" }; }
+function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabClean: false, geminiKey: "", elevenKey: "", elevenVoice: "" }; }
 function pvEsc(s) { return msEsc(s); }
 function pvUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function pvToday() {
@@ -6544,6 +6572,10 @@ function pvNorm(raw) {
   /* v3.5 — 단어 자동 생성에 쓰는 Gemini 키: 보관함 암호문 안에만 들어 있는다.
      공개 index.html 소스에는 키를 넣지 않는다. */
   out.geminiKey = typeof raw.geminiKey === "string" ? raw.geminiKey : "";
+  /* v3.6 — 자연스러운 한국어 읽기(ElevenLabs) 키와 목소리도 같은 암호문 안에만 들어 있는다.
+     공개 index.html 소스에는 키를 넣지 않는다. */
+  out.elevenKey = typeof raw.elevenKey === "string" ? raw.elevenKey : "";
+  out.elevenVoice = typeof raw.elevenVoice === "string" ? raw.elevenVoice : "";
   return out;
 }
 
@@ -7200,8 +7232,9 @@ function pvRecEdit(spec) {
    · 단어 한 줄만 넣으면 '루시가 쉬운 뜻·예문 작성 중' 카드로 저장된다(pending).
      뜻·예문은 루시가 채우고, 사용자는 '✎ 고치기'로 직접 적을 수도 있다.
    · 분류(카테고리)는 쓰지 않는다 — 목록·인쇄 모두 전체 단어 기준.
-   · 읽기: Web Speech API(speechSynthesis, ko-KR) — 단어 → 짧은 쉼 → 뜻 → 쉼 → 예문.
-     속도 조절 없이 항상 보통 속도(0.95). 예문 박스만 누르면 예문만 읽는다.
+   · 읽기: v3.6 — ElevenLabs 자연스러운 한국어 음성(단어 → 뜻 → 예문을 한 번에).
+     같은 글은 IndexedDB 캐시에서 바로 재생하고, 키·API·한도 문제가 있을 때만 기기 음성(ko-KR)으로 읽는다.
+     예문 박스만 누르면 예문만 읽는다.
    · 인쇄: 낱말카드 4분할 · 따라 쓰기 학습지 (A4, 전체 단어).
    · 저장: 단어는 부장 보관함(pvData.vocab)에 일지·할일·메모와 같은
      PBKDF2+AES-GCM 암호문으로 Firebase/localStorage에 저장된다. */
@@ -7440,34 +7473,160 @@ function vocabArt(w) {
 function vocabFind(id) { return pvData.vocab.find(x => x.id === id) || null; }
 function vocabList() { return pvData.vocab.slice(); }
 
-/* ---- 읽기 (Web Speech API) ---- */
-function vocabVoice() {
+/* ===== v3.6 — 읽기: ElevenLabs 자연스러운 한국어 음성 =====
+   · 순서: ① IndexedDB 캐시에 같은 글이 있으면 API 없이 바로 재생(무료 한도 절약)
+           ② 없으면 ElevenLabs(text-to-speech)로 mp3를 받아 캐시에 넣고 재생
+           ③ 키가 없거나 API가 실패하면 이 기기의 한국어 음성(speechSynthesis)
+   · 키는 부장 보관함(pvData.elevenKey) 안에만 있다. 공개 소스에는 없다. */
+const VOCAB_EL_API = "https://api.elevenlabs.io/v1/text-to-speech/";
+const VOCAB_EL_MODEL = "eleven_flash_v2_5"; /* 한국어가 자연스럽고 빠름(0.4초 안에 응답) */
+const VOCAB_EL_VOICES = [
+  { id: "hpp4J3VqNfWAUOO0d1Us", name: "Bella · 따뜻하고 밝게" },
+  { id: "cgSgspJ2msm6clMCkdW9", name: "Jessica · 밝고 발랄하게" },
+  { id: "EXAVITQu4vr4xnSDxMaL", name: "Sarah · 차분하고 안정되게" },
+  { id: "Xb7hH8MSUJpSbSDYk0k2", name: "Alice · 또박또박 가르치듯" },
+  { id: "XrExE9yKIg1WjnnlVkGX", name: "Matilda · 단정하고 전문가답게" },
+  { id: "pFZP5JQG7iQjIQuC4Bku", name: "Lily · 부드럽고 감미롭게" }
+];
+const VOCAB_EL_DEFAULT_VOICE = VOCAB_EL_VOICES[0].id;
+const VOCAB_TTS_DB = "set-tts-cache";
+const VOCAB_TTS_STORE = "audio";
+/* 0.0초 무음 wav — 아이폰에서 누른 순간 소리 잠금을 풀어 두는 데만 쓴다 */
+const VOCAB_SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=";
+
+let vocabSpeakToken = 0;
+let vocabAudio = null;
+let vocabAudioURL = "";
+let vocabTTSdbP = null;
+
+function vocabElevenKey() { return String(pvData.elevenKey || "").trim(); }
+function vocabElevenVoice() {
+  const v = String(pvData.elevenVoice || "").trim();
+  return VOCAB_EL_VOICES.some(x => x.id === v) ? v : VOCAB_EL_DEFAULT_VOICE;
+}
+
+/* ---- IndexedDB 캐시 ---- */
+function vocabTTSdb() {
+  if (!window.indexedDB) return Promise.reject(new Error("no-idb"));
+  if (!vocabTTSdbP) {
+    vocabTTSdbP = new Promise((res, rej) => {
+      const req = indexedDB.open(VOCAB_TTS_DB, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VOCAB_TTS_STORE)) db.createObjectStore(VOCAB_TTS_STORE);
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error || new Error("idb"));
+    });
+  }
+  return vocabTTSdbP;
+}
+async function vocabTTSCacheGet(key) {
+  try {
+    const db = await vocabTTSdb();
+    return await new Promise(res => {
+      const rq = db.transaction(VOCAB_TTS_STORE, "readonly").objectStore(VOCAB_TTS_STORE).get(key);
+      rq.onsuccess = () => { const v = rq.result; res(v instanceof Blob && v.size > 500 ? v : null); };
+      rq.onerror = () => res(null);
+    });
+  } catch (e) { return null; }
+}
+function vocabTTSCachePut(key, blob) {
+  try {
+    vocabTTSdb().then(db => {
+      const tx = db.transaction(VOCAB_TTS_STORE, "readwrite");
+      tx.objectStore(VOCAB_TTS_STORE).put(blob, key);
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+/* ---- ElevenLabs 호출 (mp3) ---- */
+async function vocabElevenFetch(text, key) {
+  const r = await fetch(VOCAB_EL_API + encodeURIComponent(vocabElevenVoice()) + "?output_format=mp3_44100_128", {
+    method: "POST",
+    headers: { "xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg" },
+    body: JSON.stringify({
+      text: text,
+      model_id: VOCAB_EL_MODEL,
+      language_code: "ko",
+      voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0, use_speaker_boost: true, speed: 0.95 }
+    })
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const b = await r.blob();
+  if (!b || b.size < 500) throw new Error("empty");
+  return b;
+}
+
+/* ---- 재생 · 정지 ---- */
+function vocabSentence(t) {
+  const s = String(t || "").trim();
+  return /[.?!…~]$/.test(s) ? s : s + ".";
+}
+/* 누른 순간(사용자 제스처)에 무음을 한 번 재생해 아이폰의 자동재생 잠금을 풀어 둔다 */
+function vocabAudioPrime() {
+  try {
+    if (!vocabAudio) {
+      vocabAudio = new Audio();
+      vocabAudio.preload = "auto";
+      try { vocabAudio.setAttribute("playsinline", ""); } catch (e) {}
+    }
+    vocabAudio.src = VOCAB_SILENT_WAV;
+    const p = vocabAudio.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function vocabAudioRelease() {
+  if (vocabAudio) { try { vocabAudio.pause(); } catch (e) {} }
+  if (vocabAudioURL) { try { URL.revokeObjectURL(vocabAudioURL); } catch (e) {} vocabAudioURL = ""; }
+}
+function vocabStop() {
+  vocabSpeakToken++;
+  if (vocabTimer) { clearTimeout(vocabTimer); vocabTimer = null; }
+  vocabGuards.forEach(g => clearTimeout(g));
+  vocabGuards = [];
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+  vocabAudioRelease();
+  if (pvPanelEl) pvPanelEl.querySelectorAll(".vp-card.speaking").forEach(c => c.classList.remove("speaking"));
+}
+function vocabMarkSpeaking(cardId, on) {
+  if (!cardId || !pvPanelEl) return;
+  const c = pvPanelEl.querySelector('[data-vocab-id="' + cardId + '"]');
+  if (c) c.classList.toggle("speaking", !!on);
+}
+function vocabPlayBlob(blob, cardId, token, parts) {
+  if (token !== vocabSpeakToken) return;
+  vocabAudioRelease();
+  if (!vocabAudio) vocabAudio = new Audio();
+  try { vocabAudioURL = URL.createObjectURL(blob); } catch (e) { vocabAudioURL = ""; }
+  if (!vocabAudioURL) { vocabSpeakNative(parts, cardId); return; }
+  vocabAudio.src = vocabAudioURL;
+  vocabAudio.onended = () => { if (token === vocabSpeakToken) vocabStop(); };
+  vocabAudio.onerror = () => { if (token === vocabSpeakToken) vocabSpeakNative(parts, cardId); };
+  const p = vocabAudio.play();
+  if (p && p.catch) p.catch(() => {
+    if (token !== vocabSpeakToken) return;
+    /* 재생이 막힌 기기에서는 기기 음성으로라도 읽어 준다 */
+    vocabSpeakNative(parts, cardId);
+  });
+}
+
+/* ---- ③ 폴백: 이 기기의 한국어 음성 ---- */
+function vocabNativeVoice() {
   if (!window.speechSynthesis) return null;
   let vs = [];
   try { vs = speechSynthesis.getVoices() || []; } catch (e) { return null; }
   return vs.find(v => /^ko[-_]KR$/i.test(v.lang)) || vs.find(v => /^ko/i.test(v.lang)) || null;
 }
-function vocabStop() {
-  if (vocabTimer) { clearTimeout(vocabTimer); vocabTimer = null; }
-  vocabGuards.forEach(g => clearTimeout(g));
-  vocabGuards = [];
-  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-  if (pvPanelEl) pvPanelEl.querySelectorAll(".vp-card.speaking").forEach(c => c.classList.remove("speaking"));
-}
-function vocabSentence(t) {
-  const s = String(t || "").trim();
-  return /[.?!…~]$/.test(s) ? s : s + ".";
-}
-function vocabSpeakParts(parts, cardId) {
-  vocabStop();
-  if (!window.speechSynthesis) { showToast("이 브라우저에서는 읽기를 쓸 수 없어요"); return; }
+function vocabSpeakNative(parts, cardId) {
   const list = parts.map(t => String(t || "").trim()).filter(Boolean);
-  if (!list.length) return;
-  const voice = vocabVoice();
-  if (cardId && pvPanelEl) {
-    const c = pvPanelEl.querySelector('[data-vocab-id="' + cardId + '"]');
-    if (c) c.classList.add("speaking");
-  }
+  if (!list.length) { vocabStop(); return; }
+  if (!window.speechSynthesis) { vocabStop(); showToast("이 브라우저에서는 읽기를 쓸 수 없어요"); return; }
+  try { speechSynthesis.cancel(); } catch (e) {}
+  const userOn = cardId ? !!pvPanelEl.querySelector('.vp-card[data-vocab-id="' + cardId + '"].speaking') : false;
+  vocabStop();
+  if (userOn) vocabMarkSpeaking(cardId, true);
+  const voice = vocabNativeVoice();
   let i = 0;
   const step = () => {
     if (i >= list.length) { vocabStop(); return; }
@@ -7475,32 +7634,59 @@ function vocabSpeakParts(parts, cardId) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR";
     if (voice) u.voice = voice;
-    u.rate = 0.95; /* v3.4 — 속도 조절 없이 항상 보통 속도 */
+    u.rate = 0.95;
     u.pitch = 1;
     let done = false;
     const next = () => {
       if (done) return;
       done = true;
-      if (i < list.length) vocabTimer = setTimeout(step, 340); /* 짧은 쉼 */
+      if (i < list.length) vocabTimer = setTimeout(step, 340);
       else vocabStop();
     };
     u.onend = next;
     u.onerror = next;
-    /* onend가 오지 않는 기기를 대비한 안전장치 */
     vocabGuards.push(setTimeout(next, 1600 + text.length * 380));
     try { speechSynthesis.speak(u); } catch (e) { next(); }
   };
   step();
 }
+
+/* ---- ① → ② → ③ ---- */
+async function vocabSpeak(text, parts, cardId) {
+  vocabStop();
+  vocabAudioPrime(); /* 사용자 제스처 안에서 먼저 무음으로 잠금을 풀어 둔다 */
+  const token = vocabSpeakToken;
+  vocabMarkSpeaking(cardId, true);
+  const key = vocabElevenKey();
+  if (!key) { vocabSpeakNative(parts, cardId); return; }
+  const cacheKey = VOCAB_EL_MODEL + "|" + vocabElevenVoice() + "|" + text;
+  let blob = await vocabTTSCacheGet(cacheKey);
+  if (token !== vocabSpeakToken) return;
+  if (!blob) {
+    try {
+      blob = await vocabElevenFetch(text, key);
+      vocabTTSCachePut(cacheKey, blob);
+    } catch (e) {
+      console.warn("[tts] ElevenLabs 실패 — 기기 음성으로 읽습니다", e);
+      blob = null;
+    }
+    if (token !== vocabSpeakToken) return;
+  }
+  if (blob) vocabPlayBlob(blob, cardId, token, parts);
+  else vocabSpeakNative(parts, cardId);
+}
 function vocabSpeakWord(id) {
   const w = vocabFind(id);
   if (!w) return;
-  vocabSpeakParts([w.w, w.mean ? vocabSentence(w.mean) : "", w.ex ? vocabSentence(w.ex) : ""], id);
+  const parts = [w.w, w.mean ? vocabSentence(w.mean) : "", w.ex ? vocabSentence(w.ex) : ""];
+  const text = parts.filter(Boolean).join(" ");
+  vocabSpeak(text, parts, id);
 }
 function vocabSpeakExample(id) {
   const w = vocabFind(id);
   if (!w || !String(w.ex || "").trim()) { showToast("예문이 아직 없어요"); return; }
-  vocabSpeakParts([vocabSentence(w.ex)], id);
+  const parts = [vocabSentence(w.ex)];
+  vocabSpeak(parts[0], parts, id);
 }
 /* ---- 화면 ---- */
 function vocabCardHTML(w) {
@@ -7553,6 +7739,11 @@ function pvRenderVocab() {
   const all = pvData.vocab;
   const list = vocabList();
   const hasKey = !!vocabAIKey();
+  const hasEl = !!vocabElevenKey();
+  const voiceId = vocabElevenVoice();
+  const voiceOpts = VOCAB_EL_VOICES.map(v =>
+    '<option value="' + v.id + '"' + (v.id === voiceId ? " selected" : "") + '>' + pvEsc(v.name) + "</option>"
+  ).join("");
   const cards = list.length
     ? list.map(vocabCardHTML).join("")
     : '<div class="vp-empty">아직 단어가 없어요<br>위 칸에 단어를 추가해 보세요</div>';
@@ -7572,13 +7763,18 @@ function pvRenderVocab() {
           '<button type="button" class="pv-add" data-vocab-add="1">＋ 추가</button></div>' +
       "</div></div>" +
     '<div class="pv-stack" id="vocabCards">' + cards + "</div>" +
-    '<p class="pv-src pv-src-foot">단어·뜻·예문·그림은 부장 보관함에 암호화해 저장돼요 · 읽기는 이 기기의 한국어 음성</p>' +
-    '<details class="vp-key"' + (hasKey ? "" : " open") + '>' +
-      '<summary>AI 키 설정<span class="vp-keystate' + (hasKey ? "" : " off") + '">' + (hasKey ? "저장됨 · 바로 만들어요" : "아직 없음") + '</span></summary>' +
-      '<p class="vp-keyhint">키는 부장 보관함(암호화)에만 저장돼요. 보통은 따로 넣지 않아도 ✨가 바로 만들어요. 바꿀 때만 새 키를 붙여넣으세요.</p>' +
-      '<div class="vp-frow2"><input class="pv-in" id="vocabKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="새 AI 키 붙여넣기" aria-label="AI 키">' +
-        '<button type="button" class="pv-add" data-vocab-savekey="1">저장</button></div>' +
-    '</details>' +
+    '<div class="vp-foot"><details class="vp-key">' +
+      '<summary aria-label="설정" title="설정">⚙</summary>' +
+      '<div class="vp-keyset">' +
+        '<div class="vp-frow2"><input class="pv-in" id="vocabKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gemini 키" aria-label="Gemini 키">' +
+          '<button type="button" class="pv-add" data-vocab-savekey="gemini">저장</button></div>' +
+        '<div class="vp-frow2"><input class="pv-in" id="vocabElKeyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ElevenLabs 키" aria-label="ElevenLabs 읽기 키">' +
+          '<button type="button" class="pv-add" data-vocab-savekey="eleven">저장</button></div>' +
+        '<select class="vp-voice" id="vocabVoiceSel" aria-label="읽기 목소리">' + voiceOpts + "</select>" +
+        '<p class="vp-keyhint">열쇠는 부장 보관함(암호화)에만 저장돼요 · 바꿀 때만 넣으세요<br>' +
+          'Gemini <span class="vp-keystate' + (hasKey ? "" : " off") + '">' + (hasKey ? "저장됨" : "없음") + '</span> · ' +
+          'ElevenLabs <span class="vp-keystate' + (hasEl ? "" : " off") + '">' + (hasEl ? "저장됨" : "없음") + '</span></p>' +
+      "</div></details></div>" +
     panel +
   "</div>";
   vocabAutoFill();
@@ -7625,15 +7821,21 @@ function vocabSaveEdit(id) {
   pvRenderVocab();
   showToast("단어를 고쳤어요");
 }
-function vocabSaveKey() {
-  const inp = pvPanelEl.querySelector("#vocabKeyInput");
+function vocabSaveKey(which) {
+  const elKey = which === "eleven";
+  const inp = pvPanelEl.querySelector(elKey ? "#vocabElKeyInput" : "#vocabKeyInput");
   const v = ((inp && inp.value) || "").trim();
-  if (!v) { if (inp) inp.focus(); showToast("AI 키를 붙여넣어 주세요"); return; }
-  pvData.geminiKey = v;
+  if (!v) {
+    if (inp) inp.focus();
+    showToast(elKey ? "ElevenLabs 키를 붙여넣어 주세요" : "Gemini 키를 붙여넣어 주세요");
+    return;
+  }
+  if (elKey) pvData.elevenKey = v;
+  else pvData.geminiKey = v;
   if (inp) inp.value = "";
   pvQueueSave(120);
   pvRenderVocab();
-  showToast("AI 키를 보관함에 저장했어요");
+  showToast(elKey ? "읽기 키를 보관함에 저장했어요" : "AI 키를 보관함에 저장했어요");
 }
 /* v3.5 — 삭제는 확인창 없이 누르는 즉시 한 번에 지운다. */
 function vocabDelete(id) {
@@ -8010,7 +8212,7 @@ if (pvPanelEl) {
     if (vDel) { vocabDelete(vDel.getAttribute("data-vocab-del")); return; }
     const vAgain = e.target.closest("[data-vocab-again]");
     if (vAgain) { vocabFill(vAgain.getAttribute("data-vocab-again"), true); return; }
-    if (e.target.closest("[data-vocab-savekey]")) { vocabSaveKey(); return; }
+    if (e.target.closest("[data-vocab-savekey]")) { vocabSaveKey(e.target.closest("[data-vocab-savekey]").getAttribute("data-vocab-savekey")); return; }
     const vMode = e.target.closest("[data-vocab-printmode]");
     if (vMode) { vocabDoPrint(vMode.getAttribute("data-vocab-printmode")); return; }
     if (e.target.closest("[data-vocab-mask]")) { vocabPrintPanel = false; pvRenderVocab(); return; }
@@ -8072,6 +8274,12 @@ if (pvPanelEl) {
     const t = e.target;
     if (!t) return;
     if (t.id === "pvJDate") pvJDate = t.value;
+    else if (t.id === "vocabVoiceSel") {
+      pvData.elevenVoice = String(t.value || "");
+      vocabStop();
+      pvQueueSave(120);
+      showToast("읽기 목소리를 바꿨어요");
+    }
     else if (t.id === "pvWishFile") { pvWishFileChosen(t.files && t.files[0]); t.value = ""; }
   });
   pvPanelEl.addEventListener("keydown", e => {
