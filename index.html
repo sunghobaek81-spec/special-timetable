@@ -10,9 +10,32 @@
 <meta property="og:title" content="SET">
 <meta property="og:description" content="월~금 특수학급 시간표 · 도움1~4반">
 <meta name="theme-color" content="#1f4d3a">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=2">
+<script>
+/* v2.11 — 홈 화면 아이콘도 주소 모드를 따른다.
+   iOS Safari는 '홈 화면에 추가'에서 파싱 시점의 <link rel="apple-touch-icon">을 바로 읽으므로
+   아래 스크립트가 파싱 중에 document.write로 아이콘 링크를 내보낸다.
+   전용 주소(?me=sh81b) 또는 기기 기억(set.private.mode=sh81b) → 골드 배지 아이콘,
+   그 밖(기본 주소, ?me=off) → 기존 팀 아이콘. */
+(function () {
+  var me = null;
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.has("me")) me = String(q.get("me") || "").trim().toLowerCase();
+    if (!me) {
+      var h = String(location.hash || "").replace(/^#/, "");
+      if (/(^|&)me=/.test(h)) me = String(new URLSearchParams(h).get("me") || "").trim().toLowerCase();
+    }
+    if (me === "off" || me === "0") me = false;
+    else if (me === "sh81b") me = true;
+    else me = (localStorage.getItem("set.private.mode") === "sh81b");
+  } catch (e) { me = false; }
+  var touch = me ? "./assets/apple-touch-icon-me.png?v=211" : "./assets/apple-touch-icon.png?v=2";
+  var icon = me ? "./assets/icon-192-me.png?v=211" : "./assets/icon-192.png?v=2";
+  document.write('<link rel="icon" type="image/png" sizes="192x192" href="' + icon + '">');
+  document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + touch + '">');
+})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SET">
 <style>
