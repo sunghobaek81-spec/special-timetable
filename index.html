@@ -2779,29 +2779,44 @@
     border-radius: 999px;
     cursor: pointer;
   }
-  .pv-meal { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  /* v3.1 — 식단 메뉴는 알레르기 번호 없이 이름만 · 글씨·줄간격·여백 상향 */
+  .pv-meal { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
   .pv-meal li {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    line-height: 1.35;
-    word-break: break-word;
+    position: relative;
+    padding: 1px 0 1px 15px;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
-  .pv-meal li em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
-  .pv-kcal { font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .pv-meal li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+  .pv-kcal { font-size: 12px; font-weight: 800; color: var(--accent); white-space: nowrap; }
 
-  .pv-wclasses {
-    display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: 9px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--border);
+  /* v3.1 — 반 선택 버튼 없이 4-3반 고정: 제목 옆 배지 */
+  .pv-wcls {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    vertical-align: 1px;
   }
-  .pv-wclasses .msw-pill { min-width: 0; padding: 7px 0; font-size: 11.5px; letter-spacing: -0.5px; }
   /* 주간 — 유치원 학사일정 */
   .pv-events { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
   .pv-events li {
@@ -2874,7 +2889,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v3.0</span>
+    <span class="version-tag">v3.1</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -6125,7 +6140,7 @@ const KID_DAYS = ["월", "화", "수", "목", "금", "토"];
 let pvKidDay = "";
 let pvMealYmd = "";
 let pvRec = "all";
-let pvWeekCls = "1";
+const PV_WEEK_CLS = "3"; /* v3.1 — 서아는 송명초 4학년 3반 고정 */
 
 const KID_MEAL_LS = "set.kidmeal.sm.";
 const kidMealCache = new Map();
@@ -6249,12 +6264,20 @@ function pvMealFetch(ymd) {
   kidMealInflight.set(ymd, p);
   return p;
 }
+/* v3.1 — 메뉴 이름만 남긴다: NEIS 괄호 알레르기 번호(5.6.13)·끝점·별표 등을 제거 */
+function pvMealName(n) {
+  const raw = String(n == null ? "" : n);
+  let s = raw.replace(/\s*\(?\s*\d+(?:\s*[.,·]\s*\d+)*\s*\.?\s*\)?\s*$/g, "");
+  s = s.replace(/[\s.·*]+$/g, "").trim();
+  return s || raw.trim();
+}
 function pvMealCard(who, sub, data, miss) {
   let body;
   if (!data) body = '<div class="pv-empty">' + pvEsc(miss) + "</div>";
-  else body = '<ul class="pv-meal">' + data.d.map(x =>
-    "<li><span>" + pvEsc(x[0]) + "</span>" + (x[1] ? "<em>" + pvEsc(x[1]) + "</em>" : "") + "</li>"
-  ).join("") + "</ul>";
+  else body = '<ul class="pv-meal">' + data.d.map(x => {
+    const nm = Array.isArray(x) ? x[0] : x;
+    return "<li>" + pvEsc(pvMealName(nm)) + "</li>";
+  }).join("") + "</ul>";
   const kcal = data && data.k ? '<span class="pv-kcal">' + pvEsc(data.k) + " kcal</span>" : "";
   return '<div class="pv-card"><div class="pv-h"><span>' + who +
     ' <em class="pv-sub">· ' + pvEsc(sub) + "</em></span>" + kcal + "</div>" + body + "</div>";
@@ -6286,20 +6309,14 @@ function pvRenderMeal() {
   "</div>";
 }
 
-/* ---- 3. 주간 (서아 송명초 4학년 · 건우 유치원 학사일정) ---- */
+/* ---- 3. 주간 (서아 송명초 4학년 3반 · 건우 유치원 학사일정) ---- */
 function pvRenderWeek() {
   const gd = SM_WEEK.grades["4"];
-  if (!gd) {
-    pvPanelEl.innerHTML = '<div class="pv-card"><div class="pv-empty">주간학습 자료를 찾지 못했어요</div></div>';
+  const cls = PV_WEEK_CLS; /* v3.1 — 반 선택 없이 4-3반만 */
+  if (!gd || !gd.classes || !gd.classes[cls]) {
+    pvPanelEl.innerHTML = '<div class="pv-card"><div class="pv-empty">4-3반 주간학습 자료를 찾지 못했어요</div></div>';
     return;
   }
-  const keys = Object.keys(gd.classes).sort((a, b) => Number(a) - Number(b));
-  const cls = keys.indexOf(pvWeekCls) >= 0 ? pvWeekCls : keys[0];
-  pvWeekCls = cls;
-  const pills = keys.map(c =>
-    '<button type="button" class="msw-pill' + (c === cls ? " active" : "") + '" data-pv-wcls="' + c +
-    '" aria-pressed="' + (c === cls ? "true" : "false") + '">' + c + "반</button>"
-  ).join("");
   const rows = mswRowsOf(gd, cls).slice();
   while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
   let total = 0;
@@ -6315,12 +6332,8 @@ function pvRenderWeek() {
   ).join("");
   pvPanelEl.innerHTML = '<div class="pv-stack">' +
     '<div class="pv-card">' +
-      '<div class="pv-h"><span>서아 주간학습</span><span class="n">' + pvEsc(SM_WEEK.week) + "</span></div>" +
-      '<p class="pv-src">인천송명초 4학년 · ' + pvEsc(SM_WEEK.range) + " · " + pvEsc(SM_WEEK.posted) + " 등록</p>" +
-      '<div class="msw-classes pv-wclasses" role="group" aria-label="반 선택">' + pills + "</div>" +
-    "</div>" +
-    '<div class="pv-card">' +
-      '<div class="pv-h"><span>4-' + cls + "반 시간표</span><span class=\"n\">주 " + total + "시간</span></div>" +
+      '<div class="pv-h"><span>서아 주간학습<span class="pv-wcls">4-3반</span></span><span class="n">' + pvEsc(SM_WEEK.week) + " · 주 " + total + "시간</span></div>" +
+      '<p class="pv-src">인천송명초 4학년 3반 · ' + pvEsc(SM_WEEK.range) + " · " + pvEsc(SM_WEEK.posted) + " 등록</p>" +
       table +
       '<p class="pv-src">· 빈 칸은 수업이 없는 교시예요</p>' +
     "</div>" +
@@ -6684,8 +6697,6 @@ if (pvPanelEl) {
       pvRenderMeal();
       return;
     }
-    const wcls = e.target.closest("[data-pv-wcls]");
-    if (wcls) { pvWeekCls = wcls.getAttribute("data-pv-wcls"); pvRenderWeek(); return; }
     const rec = e.target.closest("[data-pv-rec]");
     if (rec) { pvRec = rec.getAttribute("data-pv-rec"); pvRenderRecord(); return; }
     const redit = e.target.closest("[data-pv-redit]");
