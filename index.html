@@ -3136,46 +3136,12 @@
   }
 
   .vp { gap: 11px; }
-  .vp-rate {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 8px 10px 8px 13px;
-  }
-  .vp-rate-t { margin-right: auto; font-size: 12.5px; font-weight: 800; letter-spacing: -0.3px; color: var(--muted); }
-  .vp-rbtn {
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-    padding: 8px 15px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .vp-rbtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 
   .vp-form { display: grid; gap: 6px; }
   .vp-frow2 { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .vp-frow2 .pv-in { flex: 1; min-width: 0; }
-  .vp-sel {
-    flex: 0 0 100px;
-    width: 100px;
-    padding: 10px 6px;
-    font-size: 13.5px;
-    -webkit-appearance: none;
-    appearance: none;
-  }
   .vp-hint { margin: 0; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -0.2px; }
 
-  .vp-chips { margin: 0; }
   .vp-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -3210,19 +3176,42 @@
   }
   .vp-ico svg { width: 46px; height: 46px; display: block; }
   .vp-text { display: block; min-width: 0; }
-  .vp-badge {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    padding: 3px 8px;
-    border-radius: 999px;
+  .vp-ico.pend {
+    background: #fff6e5;
+    border-color: #f3e2c0;
+    color: #9a5b00;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
   }
-  .vp-badge.c0 { background: #daf2dc; color: #1b5624; }
-  .vp-badge.c1 { background: #fde2db; color: #8c2f1f; }
-  .vp-badge.c2 { background: #dcebff; color: #1b437a; }
-  .vp-badge.c3 { background: #fff1cf; color: #7a5510; }
-  .vp-badge.c4 { background: #e9ecef; color: #445058; }
+  /* v3.4 — 단어만 넣은 카드: 루시가 뜻·예문을 채우는 중 */
+  .vp-pend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 7px 10px;
+    background: #fff6e5;
+    border: 1px solid #f3e2c0;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+    color: #9a5b00;
+  }
+  .vp-pend::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e0a13c;
+    flex: 0 0 auto;
+    animation: vpBlink 1.3s ease-in-out infinite;
+  }
+  @keyframes vpBlink { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+  .vp-note { margin: 7px 0 0; font-size: 11.5px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.4; color: var(--muted); }
+  .vp-card.is-pend { border-color: #f3e2c0; }
   .vp-word {
     display: block;
     font-size: 23px;
@@ -3466,7 +3455,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v3.3</span>
+    <span class="version-tag">v3.4</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -6359,7 +6348,7 @@ let pvData = pvEmptyState();
 
 const pvEnc = new TextEncoder();
 
-function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabSeeded: false }; }
+function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabClean: false }; }
 function pvEsc(s) { return msEsc(s); }
 function pvUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function pvToday() {
@@ -6460,19 +6449,20 @@ function pvNorm(raw) {
       done: !!x.done, ts: Number(x.ts) || 0
     };
   });
-  /* v3.3 — 쉬운 단어장: 단어도 보관함과 같은 암호문 안에 들어간다. */
+  /* v3.4 — 쉬운 단어장: 단어도 보관함과 같은 암호문 안에 들어간다.
+     단어만 넣으면 pending(뜻·예문 비어 있음)으로 저장되고 루시가 채운다. */
   if (Array.isArray(raw.vocab)) {
     out.vocab = raw.vocab.filter(x => x && String(x.w || "").trim()).map(x => ({
       id: String(x.id || ("v" + pvUid())),
       w: String(x.w).trim().slice(0, 24),
-      cat: String(x.cat || "생활").slice(0, 12),
       mean: String(x.mean || "").slice(0, 120),
       ex: String(x.ex || "").slice(0, 160),
       icon: String(x.icon || "note"),
+      pending: !!x.pending,
       ts: Number(x.ts) || 0
     }));
   }
-  out.vocabSeeded = !!raw.vocabSeeded;
+  out.vocabClean = !!raw.vocabClean;
   return out;
 }
 
@@ -6491,11 +6481,16 @@ async function pvLoadVault() {
     try { pvData = pvNorm(await pvDecryptVault(rec, pvKey)); }
     catch (e) { console.warn("[private] 복호화 실패", e); pvData = pvEmptyState(); readFailed = true; }
   }
-  /* v3.3 — 보관함에 단어가 없던(처음 여는) 기기에는 30단어 스타터팩을 넣는다.
-     단, 기존 보관함을 읽지 못했을 때는 저장하지 않는다(덮어쓰기 방지).
-     읽지 못한 채로 저장하면 일지·물품이 통째로 지워질 수 있기 때문. */
+  /* v3.4 — v3.3에서 보관함에 한 번 시드된 30단어 스타터팩을 딱 한 번 걷어내고
+     빈 단어장으로 시작한다(사용자가 직접 채우겠다고 함).
+     일지·할일·메모·위시는 그대로 두고 단어 목록만 비운다.
+     보관함을 읽지 못했을 때는 저장하지 않는다 — 덮어쓰기 방지. */
   const canSave = !readFailed && (!rec || !!(rec && rec.ct));
-  vocabEnsureSeed(canSave);
+  if (!pvData.vocabClean) {
+    pvData.vocab = [];
+    pvData.vocabClean = true;
+    if (canSave) pvQueueSave(600);
+  }
 }
 
 async function pvSave() {
@@ -7120,47 +7115,15 @@ function pvRecEdit(spec) {
   });
 }
 
-/* ===== v3.3 — 부장 · 단어: 쉬운 단어장 =====
-   · 스타터팩 30단어(생활·감정 말·국어 1단원·학교) — 모두 인라인 SVG 그림,
-     유치원·특수교육 눈높이의 한 줄 쉬운 뜻과 짧은 생활 예문을 함께 넣었다.
-   · 읽기: Web Speech API(speechSynthesis, ko-KR) — 단어 → 짧은 쉼 → 뜻 → 짧은 쉼 → 예문.
-     예문 박스만 누르면 예문만 읽는다. 속도는 천천히(0.72) / 보통(0.95).
-   · 인쇄: 낱말카드 4분할 · 따라 쓰기 학습지 (A4, 지금 고른 카테고리만).
-   · 저장: 단어는 부장 보관함(pvData.vocab)에 들어가 일지·할일·메모와 같은
+/* ===== v3.4 — 부장 · 단어: 쉬운 단어장 =====
+   · 단어 한 줄만 넣으면 '루시가 쉬운 뜻·예문 작성 중' 카드로 저장된다(pending).
+     뜻·예문은 루시가 채우고, 사용자는 '✎ 고치기'로 직접 적을 수도 있다.
+   · 분류(카테고리)는 쓰지 않는다 — 목록·인쇄 모두 전체 단어 기준.
+   · 읽기: Web Speech API(speechSynthesis, ko-KR) — 단어 → 짧은 쉼 → 뜻 → 쉼 → 예문.
+     속도 조절 없이 항상 보통 속도(0.95). 예문 박스만 누르면 예문만 읽는다.
+   · 인쇄: 낱말카드 4분할 · 따라 쓰기 학습지 (A4, 전체 단어).
+   · 저장: 단어는 부장 보관함(pvData.vocab)에 일지·할일·메모와 같은
      PBKDF2+AES-GCM 암호문으로 Firebase/localStorage에 저장된다. */
-const VOCAB_CATS = ["생활", "감정 말", "국어 1단원", "학교"];
-const VOCAB_STARTER = [
-  { id: "v1", icon: "apple", w: "사과", cat: "생활", mean: "달콤하고 아삭한 빨간 과일이에요.", ex: "아침에 사과를 한 조각 먹었어요." },
-  { id: "v2", icon: "water", w: "물", cat: "생활", mean: "마시고 씻는 맑은 것이에요.", ex: "목이 말라서 물을 벌컥 마셨어요." },
-  { id: "v3", icon: "rice", w: "밥", cat: "생활", mean: "배고플 때 먹는 하얀 음식이에요.", ex: "점심에 밥을 맛있게 먹었어요." },
-  { id: "v4", icon: "hand", w: "손", cat: "생활", mean: "물건을 잡고 인사하는 몸의 부분이에요.", ex: "손을 씻고 밥을 먹어요." },
-  { id: "v5", icon: "house", w: "집", cat: "생활", mean: "우리가 살고 쉬는 곳이에요.", ex: "집에 오면 신발을 벗어요." },
-  { id: "v6", icon: "car", w: "자동차", cat: "생활", mean: "길에서 부릉부릉 달리는 탈것이에요.", ex: "아빠 자동차를 타고 학교에 갔어요." },
-  { id: "v7", icon: "umbrella", w: "우산", cat: "생활", mean: "비를 막아 주는 물건이에요.", ex: "비가 와서 우산을 폈어요." },
-  { id: "v8", icon: "sock", w: "양말", cat: "생활", mean: "발에 신는 따뜻한 옷이에요.", ex: "양말을 혼자서 신었어요." },
-  { id: "v9", icon: "shoe", w: "신발", cat: "생활", mean: "밖에 나갈 때 발에 신는 것이에요.", ex: "신발을 가지런히 놓아요." },
-  { id: "v10", icon: "tree", w: "나무", cat: "생활", mean: "줄기와 잎이 있는 큰 식물이에요.", ex: "나무 그늘에서 쉬었어요." },
-  { id: "v11", icon: "heart", w: "고마움", cat: "감정 말", mean: "누가 도와줘서 마음이 따뜻한 거예요.", ex: "친구가 연필을 줘서 고마웠어요." },
-  { id: "v12", icon: "happy", w: "기쁨", cat: "감정 말", mean: "좋은 일이 생겨서 웃음이 나는 마음이에요.", ex: "선물을 받아서 기뻐요." },
-  { id: "v13", icon: "sad", w: "슬픔", cat: "감정 말", mean: "속상해서 눈물이 나는 마음이에요.", ex: "친구와 헤어져서 슬펐어요." },
-  { id: "v14", icon: "angry", w: "화남", cat: "감정 말", mean: "마음에 안 들어서 열이 나는 마음이에요.", ex: "장난감을 빼앗겨서 화가 났어요." },
-  { id: "v15", icon: "scared", w: "무서움", cat: "감정 말", mean: "겁이 나서 몸이 움츠러드는 마음이에요.", ex: "어두운 방이 무서웠어요." },
-  { id: "v16", icon: "worry", w: "걱정", cat: "감정 말", mean: "일이 잘될지 마음이 조마조마한 거예요.", ex: "시험을 못 볼까 봐 걱정했어요." },
-  { id: "v17", icon: "shy", w: "부끄러움", cat: "감정 말", mean: "얼굴이 빨개지는 쑥스러운 마음이에요.", ex: "칭찬을 받아서 부끄러웠어요." },
-  { id: "v18", icon: "letter", w: "글자", cat: "국어 1단원", mean: "말을 적는 동그라미와 선이에요.", ex: "'가'를 글자로 써 보았어요." },
-  { id: "v19", icon: "word", w: "낱말", cat: "국어 1단원", mean: "뜻이 있는 말의 한 덩어리예요.", ex: "'사과', '하늘'은 낱말이에요." },
-  { id: "v20", icon: "sentence", w: "문장", cat: "국어 1단원", mean: "생각을 다 담아 끝맺은 말이에요.", ex: "'나는 학교에 가요.'라고 문장을 지었어요." },
-  { id: "v21", icon: "sound", w: "소리", cat: "국어 1단원", mean: "귀에 들리는 것이에요.", ex: "종소리를 귀로 들었어요." },
-  { id: "v22", icon: "book", w: "책", cat: "국어 1단원", mean: "이야기와 그림이 들어 있는 것이에요.", ex: "책을 소리 내어 읽었어요." },
-  { id: "v23", icon: "story", w: "이야기", cat: "국어 1단원", mean: "누가 무엇을 했는지 들려주는 말이에요.", ex: "재미있는 이야기를 들었어요." },
-  { id: "v24", icon: "poem", w: "동시", cat: "국어 1단원", mean: "짧게 쓴 노래 같은 글이에요.", ex: "동시를 함께 낭송했어요." },
-  { id: "v25", icon: "friend", w: "친구", cat: "학교", mean: "함께 놀고 사이좋은 사람이에요.", ex: "친구와 손을 잡고 걸었어요." },
-  { id: "v26", icon: "teacher", w: "선생님", cat: "학교", mean: "학교에서 가르쳐 주시는 분이에요.", ex: "선생님께 인사를 드렸어요." },
-  { id: "v27", icon: "classroom", w: "교실", cat: "학교", mean: "우리가 공부하는 방이에요.", ex: "교실에서 그림을 그렸어요." },
-  { id: "v28", icon: "clock", w: "시간표", cat: "학교", mean: "무엇을 몇 시에 하는지 적은 표예요.", ex: "시간표를 보고 책을 챙겼어요." },
-  { id: "v29", icon: "tray", w: "급식", cat: "학교", mean: "학교에서 점심으로 먹는 밥이에요.", ex: "급식 시간에 맛있는 국을 먹었어요." },
-  { id: "v30", icon: "bag", w: "책가방", cat: "학교", mean: "책과 공책을 넣고 메는 가방이에요.", ex: "책가방을 스스로 쌌어요." }
-];
 
 /* 인쇄에서도 선명한 인라인 벡터 그림 — viewBox 0 0 64 64 */
 const VOCAB_ICONS = {
@@ -7197,9 +7160,6 @@ const VOCAB_ICONS = {
   note: '<rect x="12" y="8" width="40" height="48" rx="6" fill="#ffffff" stroke="#b8c6d6" stroke-width="2.4"/><path d="M20 20h24M20 28h24M20 36h14" stroke="#b8c6d6" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M37 47l11-11 4 4-11 11-5 1Z" fill="#e0a13c"/>'
 };
 
-let vocabCat = "전체";
-let vocabRate = 0.95;
-try { const r = Number(localStorage.getItem("set.vocab.rate")); if (r >= 0.5 && r <= 1.2) vocabRate = r; } catch (e) {}
 let vocabEditId = "";
 let vocabDelArm = "";
 let vocabPrintPanel = false;
@@ -7210,29 +7170,8 @@ function vocabIcon(key) {
   const body = VOCAB_ICONS[key] || VOCAB_ICONS.note;
   return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + body + "</svg>";
 }
-function vocabStarterCopy() {
-  return VOCAB_STARTER.map(x => ({ id: x.id, icon: x.icon, w: x.w, cat: x.cat, mean: x.mean, ex: x.ex, ts: 0 }));
-}
-/* 처음 여는 기기(보관함에 단어가 없던 상태)에는 스타터팩을 한 번만 넣는다. */
-function vocabEnsureSeed(canSave) {
-  if (pvData.vocabSeeded) return;
-  pvData.vocab = vocabStarterCopy();
-  pvData.vocabSeeded = true;
-  if (canSave !== false) pvQueueSave(600);
-}
 function vocabFind(id) { return pvData.vocab.find(x => x.id === id) || null; }
-function vocabList() {
-  return vocabCat === "전체" ? pvData.vocab.slice() : pvData.vocab.filter(w => w.cat === vocabCat);
-}
-function vocabCatList() {
-  const out = VOCAB_CATS.slice();
-  pvData.vocab.forEach(w => { if (w.cat && out.indexOf(w.cat) < 0) out.push(w.cat); });
-  return out.filter(c => pvData.vocab.some(w => w.cat === c));
-}
-function vocabBadgeCls(cat) {
-  const i = VOCAB_CATS.indexOf(cat);
-  return "c" + (i >= 0 ? i : 4);
-}
+function vocabList() { return pvData.vocab.slice(); }
 
 /* ---- 읽기 (Web Speech API) ---- */
 function vocabVoice() {
@@ -7269,7 +7208,7 @@ function vocabSpeakParts(parts, cardId) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR";
     if (voice) u.voice = voice;
-    u.rate = vocabRate;
+    u.rate = 0.95; /* v3.4 — 속도 조절 없이 항상 보통 속도 */
     u.pitch = 1;
     let done = false;
     const next = () => {
@@ -7296,26 +7235,12 @@ function vocabSpeakExample(id) {
   if (!w || !String(w.ex || "").trim()) { showToast("예문이 아직 없어요"); return; }
   vocabSpeakParts([vocabSentence(w.ex)], id);
 }
-function vocabSetRate(r) {
-  vocabRate = r;
-  try { localStorage.setItem("set.vocab.rate", String(r)); } catch (e) {}
-  if (!pvPanelEl) return;
-  pvPanelEl.querySelectorAll("[data-vocab-rate]").forEach(b => {
-    const on = Math.abs(Number(b.getAttribute("data-vocab-rate")) - r) < 0.001;
-    b.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  showToast(r < 0.8 ? "천천히 읽기" : "보통 속도로 읽기");
-}
-
 /* ---- 화면 ---- */
 function vocabCardHTML(w) {
   if (vocabEditId === w.id) {
-    const opts = VOCAB_CATS.concat(["기타"]).filter(c => c !== "기타" || w.cat === "기타");
     return '<div class="vp-card" data-vocab-id="' + pvEsc(w.id) + '">' +
       '<div class="vp-form" data-vocab-editform="' + pvEsc(w.id) + '">' +
-        '<div class="vp-frow2"><input class="pv-in" id="vocabEditWord" type="text" maxlength="24" value="' + pvEsc(w.w) + '" aria-label="단어"><select class="pv-in vp-sel" id="vocabEditCat" aria-label="카테고리">' +
-          opts.map(c => '<option value="' + pvEsc(c) + '"' + (w.cat === c ? " selected" : "") + '>' + pvEsc(c) + "</option>").join("") + "</select></div>" +
+        '<input class="pv-in" id="vocabEditWord" type="text" maxlength="24" value="' + pvEsc(w.w) + '" placeholder="단어" aria-label="단어">' +
         '<input class="pv-in" id="vocabEditMean" type="text" maxlength="120" value="' + pvEsc(w.mean) + '" placeholder="쉬운 뜻 한 줄" aria-label="쉬운 뜻">' +
         '<input class="pv-in" id="vocabEditEx" type="text" maxlength="160" value="' + pvEsc(w.ex) + '" placeholder="생활 예문" aria-label="생활 예문">' +
         '<div class="vp-acts"><button type="button" class="vp-act" data-vocab-cancel="1">취소</button>' +
@@ -7323,64 +7248,53 @@ function vocabCardHTML(w) {
       "</div></div>";
   }
   const armed = vocabDelArm === w.id;
-  return '<article class="vp-card" data-vocab-id="' + pvEsc(w.id) + '">' +
+  const hasMean = !!String(w.mean || "").trim();
+  const hasEx = !!String(w.ex || "").trim();
+  const pending = !hasMean && !hasEx;
+  return '<article class="vp-card' + (pending ? " is-pend" : "") + '" data-vocab-id="' + pvEsc(w.id) + '">' +
     '<div class="vp-main">' +
       '<button type="button" class="vp-saywrap" data-vocab-say="' + pvEsc(w.id) + '" aria-label="' + pvEsc(w.w) + ' 읽어 주기">' +
-        '<span class="vp-ico">' + vocabIcon(w.icon) + "</span>" +
-        '<span class="vp-text"><span class="vp-badge ' + vocabBadgeCls(w.cat) + '">' + pvEsc(w.cat) + "</span>" +
+        (pending ? '<span class="vp-ico pend">대기</span>' : '<span class="vp-ico">' + vocabIcon(w.icon) + "</span>") +
+        '<span class="vp-text">' +
           '<span class="vp-word">' + pvEsc(w.w) + "</span>" +
-          '<span class="vp-mean">' + pvEsc(w.mean || "쉬운 뜻을 적어 주세요") + "</span></span>" +
+          (pending
+            ? '<span class="vp-pend">루시가 쉬운 뜻·예문 작성 중</span>'
+            : '<span class="vp-mean">' + pvEsc(hasMean ? w.mean : "쉬운 뜻을 적어 주세요") + "</span>") +
+        "</span>" +
       "</button>" +
       '<button type="button" class="vp-listen" data-vocab-say="' + pvEsc(w.id) + '" aria-label="듣기">🔊 듣기</button>' +
     "</div>" +
-    '<button type="button" class="vp-ex" data-vocab-ex="' + pvEsc(w.id) + '" aria-label="예문만 듣기">' +
-      '<span class="vp-exlab">예문</span><span class="vp-extx">' + pvEsc(w.ex || "예문을 적어 주세요") + "</span>" +
-    "</button>" +
+    (pending
+      ? '<p class="vp-note">단어만 넣으면 루시가 쉬운 뜻과 예문을 채워 드려요</p>'
+      : '<button type="button" class="vp-ex" data-vocab-ex="' + pvEsc(w.id) + '" aria-label="예문만 듣기">' +
+          '<span class="vp-exlab">예문</span><span class="vp-extx"' + (hasEx ? "" : ' style="color:var(--muted)"') + ">" + pvEsc(hasEx ? w.ex : "예문을 적어 주세요") + "</span>" +
+        "</button>") +
     '<div class="vp-acts">' +
       '<button type="button" class="vp-act" data-vocab-edit="' + pvEsc(w.id) + '">✎ 고치기</button>' +
       '<button type="button" class="vp-act' + (armed ? " danger" : "") + '" data-vocab-del="' + pvEsc(w.id) + '">' + (armed ? "정말 삭제" : "✕ 삭제") + "</button>" +
     "</div></article>";
 }
-
 function pvRenderVocab() {
-  vocabEnsureSeed(false); /* 그리면서 저장하지 않는다 — 저장은 pvLoadVault가 판단한다 */
   const all = pvData.vocab;
-  if (vocabCat !== "전체" && !all.some(w => w.cat === vocabCat)) vocabCat = "전체";
   const list = vocabList();
-  const cats = ["전체"].concat(vocabCatList());
-  const chips = cats.map(c => {
-    const n = c === "전체" ? all.length : all.filter(w => w.cat === c).length;
-    const on = vocabCat === c;
-    return '<button type="button" class="pv-pill' + (on ? " on" : "") + '" data-vocab-cat="' + pvEsc(c) + '" aria-pressed="' + (on ? "true" : "false") + '">' + pvEsc(c) + (n ? " " + n : "") + "</button>";
-  }).join("");
-  const rates = [[0.72, "천천히"], [0.95, "보통"]].map(pair => {
-    const on = Math.abs(vocabRate - pair[0]) < 0.001;
-    return '<button type="button" class="vp-rbtn' + (on ? " on" : "") + '" data-vocab-rate="' + pair[0] + '" aria-pressed="' + (on ? "true" : "false") + '">' + pair[1] + "</button>";
-  }).join("");
-  const catOpts = VOCAB_CATS.concat(["기타"]).map(c => '<option value="' + pvEsc(c) + '"' + (vocabCat === c ? " selected" : "") + '>' + pvEsc(c) + "</option>").join("");
   const cards = list.length
     ? list.map(vocabCardHTML).join("")
-    : '<div class="vp-empty">' + (all.length ? "이 카테고리에는 아직 단어가 없어요" : "아직 단어가 없어요") + "<br>위에서 단어를 추가해 보세요</div>";
+    : '<div class="vp-empty">아직 단어가 없어요<br>위 칸에 단어를 추가해 보세요</div>';
   let panel = "";
   if (vocabPrintPanel) {
     panel = '<div class="vp-mask" data-vocab-mask="1"><div class="vp-panel" role="dialog" aria-label="인쇄 형태 선택">' +
       '<div class="vp-panel-h">인쇄 형태</div>' +
-      '<p class="vp-panel-s">A4 · ' + pvEsc(vocabCat === "전체" ? "전체" : vocabCat) + " " + list.length + "개 · 지금 고른 카테고리로 인쇄해요</p>" +
+      '<p class="vp-panel-s">A4 · 전체 ' + list.length + "개 · 모든 단어를 인쇄해요</p>" +
       '<button type="button" class="vp-popt" data-vocab-printmode="card"><b>낱말카드형</b><span>한 장에 4개 · 점선으로 오려서 쓰기</span></button>' +
       '<button type="button" class="vp-popt" data-vocab-printmode="worksheet"><b>따라 쓰기 학습지형</b><span>이름·날짜 · 두 번 따라 쓰고 한 번 혼자 쓰기</span></button>' +
       '<button type="button" class="vp-pclose" data-vocab-mask="1">닫기</button></div></div>';
   }
   pvPanelEl.innerHTML = '<div class="pv-stack vp">' +
-    '<div class="vp-rate"><span class="vp-rate-t">읽기 속도</span>' + rates + "</div>" +
     '<div class="pv-card"><div class="pv-h"><span>단어 추가</span><span class="n">' + all.length + '개</span></div>' +
       '<div class="vp-form">' +
-        '<div class="vp-frow2"><input class="pv-in" id="vocabWord" type="text" maxlength="24" enterkeyhint="done" placeholder="단어 (예: 배려, 사과…)" aria-label="새 단어">' +
+        '<div class="vp-frow2"><input class="pv-in" id="vocabWord" type="text" maxlength="24" enterkeyhint="done" placeholder="단어 입력" aria-label="새 단어">' +
           '<button type="button" class="pv-add" data-vocab-add="1">＋ 추가</button></div>' +
-        '<div class="vp-frow2"><select class="pv-in vp-sel" id="vocabCat" aria-label="카테고리">' + catOpts + "</select>" +
-          '<input class="pv-in" id="vocabMean" type="text" maxlength="120" placeholder="쉬운 뜻 한 줄" aria-label="쉬운 뜻"></div>' +
-        '<input class="pv-in" id="vocabEx" type="text" maxlength="160" placeholder="생활 예문 (예: 아침에 사과를 먹었어요.)" aria-label="생활 예문">' +
       "</div></div>" +
-    '<div class="pv-pills vp-chips" role="group" aria-label="카테고리">' + chips + "</div>" +
     '<div class="pv-stack" id="vocabCards">' + cards + "</div>" +
     '<p class="pv-src pv-src-foot">단어·뜻·예문은 부장 보관함에 암호화해 저장돼요 · 읽기는 이 기기의 한국어 음성</p>' +
     panel +
@@ -7390,24 +7304,17 @@ function pvRenderVocab() {
 /* ---- 추가 · 수정 · 삭제 ---- */
 function vocabAddWord() {
   const wi = pvPanelEl.querySelector("#vocabWord");
-  const mi = pvPanelEl.querySelector("#vocabMean");
-  const ei = pvPanelEl.querySelector("#vocabEx");
-  const ci = pvPanelEl.querySelector("#vocabCat");
   const word = ((wi && wi.value) || "").trim();
   if (!word) { if (wi) wi.focus(); showToast("단어를 적어 주세요"); return; }
-  const cat = (ci && ci.value) || "생활";
   pvData.vocab.push({
-    id: "v" + pvUid(), icon: "note", w: word.slice(0, 24), cat,
-    mean: ((mi && mi.value) || "").trim().slice(0, 120),
-    ex: ((ei && ei.value) || "").trim().slice(0, 160),
-    ts: Date.now()
+    id: "v" + pvUid(), icon: "note", w: word.slice(0, 24),
+    mean: "", ex: "", pending: true, ts: Date.now()
   });
-  vocabCat = cat;
   vocabEditId = "";
   vocabDelArm = "";
   pvQueueSave(200);
   pvRenderVocab();
-  showToast("단어를 추가했어요");
+  showToast("단어를 추가했어요 — 뜻·예문은 루시가 채워요");
 }
 function vocabStartEdit(id) {
   vocabEditId = id;
@@ -7422,13 +7329,12 @@ function vocabSaveEdit(id) {
   const wi = pvPanelEl.querySelector("#vocabEditWord");
   const mi = pvPanelEl.querySelector("#vocabEditMean");
   const ei = pvPanelEl.querySelector("#vocabEditEx");
-  const ci = pvPanelEl.querySelector("#vocabEditCat");
   const word = ((wi && wi.value) || "").trim();
   if (!word) { if (wi) wi.focus(); showToast("단어를 적어 주세요"); return; }
   w.w = word.slice(0, 24);
-  w.cat = (ci && ci.value) || w.cat;
   w.mean = ((mi && mi.value) || "").trim().slice(0, 120);
   w.ex = ((ei && ei.value) || "").trim().slice(0, 160);
+  w.pending = !w.mean && !w.ex;
   vocabEditId = "";
   pvQueueSave(200);
   pvRenderVocab();
@@ -7472,7 +7378,7 @@ function vocabCardsHTML(list) {
       "</div>");
     while (cells.length < 4) cells.push('<div class="vp-fc"></div>');
     return '<div class="vp-page">' +
-      '<div class="vp-phd"><span>쉬운 단어장 · 낱말카드 (A4 4분할)</span><span>' + pvEsc(vocabCat === "전체" ? "전체" : vocabCat) + " " + list.length + "개" + (pages.length > 1 ? " · " + (pi + 1) + "/" + pages.length : "") + "</span></div>" +
+      '<div class="vp-phd"><span>쉬운 단어장 · 낱말카드 (A4 4분할)</span><span>' + "전체 " + list.length + "개" + (pages.length > 1 ? " · " + (pi + 1) + "/" + pages.length : "") + "</span></div>" +
       '<div class="vp-grid">' + cells.join("") + "</div></div>";
   }).join("") + "</div>";
 }
@@ -7734,15 +7640,11 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
 });
 if (pvPanelEl) {
   pvPanelEl.addEventListener("click", e => {
-    /* v3.3 — 단어: 읽기 · 카테고리 · 추가/수정/삭제 · 인쇄 */
+    /* v3.4 — 단어: 읽기 · 추가/수정/삭제 · 인쇄 */
     const vEx = e.target.closest("[data-vocab-ex]");
     if (vEx) { vocabSpeakExample(vEx.getAttribute("data-vocab-ex")); return; }
     const vSay = e.target.closest("[data-vocab-say]");
     if (vSay) { vocabSpeakWord(vSay.getAttribute("data-vocab-say")); return; }
-    const vCat = e.target.closest("[data-vocab-cat]");
-    if (vCat) { vocabCat = vCat.getAttribute("data-vocab-cat"); vocabEditId = ""; vocabDelArm = ""; pvRenderVocab(); return; }
-    const vRate = e.target.closest("[data-vocab-rate]");
-    if (vRate) { vocabSetRate(Number(vRate.getAttribute("data-vocab-rate"))); return; }
     if (e.target.closest("[data-vocab-add]")) { vocabAddWord(); return; }
     const vSave = e.target.closest("[data-vocab-save]");
     if (vSave) { vocabSaveEdit(vSave.getAttribute("data-vocab-save")); return; }
