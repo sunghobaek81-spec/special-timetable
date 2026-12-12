@@ -3456,7 +3456,7 @@
   }
 </style>
 <script>
-/* 검증용 임시 하네스 (v3.3) — 오류 수집기. 배포 확인 뒤 삭제한다. */
+/* 검증용 임시 하네스 (v3.3) — 오류 수집 + 음성/인쇄 기록. 배포 확인 뒤 삭제한다. */
 window.__errs = [];
 window.addEventListener("error", function (e) { try { window.__errs.push(String(e.message) + " @" + e.filename + ":" + e.lineno); } catch (x) {} });
 window.addEventListener("unhandledrejection", function (e) { try { window.__errs.push("reject: " + String((e.reason && e.reason.message) || e.reason)); } catch (x) {} });
@@ -7996,6 +7996,16 @@ initSync();
 
 <script>
 (function () {
+  window.__spoken = [];
+  window.__printed = 0;
+  try {
+    speechSynthesis.speak = function (u) {
+      window.__spoken.push({ t: u.text, r: u.rate, l: u.lang, v: u.voice ? u.voice.name : "", at: Math.round(performance.now()) });
+      setTimeout(function () { try { if (u.onend) u.onend(); } catch (e) {} }, 20);
+    };
+    speechSynthesis.cancel = function () {};
+  } catch (e) {}
+  window.print = function () { window.__printed++; };
   pvUnlocked = true;
   pvKey = null;
   pvSave = async function () { pvState("검증용"); };
@@ -8003,16 +8013,14 @@ initSync();
   pvData = pvEmptyState();
   pvData.vocab = vocabStarterCopy();
   pvData.vocabSeeded = true;
+  var q = new URLSearchParams(location.search);
+  if (q.get("cat")) vocabCat = q.get("cat");
   pvSetUnlocked(true);
   pvSub = "vocab";
   pvRenderHead();
   pvRenderPanel();
-  var q = new URLSearchParams(location.search);
   var p = q.get("print");
-  if (p === "card" || p === "worksheet") {
-    window.print = function () {};
-    vocabDoPrint(p);
-  }
+  if (p === "card" || p === "worksheet") vocabDoPrint(p);
 })();
 </script>
 </body>
