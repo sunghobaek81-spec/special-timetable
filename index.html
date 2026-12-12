@@ -7415,7 +7415,8 @@ async function vocabFill(id, force) {
   vocabRedrawCard(id);
 }
 
-/* 단어 탭을 열었을 때 아직 뜻이 없는 단어를 알아서 채운다(한 번에 두 개까지). */
+/* 단어 탭을 열었을 때 아직 뜻이 없는 단어를 알아서 채운다(한 번에 두 개까지).
+   사용자가 직접 적은 뜻이 있는 단어는 건드리지 않는다. */
 function vocabAutoFill() {
   if (!vocabAIKey()) return;
   let running = 0;
@@ -7423,7 +7424,7 @@ function vocabAutoFill() {
   pvData.vocab.forEach(w => {
     if (running >= 2) return;
     if (vocabBusy[w.id] || vocabFail[w.id]) return;
-    if (w.pending || !String(w.mean || "").trim() || !String(w.ex || "").trim()) { running++; vocabFill(w.id); }
+    if (!String(w.mean || "").trim()) { running++; vocabFill(w.id); }
   });
 }
 
@@ -7618,6 +7619,7 @@ function vocabSaveEdit(id) {
   w.mean = ((mi && mi.value) || "").trim().slice(0, 120);
   w.ex = ((ei && ei.value) || "").trim().slice(0, 160);
   w.pending = !w.mean && !w.ex;
+  delete vocabFail[id];
   vocabEditId = "";
   pvQueueSave(200);
   pvRenderVocab();
