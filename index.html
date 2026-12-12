@@ -2667,6 +2667,189 @@
   .msc-search, .msc-sfield input { width: 100%; }
   .msc-search::placeholder { font-size: 12.5px; }
   .msc-sfield input::placeholder { font-size: 11px; }
+  /* ===== v3.0 — 부장 탭 5개 서브메뉴 (시간표·식단·주간·기록·위시) ===== */
+  .pv-stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pv-stack > * { min-width: 0; }
+  .pv-src {
+    margin: 8px 0 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .pv-src-foot { text-align: center; margin: 0; }
+  .pv-sub { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.2px; }
+
+  /* 시간표 */
+  .pv-kdays { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 2px; }
+  .pv-kday {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    padding: 9px 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .pv-kday.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pv-tlist { list-style: none; margin: 0; padding: 0; }
+  .pv-tl {
+    display: grid;
+    grid-template-columns: 42px 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 0;
+    border-top: 1px solid var(--border);
+  }
+  .pv-tl:first-child { border-top: 0; padding-top: 2px; }
+  .pv-tl:last-child { padding-bottom: 2px; }
+  .pv-tt {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .pv-kb {
+    display: inline-block;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    padding: 3px 0;
+    border-radius: 999px;
+  }
+  .pv-kb.seoa { background: #fde2ef; color: #a3245b; }
+  .pv-kb.geounu { background: #dcebff; color: #1b437a; }
+  .pv-tn { font-size: 13px; font-weight: 700; letter-spacing: -0.35px; word-break: break-word; }
+  .pv-te { font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* 식단 */
+  .pv-mbar { display: flex; align-items: center; gap: 6px; }
+  .pv-mnav {
+    flex-shrink: 0;
+    width: 36px;
+    height: 34px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .pv-mdate {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-mtag {
+    display: inline-block;
+    margin-left: 3px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    vertical-align: 1px;
+  }
+  .pv-mtoday {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .pv-meal { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .pv-meal li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .pv-meal li em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .pv-kcal { font-size: 11px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+
+  /* 주간 — 유치원 학사일정 */
+  .pv-events { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .pv-events li {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.35;
+  }
+  .pv-ed { font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+
+  /* 기록 */
+  .pv-txbtn {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.4;
+    padding: 0;
+    cursor: pointer;
+    word-break: break-word;
+  }
+  .pv-editin { width: 100%; margin-top: 3px; font-size: 12.5px; padding: 7px 8px; }
+  .pv-memojump {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.45;
+    padding: 0;
+    cursor: pointer;
+    white-space: pre-line;
+    word-break: break-word;
+  }
+  .pv-item .pv-tx { min-width: 0; }
+  .pv-card .pv-item + .pv-item { margin-top: 6px; }
+
+  @media (prefers-color-scheme: dark) {
+    .pv-kb.seoa { background: #4a2637; color: #ffd0e0; }
+    .pv-kb.geounu { background: #1e3352; color: #cfe2ff; }
+  }
+  @media (max-width: 359px) {
+    .pv-tl { grid-template-columns: 38px 34px minmax(0, 1fr) auto; gap: 5px; }
+    .pv-events li { grid-template-columns: 56px minmax(0, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -2679,7 +2862,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v2.12</span>
+    <span class="version-tag">v3.0</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -5482,7 +5665,17 @@ const PV_SS_KEY = "set.private.k1";
 const PV_LS_KEY = "set.private.k1.persist"; /* v2.10 — 이 기기 기억하기(자동 로그인) */
 const PV_LS_VAULT = "set.private.vault.l1";
 const PV_STUDENTS = ["강태현", "남소율", "김라윤", "제하윤", "김이안", "김하늬", "김다예", "이서율"];
-const PV_SUBS = [["journal", "일지"], ["todo", "할일"], ["memo", "메모"], ["budget", "위시"]];
+/* ===== v3.0 — 아이들 자료 (2026-12-12 기준으로 저장) =====
+   시간표: 구글 시트 「서아건우12월 스케줄 : 아이들」을 직접 내려받아 옮겼다. 피아노는 시작+50분.
+   식단(서아): 인천송명초 NEIS 급식 API(E10/7341253) 2026년 12월 중식.
+   식단(건우): 인천송도꿈유치원 홈페이지 「이달의 식단」 2026년 12월 중식.
+   주간(건우): 인천송도꿈유치원 홈페이지 학사일정 2026년 12월. */
+const KID_SCHED = {piano:50, items:{"월":[["14:00","서아","줄넘기"],["15:20","서아","피아노"],["17:00","건우","미술"],["19:00","서아","온라인 큐브"],["19:40","서아","여름이와 화상영어"]],"화":[["14:00","서아","피아노"],["15:00","서아","수담수학"],["16:20","건우","피아노"],["17:20","건우","영어공부방"],["18:50","건우","수영"]],"수":[["16:20","서아","피아노"],["16:20","건우","피아노"],["18:50","건우","수영"]],"목":[["15:00","서아","수담수학"],["16:50","건우","영어공부방"],["17:00","서아","피아노"],["18:50","건우","수영"],["20:00","서아","온라인 체스"]],"금":[["14:40","서아","방과후 레고"],["16:20","서아","피아노"],["16:20","건우","피아노"],["18:50","건우","수영"]],"토":[["09:00","서아","미술"],["09:00","건우","온라인 바둑"],["10:50","서아","영어도서관"],["20:00","건우","체스"]]}};
+const KID_MEAL_SM = {"20261201":{"d":[["기장밥",""],["바쿠테(돼지갈비탕)","5.6.10.16.18"],["청경채찜","5.6.13.18"],["시리얼새우","1.5.6.9.13"],["깍두기","9"],["꿀자몽블랙티","13"]],"k":"532.7"},"20261202":{"d":[["찹쌀밥(적은밥).",""],["칼국수","5.6.18"],["고사리들깨볶음-자율","5.6"],["육전","1.2.5.6.10.16.18"],["배추겉절이","9"],["딸기",""]],"k":"581.5"},"20261203":{"d":[["후리가케밥","5.6.13"],["꼬치어묵국","1.5.6.13.16.18"],["찐순대","5.6.10.13.16"],["후루룩떡볶이","1.2.5.6.12.13.16"],["깍두기","9"],["야쿠르트","2"]],"k":"580.9"},"20261204":{"d":[["현미밥",""],["들깨수제비국*","1.5.6"],["도토리묵/양념장","5.6.13"],["구운야채-자율","2.5.6.10.12.15.16"],["닭다리살오븐구이","2.5.6.12.13.15.16.18"],["배추김치","9"],["핫초코","2"]],"k":"513.9"},"20261207":{"d":[["콩나물밥/양념장","5.6.16"],["닭봉구이","5.6.13.15"],["꼬치없는떡꼬치","5.6.12.13.16"],["섞박지","9"],["샤인머스캣",""],["순두부백탕","5.6.9.13.17.18"]],"k":"660.7"},"20261208":{"d":[["혼합잡곡밥","5"],["건새우아욱국","5.6.9"],["오리주물럭","5.6.13"],["애호박볶음.","5.6.9"],["배추김치","9"],["버터떡","1.2.5.6"]],"k":"627.8"},"20261209":{"d":[["미니찹쌀밥",""],["스파게티","1.2.5.6.10.12.13.15.16.18"],["크림스프","2.5.6.13.15.16"],["양상추샐러드-자율","2.5.6.12.13"],["꼬마돈까스","1.2.5.6.10.12.16.18"],["깍두기","9"],["흰우유","2"]],"k":"674.2"},"20261210":{"d":[["차수수밥",""],["쇠고기무국","5.6.16"],["오이부추무침","5.6.13"],["치킨까스","1.2.5.6.13.15.16"],["볶음김치","9"],["방울토마토","12"]],"k":"510.0"},"20261211":{"d":[["발아현미밥",""],["쇠고기미역국","5.6.8.9.16.18"],["돈육간장불고기","5.6.10.13"],["순살삼치구이","2.5.6.12.13.16.18"],["배추김치","9"],["귤",""]],"k":"536.1"},"20261214":{"d":[["옥수수밥",""],["느타리참나물초무침","5.6.13"],["로제떡볶이","1.2.5.6.10.12.13.15.16.18"],["총각김치","9"],["요플레","2"],["꽃게탕","5.6.8.17"]],"k":"589.2"},"20261215":{"d":[["고구마밥",""],["시금치무침","5.6.8"],["더블치즈스테이크","1.2.5.6.10.12.13.15.16.18"],["석박지","9"],["아이스슈'","1.2.5.6"],["해물짬뽕국","5.6.9.10.13.17.18"]],"k":"615.8"},"20261216":{"d":[["카레라이스","2.5.6.10.12.13.18"],["숭늉-자율",""],["실곤약야채무침","5.6.13"],["배추김치","9"],["회오리감자","1.2.5.6.13"],["오렌지",""]],"k":"614.9"},"20261217":{"d":[["병아리콩밥","5"],["상추쌈-자율",""],["메밀막국수","3.5.6.13"],["목살삼겹살구이*쌈장","5.6.10.13"],["배추겉절이","9"],["파인애플",""],["된장찌개","5.6"]],"k":"563.0"},"20261218":{"d":[["소고기야채죽","5.6.16"],["미니칙필레버거","1.2.5.6.10.12.13.16"],["메추리알새송이조림","1.5.6.13.18"],["감귤주스","13"],["나박김치","9"]],"k":"695.8"},"20261221":{"d":[["차조밥",""],["황태채무국","5.6.8"],["닭보쌈","5.6.13.15"],["진미채초무침","5.6.13.17"],["배추김치","9"],["딸기",""],["무쌈(자율)",""]],"k":"412.5"},"20261222":{"d":[["혼합잡곡밥","5"],["콩가루배추국","5.6.18"],["달걀찜","1.9.12"],["돈육고추장불고기","5.6.10.13"],["섞박지","9"],["키위",""]],"k":"500.3"},"20261223":{"d":[["차슈덮밥","5.6.10.13.16.18"],["미소된장국","5.6"],["숙주나물무침-자율","5.6.8.9.18"],["조각피자","1.2.5.6.10.12.13.15.16"],["깍두기","9"],["엔요","2"]],"k":"624.4"},"20261224":{"d":[["찰흑미밥",""],["우거지갈비탕.","5.6.10.13.15.16.18"],["쫀득이복만두찜","5.6.9.10.15.16.18"],["열무비빔면","5.6.9"],["백김치","9"],["조각케이크","1.2.5.6"]],"k":"613.8"},"20261228":{"d":[["현미밥",""],["김계란조랭이떡국","1.5.6"],["등갈비김치찜","5.6.9.10.13"],["감자채볶음","5.6"],["깍두기","9"],["요구르트","2"]],"k":"453.9"},"20261229":{"d":[["추가밥",""],["자장면","1.2.5.6.10.13.15.16"],["칠리깐쇼새우","1.2.5.6.9.10.12.13.15.16"],["단무지무침","5.6"],["배추김치","9"],["구슬아이스크림*","1.2.5"]],"k":"610.7"}};
+const KID_MEAL_KG = {"20261201":["차조밥","미니붕어빵","삼색나물","돈목살간장양념구이","총각김치","콩비지찌개"],"20261202":["10곡잡곡밥","된장찌개","다진쇠고기메추리알장조림","시금치들깨무침","모둠떡볶음","백김치","골드파인애플"],"20261203":["찰기장밥","홍합살미역국","도토리묵야채무침","소불고기","깍두기","군고구마","요구르트"],"20261204":["버섯카로틴밥","쇠고기무콩나물국","찜닭","브로콜리두부무침","배추김치","달래양념간장","황금향","구운곱창김"],"20261207":["찰옥수수밥","순살감자탕","청포묵김가루무침","부추계란볶음","파인애플소스 연어스테이크","석박지","단감"],"20261208":["차수수밥","쇠고기감자국","콩나물무침","마파두부","마늘간장소스닭봉구이","백김치","골드키위"],"20261209":["귀리밥","부추양념장","건새우아욱된장국","연두부","돼지고기보쌈","참나물사과무침","보쌈김치","두부쌈장","딸기"],"20261210":["자장밥","바지락살시금치된장국","얇은피 고기만두찜","과일샐러드","달걀후라이","깍두기","딸기요구르트"],"20261211":["강황쌀밥","차돌박이쌀국수","등갈비양념조림","시금치무침","배추김치","블루베리유기농그릭요거트"],"20261214":["아미노황금쌀밥","쇠고기된장국","순살코다리간장조림","근대무침","잡채","총각김치","한라봉"],"20261215":["홍국밥","가마보꼬어묵국","미나리무침","궁중떡볶음","가자미살카레구이","배추김치","샤인머스캣"],"20261216":["찰보리밥","들깨시래기된장국","애느타리버섯청경채무침","고구마돈육강정","깍두기","딸기생크림와플"],"20261217":["칼슘강화밥","별미콩나물무침","미역줄기볶음","미니떡갈비","석박지","귤","설렁탕"],"20261218":["칼슘강화밥","쇠고기미역국","오징어브로컬리숙회","얼갈이무침","돼지고기목살스테이크","백김치","요구르트"],"20261221":["차수수밥","차돌박이순두부찌개","호두참나물무침","고구마닭안심살양념볶음","배추김치","레몬버터 곰마들렌"],"20261222":["완두콩밥","두부새우젓국","비엔나소세지케찹볶음","애호박전","가지부각","백김치","사과"],"20261223":["찰보리밥","쇠고기뭇국","온두부*볶음김치","삼치살데리야끼구이","김자반","미니초콜릿"],"20261224":["찹쌀밥","미트스파게티","머쉬룸스프","과일샐러드","트리플치즈크러스트피자","깍두기","노티드소다팡팡초코케이크"]};
+const KID_KG_EVENTS = [["12.02","재난안전교육(대설·한파)"],["12.03","1학년 원내체험학습 · 오로라 우주체험"],["12.07~11","교육공동체 상호존중 주간"],["12.14~18","2학기 개별화교육 평가"],["12.16","원내공연 · 음악 클래식"],["12.23","수료식"],["12.24","졸업식"],["12.28~31","방과후 과정 겨울방학(긴급돌봄)"]];
+
+const PV_SUBS = [["sched", "시간표"], ["meal", "식단"], ["week", "주간"], ["record", "기록"], ["wish", "위시"]];
 
 const pvViewEl = document.getElementById("privateView");
 const pvLockCardEl = document.getElementById("pvLockCard");
@@ -5548,7 +5741,7 @@ const setMeOn = setMeApply();
 let pvKey = null;
 let pvUnlocked = false;
 let pvBusy = false;
-let pvSub = "journal";
+let pvSub = "sched";
 let pvPill = "전체";
 let pvJDate = "";
 let pvWishImg = ""; /* +사진으로 고른 사진(dataURL) — 추가 전까지 임시 보관 */
@@ -5810,10 +6003,11 @@ function pvRenderHead() {
 }
 function pvRenderPanel() {
   if (!pvPanelEl) return;
-  if (pvSub === "todo") pvRenderTodo();
-  else if (pvSub === "memo") pvRenderMemo();
-  else if (pvSub === "budget") pvRenderWish();
-  else pvRenderJournal();
+  if (pvSub === "meal") pvRenderMeal();
+  else if (pvSub === "week") pvRenderWeek();
+  else if (pvSub === "record") pvRenderRecord();
+  else if (pvSub === "wish") pvRenderWish();
+  else pvRenderSched();
 }
 
 function pvRenderJournal() {
@@ -5914,6 +6108,340 @@ function pvRenderWish() {
   pvPanelEl.innerHTML = h;
 }
 
+/* ===== v3.0 — 부장 탭: 아이들 시간표 · 식단 · 주간 + 기록 통합 ===== */
+const KID_DAYS = ["월", "화", "수", "목", "금", "토"];
+let pvKidDay = "";
+let pvMealYmd = "";
+let pvRec = "all";
+let pvWeekCls = "1";
+
+const KID_MEAL_LS = "set.kidmeal.sm.";
+const kidMealCache = new Map();
+const kidMealInflight = new Map();
+const kidMealTried = new Set();
+
+function pvTodayYmd() { return msmSeoulToday(); }
+function pvMmdd(ymd) {
+  const s = String(ymd || "");
+  return /^\d{8}$/.test(s) ? Number(s.slice(4, 6)) + "." + s.slice(6, 8) : s;
+}
+function pvDowOf(ymd) {
+  const d = msmDate(String(ymd || ""));
+  return isNaN(d.getTime()) ? "" : MSM_DOW[d.getUTCDay()];
+}
+function pvIsWeekday(ymd) {
+  const w = msmDate(String(ymd || "")).getUTCDay();
+  return w !== 0 && w !== 6;
+}
+function pvMinute(t) {
+  const m = String(t || "").match(/^(\d{1,2}):(\d{2})$/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : NaN;
+}
+function pvClock(v) {
+  const n = ((Math.round(v) % 1440) + 1440) % 1440;
+  return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+}
+
+/* ---- 1. 시간표 (서아·건우 학원·활동) ---- */
+function pvSchedToday() {
+  const i = new Date().getDay();
+  return i === 0 ? "월" : KID_DAYS[i - 1];
+}
+function pvRenderSched() {
+  const day = KID_DAYS.indexOf(pvKidDay) >= 0 ? pvKidDay : pvSchedToday();
+  pvKidDay = day;
+  const list = (KID_SCHED.items[day] || []).slice().sort((a, b) => pvMinute(a[0]) - pvMinute(b[0]));
+  const seo = list.filter(x => x[1] === "서아").length;
+  const gun = list.length - seo;
+  const days = KID_DAYS.map(d =>
+    '<button type="button" class="pv-kday' + (d === day ? " on" : "") + '" data-pv-kday="' + d +
+    '" aria-pressed="' + (d === day ? "true" : "false") + '" aria-label="' + d + '요일 시간표">' + d + "</button>"
+  ).join("");
+  const rows = list.length ? list.map(it => {
+    const end = it[2] === "피아노" ? pvClock(pvMinute(it[0]) + KID_SCHED.piano) : "";
+    return '<li class="pv-tl">' +
+      '<span class="pv-tt">' + it[0] + "</span>" +
+      '<span class="pv-kb ' + (it[1] === "서아" ? "seoa" : "geounu") + '">' + it[1] + "</span>" +
+      '<span class="pv-tn">' + pvEsc(it[2]) + "</span>" +
+      (end ? '<span class="pv-te">~' + end + "</span>" : '<span class="pv-te"></span>') + "</li>";
+  }).join("") : '<li class="pv-empty">이날은 잡힌 일정이 없어요</li>';
+  pvPanelEl.innerHTML = '<div class="pv-stack">' +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>아이들 시간표</span><span class="n">월~토</span></div>' +
+      '<div class="pv-kdays" role="group" aria-label="요일 선택">' + days + "</div>" +
+      '<p class="pv-src">학원·방과후·온라인 수업을 시간순으로 모았어요 · 피아노는 시작하고 50분</p>' +
+    "</div>" +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>' + day + "요일</span><span class=\"n\">서아 " + seo + " · 건우 " + gun + "</span></div>" +
+      '<ul class="pv-tlist">' + rows + "</ul>" +
+    "</div>" +
+    '<p class="pv-src pv-src-foot">원본 · 구글 시트 「서아건우12월 스케줄 : 아이들」 (12.12 확인)</p>' +
+  "</div>";
+}
+
+/* ---- 2. 식단 (서아 송명초 · 건우 송도꿈유치원) ---- */
+function pvMealSM(ymd) {
+  if (KID_MEAL_SM[ymd]) return KID_MEAL_SM[ymd];
+  if (kidMealCache.has(ymd)) return kidMealCache.get(ymd);
+  let saved = null;
+  try { const raw = localStorage.getItem(KID_MEAL_LS + ymd); if (raw) saved = JSON.parse(raw); } catch (e) {}
+  if (saved) { kidMealCache.set(ymd, saved); return saved; }
+  return null;
+}
+function pvMealKG(ymd) {
+  const list = KID_MEAL_KG[ymd];
+  return list ? { d: list.map(n => [n, ""]), k: "" } : null;
+}
+function pvMealStep(ymd, step) {
+  let d = ymd;
+  for (let i = 0; i < 40; i++) {
+    d = msmShift(d, step);
+    if (pvIsWeekday(d)) return d;
+  }
+  return ymd;
+}
+function pvMealFocus() {
+  let d = pvTodayYmd();
+  for (let i = 0; i < 10; i++) {
+    if (pvIsWeekday(d)) return d;
+    d = msmShift(d, 1);
+  }
+  return d;
+}
+function pvMealFetch(ymd) {
+  if (KID_MEAL_SM[ymd] || kidMealCache.has(ymd) || kidMealTried.has(ymd)) return Promise.resolve(null);
+  if (kidMealInflight.has(ymd)) return kidMealInflight.get(ymd);
+  kidMealTried.add(ymd);
+  const url = "https://open.neis.go.kr/hub/mealServiceDietInfo?Type=json&pIndex=1&pSize=5" +
+    "&ATPT_OFCDC_SC_CODE=E10&SD_SCHUL_CODE=7341253&MLSV_YMD=" + ymd;
+  const p = fetch(url, { cache: "no-store" })
+    .then(r => r.json())
+    .then(j => {
+      const svc = j && j.mealServiceDietInfo;
+      let val = null;
+      if (Array.isArray(svc)) {
+        const withRow = svc.find(x => x && Array.isArray(x.row));
+        const r0 = withRow && withRow.row[0];
+        if (r0 && r0.DDISH_NM) {
+          val = { d: msmParseDishes(r0.DDISH_NM).map(x => [x.n, x.a]), k: msmKcal(r0.CAL_INFO) };
+        }
+      }
+      kidMealInflight.delete(ymd);
+      if (val) {
+        kidMealCache.set(ymd, val);
+        try { localStorage.setItem(KID_MEAL_LS + ymd, JSON.stringify(val)); } catch (e) {}
+      }
+      return val;
+    })
+    .catch(() => { kidMealInflight.delete(ymd); return null; });
+  kidMealInflight.set(ymd, p);
+  return p;
+}
+function pvMealCard(who, sub, data, miss) {
+  let body;
+  if (!data) body = '<div class="pv-empty">' + pvEsc(miss) + "</div>";
+  else body = '<ul class="pv-meal">' + data.d.map(x =>
+    "<li><span>" + pvEsc(x[0]) + "</span>" + (x[1] ? "<em>" + pvEsc(x[1]) + "</em>" : "") + "</li>"
+  ).join("") + "</ul>";
+  const kcal = data && data.k ? '<span class="pv-kcal">' + pvEsc(data.k) + " kcal</span>" : "";
+  return '<div class="pv-card"><div class="pv-h"><span>' + who +
+    ' <em class="pv-sub">' + pvEsc(sub) + "</em></span>" + kcal + "</div>" + body + "</div>";
+}
+function pvRenderMeal() {
+  if (!/^\d{8}$/.test(pvMealYmd)) pvMealYmd = pvMealFocus();
+  const ymd = pvMealYmd;
+  const today = pvTodayYmd();
+  const isToday = ymd === today;
+  const sm = pvMealSM(ymd);
+  const kg = pvMealKG(ymd);
+  if (!sm && !KID_MEAL_KG[ymd] && pvIsWeekday(ymd)) {
+    pvMealFetch(ymd).then(v => {
+      if (v && pvSub === "meal" && pvMealYmd === ymd) pvRenderMeal();
+    });
+  }
+  const bar = '<div class="pv-card"><div class="pv-mbar">' +
+    '<button type="button" class="pv-mnav" data-pv-mnav="-1" aria-label="이전 급식일">◀</button>' +
+    '<div class="pv-mdate">' + pvMmdd(ymd) + "(" + pvDowOf(ymd) + ")" + (isToday ? ' <span class="pv-mtag">오늘</span>' : "") + "</div>" +
+    (isToday ? "" : '<button type="button" class="pv-mtoday" data-pv-mnav="today">오늘</button>') +
+    '<button type="button" class="pv-mnav" data-pv-mnav="1" aria-label="다음 급식일">▶</button>' +
+  "</div></div>";
+  const smMiss = !pvIsWeekday(ymd) ? "주말이라 급식이 없어요" : "이날은 나이스에 등록된 급식이 없어요";
+  const kgMiss = "이날은 유치원 급식이 없어요";
+  pvPanelEl.innerHTML = '<div class="pv-stack">' + bar +
+    pvMealCard("서아", "인천송명초 4학년", sm, smMiss) +
+    pvMealCard("건우", "인천송도꿈유치원 3학년", kg, kgMiss) +
+    '<p class="pv-src pv-src-foot">서아는 나이스(NEIS) 실시간 조회 · 건우는 유치원 홈페이지에 올라온 12월 중식이에요</p>' +
+  "</div>";
+}
+
+/* ---- 3. 주간 (서아 송명초 4학년 · 건우 유치원 학사일정) ---- */
+function pvRenderWeek() {
+  const gd = SM_WEEK.grades["4"];
+  if (!gd) {
+    pvPanelEl.innerHTML = '<div class="pv-card"><div class="pv-empty">주간학습 자료를 찾지 못했어요</div></div>';
+    return;
+  }
+  const keys = Object.keys(gd.classes).sort((a, b) => Number(a) - Number(b));
+  const cls = keys.indexOf(pvWeekCls) >= 0 ? pvWeekCls : keys[0];
+  pvWeekCls = cls;
+  const pills = keys.map(c =>
+    '<button type="button" class="msw-pill' + (c === cls ? " active" : "") + '" data-pv-wcls="' + c +
+    '" aria-pressed="' + (c === cls ? "true" : "false") + '">' + c + "반</button>"
+  ).join("");
+  const rows = mswRowsOf(gd, cls).slice();
+  while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
+  let total = 0;
+  rows.forEach(r => { total += r.filter(Boolean).length; });
+  let table = '<table class="msw-table"><colgroup><col style="width:26px"><col><col><col><col><col></colgroup>' +
+    '<thead><tr><th class="p">교시</th>' + MSW_DAYS.map(d => "<th>" + d + "</th>").join("") + "</tr></thead><tbody>";
+  rows.forEach((r, i) => {
+    table += '<tr><th class="p">' + (i + 1) + "</th>" + r.map(mswCellHTML).join("") + "</tr>";
+  });
+  table += "</tbody></table>";
+  const ev = KID_KG_EVENTS.map(e =>
+    '<li><span class="pv-ed">' + pvEsc(e[0]) + "</span><span>" + pvEsc(e[1]) + "</span></li>"
+  ).join("");
+  pvPanelEl.innerHTML = '<div class="pv-stack">' +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>서아 주간학습</span><span class="n">' + pvEsc(SM_WEEK.week) + "</span></div>" +
+      '<p class="pv-src">인천송명초 4학년 · ' + pvEsc(SM_WEEK.range) + " · " + pvEsc(SM_WEEK.posted) + " 등록</p>" +
+      '<div class="msw-classes" role="group" aria-label="반 선택">' + pills + "</div>" +
+    "</div>" +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>4-' + cls + " 시간표</span><span class=\"n\">주 " + total + "시간</span></div>" +
+      table +
+      '<p class="pv-src">· 빈 칸은 수업이 없는 교시예요</p>' +
+    "</div>" +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>과목별 학습 내용</span><span class="n">4-' + cls + " 기준</span></div>" +
+      mswSubjectDetails(gd) +
+    "</div>" +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>이번 주 안내</span><span class="n">' + gd.notice.length + "건</span></div>" +
+      '<ul class="msw-notes">' + gd.notice.map(n => "<li>" + pvEsc(n) + "</li>").join("") + "</ul>" +
+    "</div>" +
+    '<div class="pv-card">' +
+      '<div class="pv-h"><span>건우 유치원</span><span class="n">12월 학사일정</span></div>' +
+      '<ul class="pv-events">' + ev + "</ul>" +
+      '<p class="pv-src">반별 주간계획표는 유치원 로그인 뒤에 볼 수 있어 학사일정만 담았어요</p>' +
+    "</div>" +
+  "</div>";
+}
+
+/* ---- 4. 기록 (일지 · 할일 · 메모 통합) ---- */
+function pvRecCounts() {
+  return { todo: pvData.todos.length, journal: pvData.journal.length, memo: String(pvData.memo || "").trim() ? 1 : 0 };
+}
+function pvRecMeta(x) {
+  if (x.kind === "todo") return "할일";
+  const d = pvFmtDay(x.it.date);
+  return "일지" + (d ? " · " + d : "") + (x.it.student ? " · " + pvEsc(x.it.student) : "");
+}
+function pvRecItemHTML(x) {
+  const it = x.it;
+  const isTodo = x.kind === "todo";
+  const done = isTodo && it.done;
+  return '<div class="pv-item">' +
+    (isTodo
+      ? '<button type="button" class="pv-check' + (done ? " on" : "") + '" data-pv-check="' + pvEsc(it.id) +
+        '" role="checkbox" aria-checked="' + (done ? "true" : "false") + '" aria-label="완료 표시">' + (done ? "✓" : "") + "</button>"
+      : "") +
+    '<div class="pv-tx' + (done ? " done" : "") + '"><span class="pv-meta">' + pvRecMeta(x) + "</span>" +
+      '<button type="button" class="pv-txbtn" data-pv-redit="' + x.kind + ":" + pvEsc(it.id) + '" aria-label="내용 고치기">' +
+      pvEsc(it.text) + "</button></div>" +
+    '<button type="button" class="pv-del" data-pv-del="' + x.kind + '" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button>' +
+  "</div>";
+}
+function pvRenderRecord() {
+  const c = pvRecCounts();
+  const chips = [["all", "전체"], ["todo", "할일"], ["journal", "일지"], ["memo", "메모"]].map(pair => {
+    const id = pair[0], label = pair[1];
+    const n = id === "all" ? (c.todo + c.journal + c.memo) : c[id];
+    return '<button type="button" class="pv-pill' + (pvRec === id ? " on" : "") + '" data-pv-rec="' + id +
+      '" aria-pressed="' + (pvRec === id ? "true" : "false") + '">' + label + (n ? " " + n : "") + "</button>";
+  }).join("");
+
+  let add = "";
+  if (pvRec === "memo") {
+    add = '<div class="pv-card">' +
+      '<div class="pv-h"><span>개인 메모</span><span class="n">자동 저장</span></div>' +
+      '<textarea class="pv-area" id="pvMemo" aria-label="메모" placeholder="자유롭게 적어 두세요">' + pvEsc(pvData.memo) + "</textarea>" +
+      '<div class="pv-memofoot"><span class="pv-state" id="pvMemoState">' + (pvData.memo ? "불러옴" : "비어 있음") + "</span>" +
+      '<button type="button" class="pv-btn" data-pv-save="memo">저장</button></div></div>';
+  } else if (pvRec === "journal") {
+    add = '<div class="pv-card">' +
+      '<div class="pv-h"><span>일지 쓰기</span><span class="n">' + pvEsc(pvPill) + "</span></div>" +
+      '<div class="pv-pills">' + ["전체"].concat(PV_STUDENTS, ["기타"]).map(s =>
+        '<button type="button" class="pv-pill' + (pvPill === s ? " on" : "") + '" data-pv-pill="' + pvEsc(s) + '">' + pvEsc(s) + "</button>"
+      ).join("") + "</div>" +
+      '<div class="pv-row">' +
+        '<input class="pv-in pv-date" id="pvJDate" type="date" value="' + pvEsc(pvJDate || pvToday()) + '" aria-label="날짜">' +
+        '<input class="pv-in" id="pvJText" type="text" maxlength="200" enterkeyhint="done" placeholder="한 줄로 적기" aria-label="일지 내용">' +
+        '<button type="button" class="pv-add" data-pv-add="journal">추가</button></div></div>';
+  } else {
+    const left = pvData.todos.filter(t => !t.done).length;
+    add = '<div class="pv-card">' +
+      '<div class="pv-h"><span>할일 추가</span><span class="n">' + (left ? left + "개 남음" : "0개 남음") + "</span></div>" +
+      '<div class="pv-row"><input class="pv-in" id="pvTodoText" type="text" maxlength="120" enterkeyhint="done" placeholder="할일을 적고 추가" aria-label="할일 내용">' +
+      '<button type="button" class="pv-add" data-pv-add="todo">추가</button></div></div>';
+  }
+
+  const items = [];
+  if (pvRec === "all" || pvRec === "todo") pvData.todos.forEach(t => items.push({ kind: "todo", it: t }));
+  if (pvRec === "all" || pvRec === "journal") pvData.journal.forEach(j => items.push({ kind: "journal", it: j }));
+  items.sort((a, b) => (Number(b.it.ts) || 0) - (Number(a.it.ts) || 0));
+
+  let memoCard = "";
+  if (pvRec === "all" && c.memo) {
+    const s = String(pvData.memo || "").replace(/\s+/g, " ").trim();
+    memoCard = '<div class="pv-card"><div class="pv-h"><span>메모</span><span class="n">자동 저장</span></div>' +
+      '<button type="button" class="pv-memojump" data-pv-rec="memo">' + pvEsc(s.slice(0, 140)) + (s.length > 140 ? "…" : "") + "</button></div>";
+  }
+  const listCard = '<div class="pv-card">' +
+    '<div class="pv-h"><span>' + (pvRec === "all" ? "모아 보기" : pvRec === "todo" ? "할일" : "일지") + "</span>" +
+    '<span class="n">' + items.length + "건</span></div>" +
+    (items.length
+      ? '<div class="pv-list">' + items.map(pvRecItemHTML).join("") + "</div>"
+      : '<div class="pv-empty">' + (pvRec === "todo" ? "아직 등록한 할일이 없어요" : pvRec === "journal" ? "아직 적어 둔 일지가 없어요" : "아직 적어 둔 기록이 없어요") + "</div>") +
+    "</div>";
+
+  pvPanelEl.innerHTML = '<div class="pv-stack">' +
+    '<div class="pv-card"><div class="pv-h"><span>기록</span><span class="n">일지 · 할일 · 메모</span></div>' +
+      '<div class="pv-pills">' + chips + "</div></div>" +
+    add + memoCard + (pvRec === "memo" ? "" : listCard) +
+  "</div>";
+}
+function pvRecEdit(spec) {
+  const cut = String(spec || "").indexOf(":");
+  if (cut < 0) return;
+  const kind = spec.slice(0, cut), id = spec.slice(cut + 1);
+  const arr = kind === "todo" ? pvData.todos : pvData.journal;
+  const it = arr.find(x => x.id === id);
+  const btn = pvPanelEl.querySelector('[data-pv-redit="' + spec + '"]');
+  if (!it || !btn) return;
+  const inp = document.createElement("input");
+  inp.className = "pv-in pv-editin";
+  inp.type = "text";
+  inp.maxLength = kind === "todo" ? 120 : 200;
+  inp.value = it.text;
+  inp.setAttribute("aria-label", "내용 고치기");
+  btn.replaceWith(inp);
+  try { inp.focus(); inp.select(); } catch (e) {}
+  let settled = false;
+  const commit = keep => {
+    if (settled) return;
+    settled = true;
+    const v = String(inp.value || "").trim();
+    if (keep && v && v !== it.text) { it.text = v; pvQueueSave(200); }
+    pvRenderRecord();
+  };
+  inp.addEventListener("blur", () => commit(true));
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); commit(true); }
+    else if (e.key === "Escape") { e.preventDefault(); commit(false); }
+  });
+}
+
 /* ---- 입력 처리 ---- */
 function pvAddJournal() {
   const t = pvPanelEl.querySelector("#pvJText");
@@ -5924,7 +6452,7 @@ function pvAddJournal() {
   pvJDate = date;
   pvData.journal.push({ id: pvUid(), student: pvPill, date, text, ts: Date.now() });
   pvQueueSave();
-  pvRenderJournal();
+  pvRenderRecord();
   const nt = pvPanelEl.querySelector("#pvJText");
   if (nt) { nt.value = ""; nt.focus(); }
 }
@@ -5934,7 +6462,7 @@ function pvAddTodo() {
   if (!text) { if (t) t.focus(); return; }
   pvData.todos.push({ id: pvUid(), text, done: false, ts: Date.now() });
   pvQueueSave();
-  pvRenderTodo();
+  pvRenderRecord();
   const nt = pvPanelEl.querySelector("#pvTodoText");
   if (nt) { nt.value = ""; nt.focus(); }
 }
@@ -6094,7 +6622,7 @@ function pvToggleTodo(id) {
   if (!it) return;
   it.done = !it.done;
   pvQueueSave(120);
-  pvRenderTodo();
+  pvRenderRecord();
 }
 function pvDelete(kind, id) {
   if (kind === "journal") pvData.journal = pvData.journal.filter(x => x.id !== id);
@@ -6135,6 +6663,21 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
 });
 if (pvPanelEl) {
   pvPanelEl.addEventListener("click", e => {
+    const kday = e.target.closest("[data-pv-kday]");
+    if (kday) { pvKidDay = kday.getAttribute("data-pv-kday"); pvRenderSched(); return; }
+    const mnav = e.target.closest("[data-pv-mnav]");
+    if (mnav) {
+      const v = mnav.getAttribute("data-pv-mnav");
+      pvMealYmd = v === "today" ? pvMealFocus() : pvMealStep(pvMealYmd, v === "1" ? 1 : -1);
+      pvRenderMeal();
+      return;
+    }
+    const wcls = e.target.closest("[data-pv-wcls]");
+    if (wcls) { pvWeekCls = wcls.getAttribute("data-pv-wcls"); pvRenderWeek(); return; }
+    const rec = e.target.closest("[data-pv-rec]");
+    if (rec) { pvRec = rec.getAttribute("data-pv-rec"); pvRenderRecord(); return; }
+    const redit = e.target.closest("[data-pv-redit]");
+    if (redit) { pvRecEdit(redit.getAttribute("data-pv-redit")); return; }
     const del = e.target.closest("[data-pv-del]");
     if (del) { pvDelete(del.getAttribute("data-pv-del"), del.getAttribute("data-id")); return; }
     const chk = e.target.closest("[data-pv-check]");
@@ -6155,7 +6698,7 @@ if (pvPanelEl) {
     const pill = e.target.closest("[data-pv-pill]");
     if (pill) {
       pvPill = pill.getAttribute("data-pv-pill");
-      pvRenderJournal();
+      pvRenderRecord();
       const t = pvPanelEl.querySelector("#pvJText");
       if (t) t.focus();
       return;
