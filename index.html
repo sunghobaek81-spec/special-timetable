@@ -3601,6 +3601,328 @@
   .vpp-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 10px; }
   .vpp-fit { transform-origin: top left; width: 794px; }
   #vocabPreviewDoc { width: 210mm; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .14); }
+  /* ===== v4.4 — 부장 → 식단 카드 하단 '글씨쓰기' 버튼 ===== */
+  .pv-mfoot { padding: 0 9px 11px; }
+  .pv-mwrite {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 38px;
+    padding: 5px 8px;
+    border: 1.5px solid #e76f51;
+    border-radius: 11px;
+    background: #fff6f1;
+    color: #c0553a;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    cursor: pointer;
+  }
+  .pv-mcard.kg .pv-mwrite { border-color: #2a7b56; background: #f1f8f3; color: #226144; }
+  .pv-mwrite:active { transform: translateY(1px); }
+  .pv-mlead { text-align: center; margin: 0; }
+
+  /* ===== v4.4 — 한입글씨(글씨쓰기) 판 =====
+     원본 '한입글씨' 앱의 모양·기능을 SET 안으로 옮겼다. 모든 클래스는 hanip- 로 시작하고,
+     저장은 'hanip:set:*' 키, 인쇄는 숨은 iframe(#hanipSheet)만 써서 단어 인쇄(#vocabPrint)와 섞이지 않는다. */
+  .hanip-wrap {
+    --p-ink: #1d292d; --p-red: #d23a22; --p-orange: #db7a08; --p-green: #2b8050; --p-purple: #74459f;
+    --hg-grid: #c3ced1; --hg-rule: #e3a79c; --hg-guide: #d3dadc; --hg-num: #c8371f; --hg-numtext: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    color: #18201c;
+  }
+  .hanip-top { display: flex; align-items: center; gap: 6px; }
+  .hanip-back {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hanip-tt {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hanip-tt span { color: var(--muted); font-weight: 700; }
+  .hanip-mode {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .hanip-mode.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .hanip-tray { background: #e9edeb; border-radius: 16px; padding: 9px; }
+  .hanip-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  .hanip-chips::-webkit-scrollbar { display: none; }
+  .hanip-chip {
+    flex: 0 0 auto;
+    max-width: 150px;
+    min-width: 82px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: #fff;
+    border: 1.5px solid #d6ded9;
+    border-radius: 11px;
+    padding: 7px 10px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .hanip-chip b { font-size: 13px; font-weight: 800; letter-spacing: -0.4px; color: #18201c; overflow-wrap: anywhere; }
+  .hanip-chip small { font-size: 10.5px; font-weight: 600; color: #6b7a72; font-variant-numeric: tabular-nums; }
+  .hanip-chip.on { border-color: #c8371f; box-shadow: inset 0 0 0 1px #c8371f; }
+  .hanip-addw { display: flex; gap: 6px; margin-top: 8px; }
+  .hanip-addw input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid #d6ded9;
+    border-radius: 10px;
+    background: #fff;
+    color: #18201c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .hanip-addw button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 10px;
+    background: #1f4d3a;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hanip-trayfoot { display: flex; gap: 5px; margin-top: 8px; }
+  .hanip-trayfoot button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 7px 2px;
+    border: 1px solid #d6ded9;
+    border-radius: 9px;
+    background: #fff;
+    color: #26332c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .hanip-desk { background: #fff; border: 1px solid #dde3df; border-radius: 16px; padding: 12px; }
+  .hanip-dhead { display: flex; align-items: center; gap: 5px; }
+  .hanip-dhead h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+    color: #18201c;
+    overflow-wrap: anywhere;
+  }
+  .hanip-dhead button {
+    flex: 0 0 auto;
+    padding: 7px 9px;
+    border: 1px solid #dde3df;
+    border-radius: 9px;
+    background: #fff;
+    color: #26332c;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hanip-dhead button:disabled { opacity: .42; cursor: default; }
+  .hanip-al { margin: 6px 0 0; font-size: 11px; font-weight: 600; line-height: 1.4; color: #8a5a00; }
+  .hanip-opts { display: flex; gap: 5px; margin-top: 9px; }
+  .hanip-seg { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: #eef2ef; }
+  .hanip-opts .hanip-seg { flex: 1 1 0; min-width: 0; }
+  .hanip-seg button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 4px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #3d4a44;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hanip-seg button[aria-pressed="true"] {
+    background: #fff;
+    color: #18201c;
+    font-weight: 900;
+    box-shadow: 0 1px 2px rgba(24, 40, 32, .14);
+  }
+  .hanip-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .hanip-cells svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1.5px solid #c3ced1;
+    border-radius: 11px;
+    background: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: crosshair;
+  }
+  .hanip-pager { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 10px; }
+  .hanip-pager button {
+    padding: 7px 12px;
+    border: 1px solid #dde3df;
+    border-radius: 9px;
+    background: #fff;
+    color: #26332c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+  .hanip-pager button:disabled { opacity: .4; cursor: default; }
+  .hanip-pager span { font-size: 11.5px; font-weight: 700; color: #6b7a72; font-variant-numeric: tabular-nums; }
+  .hanip-tools { position: sticky; bottom: 4px; margin-top: 11px; padding: 8px 0 2px; background: #fff; border-top: 1px solid #eef2ef; }
+  .hanip-trow { display: flex; align-items: center; gap: 6px; }
+  .hanip-pens { flex: 0 0 auto; }
+  .hanip-wids { flex: 0 0 auto; margin-left: auto; }
+  .hanip-pens button { padding: 4px; min-width: 27px; }
+  .hanip-pens i { display: block; width: 16px; height: 16px; margin: 0 auto; border-radius: 50%; background: var(--c); }
+  .hanip-wids button { padding: 4px 5px; min-width: 23px; }
+  .hanip-wids i { display: block; width: 14px; margin: 0 auto; border-radius: 6px; background: #26332c; }
+  .hanip-tacts { display: flex; gap: 5px; margin-top: 7px; }
+  .hanip-tacts button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 4px;
+    border: 1px solid #dde3df;
+    border-radius: 10px;
+    background: #fff;
+    color: #26332c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+  }
+  .hanip-tacts button[aria-pressed="true"] { background: #c8371f; border-color: #c8371f; color: #fff; }
+  .hanip-tacts button:disabled { opacity: .42; cursor: default; }
+  .hanip-note { margin: 0; text-align: center; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .hanip-empty {
+    background: #fff;
+    border: 1px solid #dde3df;
+    border-radius: 16px;
+    padding: 26px 14px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: #6b7a72;
+  }
+  .hanip-anim path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hanipDraw .55s ease-out forwards; }
+  .hanip-anim > g { opacity: 0; animation: hanipPop .15s forwards; }
+  @keyframes hanipDraw { to { stroke-dashoffset: 0; } }
+  @keyframes hanipPop { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hanip-anim path, .hanip-anim > g { animation: none; stroke-dashoffset: 0; opacity: 1; }
+  }
+  .hanip-dlg {
+    border: 0;
+    border-radius: 16px;
+    background: #fff;
+    color: #18201c;
+    padding: 16px;
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100dvh - 40px);
+    overflow: auto;
+  }
+  .hanip-dlg::backdrop { background: rgba(10, 18, 20, .5); }
+  .hanip-dlghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .hanip-dlghead h3 { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.5px; }
+  .hanip-dlghead button {
+    padding: 6px 12px;
+    border: 1px solid #dde3df;
+    border-radius: 999px;
+    background: #fff;
+    color: #18201c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hanip-erow { display: flex; gap: 5px; margin-bottom: 6px; }
+  .hanip-erow input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #dde3df;
+    border-radius: 9px;
+    background: #fff;
+    color: #18201c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .hanip-erow button {
+    flex: 0 0 auto;
+    padding: 0 10px;
+    min-height: 38px;
+    border: 1px solid #dde3df;
+    border-radius: 9px;
+    background: #fff;
+    color: #18201c;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hanip-erow button:disabled { opacity: .4; cursor: default; }
+  .hanip-dlghint { margin: 8px 0 0; font-size: 11px; font-weight: 600; line-height: 1.5; color: #6b7a72; }
+
   @media print {
     @page { size: A4; margin: 0; }
     html, body { background: #fff !important; }
@@ -3619,7 +3941,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v4.3</span>
+    <span class="version-tag">v4.4</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -6855,6 +7177,7 @@ async function pvUnlock(ev) {
 
 async function pvLockNow() {
   vocabStop();
+  hanipClose(); /* v4.4 — 잠그면 글씨쓰기 판도 함께 닫는다 */
   if (pvUnlocked && pvKey) {
     const area = pvPanelEl ? pvPanelEl.querySelector("#pvMemo") : null;
     if (area) pvData.memo = area.value;
@@ -6890,6 +7213,7 @@ function pvEnter() {
 /* ---- 화면 그리기 ---- */
 function pvRenderHead() {
   if (!pvTabsEl) return;
+  pvTabsEl.hidden = !!hanipState.open; /* v4.4 — 글씨쓰기 판에서는 탭 줄을 접는다 */
   pvTabsEl.innerHTML = PV_SUBS.map(([id, label]) =>
     '<button type="button" role="tab" class="pv-tab' + (pvSub === id ? " on" : "") +
     '" data-pv-tab="' + id + '" aria-selected="' + (pvSub === id ? "true" : "false") + '">' + label + "</button>"
@@ -6900,6 +7224,9 @@ function pvRenderPanel() {
   if (pvSub !== "vocab") vocabStop(); /* 다른 탭으로 가면 읽기를 멈춘다 */
   const pb = document.getElementById("pvPrintBtn");
   if (pb) pb.hidden = pvSub !== "vocab";
+  /* v4.4 — 글씨쓰기 판: 다른 탭으로 가면 접고, 식단 탭이면 판을 그린다 */
+  if (hanipState.open && pvSub !== "meal") hanipClose();
+  if (pvSub === "meal" && hanipState.open) { hanipRenderAll(); return; }
   if (pvSub === "meal") pvRenderMeal();
   else if (pvSub === "week") pvRenderWeek();
   else if (pvSub === "record") pvRenderRecord();
@@ -7175,11 +7502,14 @@ function pvMealCard(o) {
       ).join("") + "</ul>"
     : '<div class="pv-mempty">' + pvEsc(o.miss) + "</div>";
   const note = o.note ? '<span class="pv-mnote">' + pvEsc(o.note) + "</span>" : "";
+  /* v4.4 — 카드 하단 '글씨쓰기': 그 아이·그 날 식단으로 한입글씨 판을 연다(부장 → 식단 안에서만). */
+  const writeBtn = '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
+    (o.kg ? "건우" : "서아") + '">글씨쓰기</button></div>';
   return '<div class="pv-mcard' + (o.kg ? " kg" : "") + '">' +
     '<div class="pv-mhead">' +
       '<div class="pv-mtop"><span class="pv-mbadge">' + pvEsc(o.who) + "</span>" + note + "</div>" +
       '<div class="pv-mwhere">' + pvEsc(o.where) + "</div>" +
-    "</div>" + body + "</div>";
+    "</div>" + body + writeBtn + "</div>";
 }
 /* 그날이 속한 주의 월요일 */
 function pvMealWeekMon(ymd) {
@@ -7225,6 +7555,7 @@ function pvRenderMeal() {
       pvMealCard({ who: "건우", where: "인천송도꿈유치원", data: kg, miss: kgMiss, note: "중식", kg: true }) +
     "</div>" +
     '<p class="pv-src pv-src-foot">서아(나이스 실시간) · 건우(유치원 홈페이지 12월 중식)</p>' +
+    '<p class="pv-src pv-src-foot pv-mlead">카드 아래 글씨쓰기를 누르면 그 아이 식단으로 바로 열려요</p>' +
   "</div>";
 }
 
@@ -8587,6 +8918,624 @@ async function pvSaveMemo(manual) {
   if (manual) showToast("메모를 저장했어요");
 }
 
+/* ===== v4.4 — 한입글씨(글씨쓰기) =====
+   부장 → 식단 카드의 '글씨쓰기' 버튼으로 여는 한글 쓰기 판.
+   원본: attachments/2026-12-16 '한입글씨' 앱(한글 11,172자 획순 SVG, 획순 번호·애니메이션, 흐린글자/획순/안내없음,
+   십자/줄/빈칸, 5색 펜·굵기·지우개·되돌리기·모두 지우기, 가로 메뉴 트레이, 자유 낱말, 목록 고치기,
+   빈 학습지·내 글씨 인쇄, 기기 저장). SET에서는 hanip- 클래스와 'hanip:set:*' 저장 키만 쓰고,
+   인쇄는 숨은 iframe(#hanipSheet)으로 해서 단어 인쇄(#vocabPrint)와 섞이지 않게 했다. */
+const HANIP_CFG_KEY = "hanip:set:cfg";
+const HANIP_WORDS_KEY = "hanip:set:words";
+const HANIP_PAGE_KEY = (who, ymd) => "hanip:set:page:" + (who === "건우" ? "kg" : "sm") + ":" + ymd;
+const HANIP_PENS = [["ink", "연필"], ["red", "빨강"], ["orange", "주황"], ["green", "초록"], ["purple", "보라"]];
+const HANIP_WIDTHS = [[28, "가늘게", 4], [52, "보통", 8], [80, "굵게", 12], [120, "아주 굵게", 17]];
+const HANIP_GUIDES = [["faint", "흐린 글자"], ["order", "획순"], ["none", "안내 없음"]];
+const HANIP_GRIDS = [["cross", "십자"], ["lines", "줄"], ["blank", "빈칸"]];
+const HANIP_ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
+
+const hanipStore = {
+  get(k, d) {
+    try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { showToast("저장 공간이 부족해 글씨를 저장하지 못했어요"); return false; }
+  }
+};
+const hanipCfg = Object.assign({ pen: "ink", width: 52, guide: "faint", grid: "cross" }, hanipStore.get(HANIP_CFG_KEY, {}));
+const hanipSaveCfg = () => hanipStore.set(HANIP_CFG_KEY, hanipCfg);
+const hanipWordsRaw = hanipStore.get(HANIP_WORDS_KEY, null);
+const hanipWords = hanipWordsRaw && Array.isArray(hanipWordsRaw.items) ? hanipWordsRaw : { items: [] };
+const hanipState = { open: false, mode: "meal", who: "서아", ymd: "", items: [], sel: 0, erasing: false, history: {} };
+const hanipChars = s => [...String(s == null ? "" : s)].filter(c => c.trim());
+const hanipUid = () => "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const hanipDish = (name, al) => ({ id: hanipUid(), name: String(name == null ? "" : name), al: Array.isArray(al) ? al : [], ink: {} });
+const hanipCurrentList = () => (hanipState.mode === "words" ? hanipWords.items : hanipState.items);
+
+/* ---------- 한글 획 (원본 그대로: 0~100 상자 안의 꺾은선) ---------- */
+const hanipLine = s => s.split(" ").map(p => p.split(",").map(Number));
+const hanipRing = (cx, cy, r) => Array.from({ length: 33 }, (_, i) => {
+  const a = Math.PI * 2 * i / 32;
+  return [cx - r * Math.sin(a), cy - r * Math.cos(a)];
+});
+const HANIP_CON = {
+  ㄱ: ["12,12 88,12 76,95"], ㄴ: ["14,8 14,88 92,88"], ㄷ: ["12,12 88,12", "12,12 12,88 90,88"],
+  ㄹ: ["12,10 86,10 86,49", "12,49 86,49", "12,49 12,90 91,90"],
+  ㅁ: ["14,12 14,88", "14,12 86,12 86,88", "14,88 86,88"],
+  ㅂ: ["15,6 15,90", "85,6 85,90", "15,46 85,46", "15,90 85,90"],
+  ㅅ: ["52,7 41,48 8,92", "45,40 64,68 93,92"],
+  ㅈ: ["12,13 86,13 58,54 9,93", "52,56 91,93"], ㅊ: ["50,0 50,15", "12,28 86,28 58,62 9,95", "52,64 91,95"],
+  ㅋ: ["12,12 88,12 76,95", "14,50 82,50"], ㅌ: ["12,10 88,10", "12,48 84,48", "12,10 12,90 90,90"],
+  ㅍ: ["8,12 92,12", "33,12 33,87", "67,12 67,87", "6,87 94,87"], ㅎ: ["50,0 50,13", "12,27 88,27"]
+};
+for (const k in HANIP_CON) HANIP_CON[k] = HANIP_CON[k].map(hanipLine);
+HANIP_CON.ㅇ = [hanipRing(50, 50, 42)];
+HANIP_CON.ㅎ.push(hanipRing(50, 69, 27));
+const hanipSide = (a, b) => [
+  ...HANIP_CON[a].map(s => s.map(([x, y]) => [x * .45, y])),
+  ...HANIP_CON[b].map(s => s.map(([x, y]) => [55 + x * .45, y]))
+];
+const HANIP_PAIRS = "ㄲㄱㄱ ㄸㄷㄷ ㅃㅂㅂ ㅆㅅㅅ ㅉㅈㅈ ㄳㄱㅅ ㄵㄴㅈ ㄶㄴㅎ ㄺㄹㄱ ㄻㄹㅁ ㄼㄹㅂ ㄽㄹㅅ ㄾㄹㅌ ㄿㄹㅍ ㅀㄹㅎ ㅄㅂㅅ";
+for (const [k, a, b] of HANIP_PAIRS.split(" ")) HANIP_CON[k] = hanipSide(a, b);
+const HANIP_VOW = { /* 세로 모음 */
+  ㅣ: ["50,0 50,100"], ㅏ: ["36,0 36,100", "36,46 96,46"], ㅑ: ["36,0 36,100", "36,33 96,33", "36,60 96,60"],
+  ㅓ: ["2,46 62,46", "62,0 62,100"], ㅕ: ["2,33 62,33", "2,60 62,60", "62,0 62,100"],
+  ㅐ: ["18,5 18,95", "18,47 82,47", "82,0 82,100"], ㅒ: ["18,5 18,95", "18,34 82,34", "18,60 82,60", "82,0 82,100"],
+  ㅔ: ["0,46 44,46", "44,5 44,95", "86,0 86,100"], ㅖ: ["0,33 44,33", "0,60 44,60", "44,5 44,95", "86,0 86,100"]
+};
+const HANIP_HOR = { /* 가로 모음 */
+  ㅡ: ["0,50 100,50"], ㅗ: ["50,0 50,62", "0,62 100,62"], ㅛ: ["33,0 33,62", "67,0 67,62", "0,62 100,62"],
+  ㅜ: ["0,30 100,30", "50,30 50,100"], ㅠ: ["0,30 100,30", "33,30 33,100", "67,30 67,100"]
+};
+for (const t of [HANIP_VOW, HANIP_HOR]) for (const k in t) t[k] = t[k].map(hanipLine);
+const HANIP_MIX = { ㅘ: "ㅗㅏ", ㅙ: "ㅗㅐ", ㅚ: "ㅗㅣ", ㅝ: "ㅜㅓ", ㅞ: "ㅜㅔ", ㅟ: "ㅜㅣ", ㅢ: "ㅡㅣ" };
+const HANIP_CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const HANIP_JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+const HANIP_JONG = " ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
+const hanipPut = (strokes, box) => strokes.map(s => s.map(([a, b]) => [
+  (box[0] + a * box[2] / 100) * 10,
+  (box[1] + b * box[3] / 100) * 10
+]));
+const hanipStrokeCache = new Map();
+function hanipStrokes(ch) {
+  if (hanipStrokeCache.has(ch)) return hanipStrokeCache.get(ch);
+  const n = ch.charCodeAt(0) - 0xAC00;
+  let out = null;
+  if (n < 0 || n > 11171) {
+    const j = HANIP_CON[ch] || HANIP_VOW[ch] || HANIP_HOR[ch];
+    out = j ? hanipPut(j, [20, 20, 60, 60]) : null;
+  } else {
+    const c = HANIP_CON[HANIP_CHO[n / 588 | 0]];
+    const v = HANIP_JUNG[(n % 588) / 28 | 0];
+    const f = n % 28 ? HANIP_CON[HANIP_JONG[n % 28]] : null;
+    if (HANIP_VOW[v]) {
+      out = f
+        ? [...hanipPut(c, [14, 11, 41, 37]), ...hanipPut(HANIP_VOW[v], [60, 7, 28, 50])]
+        : [...hanipPut(c, [12, 22, 44, 54]), ...hanipPut(HANIP_VOW[v], [60, 9, 30, 82])];
+    } else if (HANIP_HOR[v]) {
+      out = f
+        ? [...hanipPut(c, [28, 8, 44, 26]), ...hanipPut(HANIP_HOR[v], [9, 40, 82, 20])]
+        : [...hanipPut(c, [26, 13, 48, 37]), ...hanipPut(HANIP_HOR[v], [9, 56, 82, 32])];
+    } else {
+      const mix = HANIP_MIX[v];
+      out = mix
+        ? (f
+          ? [...hanipPut(c, [14, 8, 38, 24]), ...hanipPut(HANIP_HOR[mix[0]], [7, 38, 54, 20]), ...hanipPut(HANIP_VOW[mix[1]], [66, 6, 24, 53])]
+          : [...hanipPut(c, [13, 13, 42, 34]), ...hanipPut(HANIP_HOR[mix[0]], [7, 54, 56, 27]), ...hanipPut(HANIP_VOW[mix[1]], [66, 7, 26, 86])])
+        : [];
+    }
+    if (f && out.length) out = [...out, ...hanipPut(f, [23, 67, 54, 25])];
+  }
+  if (out) hanipStrokeCache.set(ch, out);
+  return out;
+}
+const hanipPath = pts => "M" + pts.map(p => p.map(v => Math.round(v)).join(" ")).join("L");
+/* 번호표는 획의 시작점에 두고, 다른 번호와 겹치면 획을 따라 밀어낸다. */
+function hanipLabelSpots(strokes) {
+  const used = [];
+  const gap = p => Math.min(9999, ...used.map(u => Math.hypot(p[0] - u[0], p[1] - u[1])));
+  return strokes.map(s => {
+    let best = s[0];
+    search: for (let i = 1; i < s.length; i++) {
+      for (let t = 0; t <= 1; t += .1) {
+        const p = [s[i - 1][0] + (s[i][0] - s[i - 1][0]) * t, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * t];
+        if (gap(p) > gap(best)) best = p;
+        if (gap(best) >= 112) break search;
+      }
+    }
+    used.push(best);
+    return best;
+  });
+}
+
+/* ---------- 칸 하나를 SVG로 (화면·인쇄가 함께 쓴다) ---------- */
+function hanipGuideSVG(ch, guide, anim) {
+  if (guide === "none") return "";
+  const s = guide === "order" && hanipStrokes(ch);
+  if (!s) {
+    return '<text x="500" y="520" font-size="760" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="var(--hg-guide)">' + pvEsc(ch) + "</text>";
+  }
+  const delay = i => (anim ? ' style="animation-delay:' + (i * 0.6).toFixed(1) + 's"' : "");
+  return '<g' + (anim ? ' class="hanip-anim"' : "") + ">" +
+    s.map((p, i) => '<path pathLength="1" d="' + hanipPath(p) + '" fill="none" stroke="var(--hg-guide)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"' + delay(i) + "/>").join("") +
+    hanipLabelSpots(s).map(([x, y], i) =>
+      "<g" + delay(i) + '><circle cx="' + (x | 0) + '" cy="' + (y | 0) + '" r="52" fill="var(--hg-num)"/>' +
+      '<text x="' + (x | 0) + '" y="' + ((y | 0) + 3) + '" font-size="76" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="var(--hg-numtext)">' + (i + 1) + "</text></g>").join("") +
+    "</g>";
+}
+function hanipGridSVG(grid) {
+  if (grid === "cross") return '<path d="M500 0V1000M0 500H1000" stroke="var(--hg-grid)" stroke-width="7" stroke-dasharray="26 22" fill="none"/>';
+  if (grid === "lines") return '<path d="M0 120H1000M0 880H1000" stroke="var(--hg-rule)" stroke-width="9"/><path d="M0 373H1000M0 627H1000" stroke="var(--hg-grid)" stroke-width="7" stroke-dasharray="26 22"/>';
+  return "";
+}
+const hanipInkSVG = strokes => (strokes || []).map(s => {
+  const p = s.p;
+  let d = "M" + p[0] + " " + p[1];
+  if (p.length === 2) d += "h1";
+  else for (let i = 2; i < p.length; i += 2) d += "L" + p[i] + " " + p[i + 1];
+  return '<path d="' + d + '" stroke="var(--p-' + s.c + ')" stroke-width="' + s.w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+}).join("");
+function hanipCellSVG(ch, d, i) {
+  return '<svg viewBox="0 0 1000 1000" role="img" aria-label="' + pvEsc(ch) + ' 쓰는 칸">' +
+    hanipGridSVG(hanipCfg.grid) +
+    "<g>" + hanipGuideSVG(ch, hanipCfg.guide, true) + "</g>" +
+    '<g class="hanip-ink">' + hanipInkSVG(d.ink && d.ink[i]) + "</g></svg>";
+}
+
+/* ---------- 식단 → 낱말 목록 ---------- */
+function hanipMenuItems(data) {
+  const list = (data && Array.isArray(data.d) ? data.d : []).map((x, i) => {
+    const nm = pvMealName(Array.isArray(x) ? x[0] : x);
+    return { n: nm, c: pvMealCat(nm), o: i, al: String((Array.isArray(x) ? x[1] : "") || "") };
+  }).filter(x => x.n);
+  list.sort((a, b) => ((PV_MEAL_ORDER[a.c] || 45) - (PV_MEAL_ORDER[b.c] || 45)) || (a.o - b.o));
+  return list;
+}
+function hanipMenuFor(who, ymd) {
+  let data = null;
+  if (who === "건우") data = KID_MEAL_KG[ymd] ? pvMealKG(ymd) : (kidMealCache.get(ymd) || null);
+  else data = pvMealSM(ymd);
+  return hanipMenuItems(data);
+}
+
+/* ---------- 저장 ---------- */
+function hanipSaveCurrent() {
+  if (hanipState.mode === "words") hanipStore.set(HANIP_WORDS_KEY, { items: hanipWords.items });
+  else if (hanipState.who && hanipState.ymd) hanipStore.set(HANIP_PAGE_KEY(hanipState.who, hanipState.ymd), { items: hanipState.items });
+}
+function hanipRemember(d) {
+  if (!d) return;
+  const h = hanipState.history[d.id] || (hanipState.history[d.id] = []);
+  h.push(JSON.stringify(d.ink || {}));
+  if (h.length > 40) h.shift();
+}
+function hanipChanged() { hanipSaveCurrent(); hanipUpdateChips(); hanipSyncActs(); }
+
+/* ---------- 열기 / 닫기 ---------- */
+function hanipOpen(who) {
+  if (pvSub !== "meal") return;
+  hanipState.open = true;
+  hanipState.mode = "meal";
+  hanipState.who = who === "건우" ? "건우" : "서아";
+  hanipState.ymd = pvMealYmd;
+  hanipState.sel = 0;
+  hanipState.history = {};
+  hanipState.erasing = false;
+  hanipState.items = [];
+  const key = HANIP_PAGE_KEY(hanipState.who, hanipState.ymd);
+  const saved = hanipStore.get(key, null);
+  const menu = hanipMenuFor(hanipState.who, hanipState.ymd);
+  if (saved && Array.isArray(saved.items) && saved.items.length) {
+    /* 그 날 그 아이로 이미 쓴 글씨가 있으면 그대로 이어 쓴다. */
+    hanipState.items = saved.items.map(x => ({
+      id: String((x && x.id) || hanipUid()),
+      name: String((x && x.name) || ""),
+      al: x && Array.isArray(x.al) ? x.al : [],
+      ink: x && x.ink && typeof x.ink === "object" ? x.ink : {}
+    })).filter(x => x.name);
+  }
+  if (!hanipState.items || !hanipState.items.length) {
+    hanipState.items = menu.map(m => hanipDish(m.n, m.al));
+    hanipStore.set(key, { items: hanipState.items });
+  }
+  hanipRenderAll();
+  if (!hanipState.items.length) hanipFetchMenu();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function hanipFetchMenu() {
+  if (hanipState.mode !== "meal" || hanipState.who !== "서아" || !hanipState.ymd) return;
+  const ymd = hanipState.ymd;
+  pvMealFetch(ymd).then(v => {
+    if (!v || !hanipState.open || hanipState.mode !== "meal" || hanipState.ymd !== ymd || hanipState.who !== "서아") return;
+    if (hanipState.items.length) return;
+    hanipState.items = hanipMenuFor("서아", ymd).map(m => hanipDish(m.n, m.al));
+    if (!hanipState.items.length) return;
+    hanipStore.set(HANIP_PAGE_KEY("서아", ymd), { items: hanipState.items });
+    hanipRenderAll();
+  }).catch(() => {});
+}
+function hanipClose() {
+  if (hanipState.open) {
+    hanipSaveCurrent();
+    hanipState.open = false;
+    hanipState.erasing = false;
+    hanipState.history = {};
+  }
+  const dlg = document.getElementById("hanipEditor");
+  if (dlg && dlg.open) dlg.close();
+  const sheet = document.getElementById("hanipSheet");
+  if (sheet) sheet.remove();
+  if (pvTabsEl) pvTabsEl.hidden = false;
+}
+
+/* ---------- 화면 ---------- */
+function hanipSeg(attr, opts, cur, body, extra) {
+  return '<div class="hanip-seg' + (extra ? " " + extra : "") + '">' + opts.map(o =>
+    '<button type="button" data-hanip-' + attr + '="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) +
+    '" aria-label="' + o[1] + '" title="' + o[1] + '">' + (body ? body(o) : o[1]) + "</button>").join("") + "</div>";
+}
+function hanipRenderAll() {
+  if (!hanipState.open || !pvPanelEl) return;
+  if (pvTabsEl) pvTabsEl.hidden = true;
+  const list = hanipCurrentList();
+  hanipState.sel = Math.max(0, Math.min(hanipState.sel, list.length - 1));
+  const d = list[hanipState.sel] || null;
+  const title = hanipState.mode === "words"
+    ? "자유 낱말"
+    : hanipState.who + " " + pvMmdd(hanipState.ymd) + "(" + pvDowOf(hanipState.ymd) + ")";
+  const chips = list.map((x, i) => {
+    const n = hanipChars(x.name).length;
+    const done = Object.values(x.ink || {}).filter(a => a && a.length).length;
+    return '<button type="button" class="hanip-chip' + (i === hanipState.sel ? " on" : "") + '" data-hanip-pick="' + i +
+      '" aria-pressed="' + (i === hanipState.sel ? "true" : "false") + '"><b>' + pvEsc(x.name || "이름 없음") + "</b>" +
+      "<small>" + (done ? n + "칸 중 " + done + "칸" : n + "칸") + "</small></button>";
+  }).join("");
+  let h = '<div class="hanip-wrap">';
+  h += '<div class="hanip-top">' +
+    '<button type="button" class="hanip-back" data-hanip-back="1">← 식단</button>' +
+    '<div class="hanip-tt">글씨쓰기 <span>·</span> ' + pvEsc(title) + "</div>" +
+    '<button type="button" class="hanip-mode' + (hanipState.mode === "words" ? " on" : "") + '" data-hanip-mode="1">' +
+    (hanipState.mode === "words" ? "식단 낱말" : "자유 낱말") + "</button>" +
+    "</div>";
+  h += '<div class="hanip-tray">' +
+    '<div class="hanip-chips" role="group" aria-label="낱말 목록">' + chips + "</div>" +
+    (hanipState.mode === "words"
+      ? '<form class="hanip-addw" id="hanipAddForm"><input type="text" id="hanipWord" maxlength="14" placeholder="쓰고 싶은 낱말" aria-label="새 낱말" autocomplete="off"><button type="submit">담기</button></form>'
+      : "") +
+    '<div class="hanip-trayfoot">' +
+      '<button type="button" data-hanip-edit="1">목록 고치기</button>' +
+      '<button type="button" data-hanip-print="blank">빈 학습지 인쇄</button>' +
+      '<button type="button" data-hanip-print="ink">내 글씨 인쇄</button>' +
+    "</div>" +
+    "</div>";
+  if (!d) {
+    h += '<div class="hanip-empty">' +
+      (hanipState.mode === "words"
+        ? "담긴 낱말이 없어요.<br>위 칸에 쓰고 싶은 낱말을 담아 보세요."
+        : "이날은 담을 급식 메뉴가 없어요.<br>목록 고치기에서 직접 적을 수 있어요.") +
+      "</div>";
+  } else {
+    const alNums = String(d.al || "").split(/[^\d]+/).map(Number).filter(n => HANIP_ALLERGY[n]);
+    const cells = hanipChars(d.name).map((ch, i) => hanipCellSVG(ch, d, i)).join("");
+    h += '<div class="hanip-desk">' +
+      '<div class="hanip-dhead"><h3>' + pvEsc(d.name || "이름 없는 낱말") + "</h3>" +
+        '<button type="button" data-hanip-replay="1">획순 보기</button>' +
+        '<button type="button" data-hanip-clear="1">모두 지우기</button>' +
+      "</div>" +
+      (alNums.length ? '<p class="hanip-al">알레르기 유발 식품: ' + pvEsc(alNums.map(n => HANIP_ALLERGY[n]).join(", ")) + "</p>" : "") +
+      '<div class="hanip-opts">' +
+        hanipSeg("guide", HANIP_GUIDES, hanipCfg.guide) +
+        hanipSeg("grid", HANIP_GRIDS, hanipCfg.grid) +
+      "</div>" +
+      '<div class="hanip-cells">' + cells + "</div>" +
+      '<div class="hanip-pager">' +
+        '<button type="button" data-hanip-step="-1"' + (hanipState.sel === 0 ? " disabled" : "") + ">← 이전</button>" +
+        "<span>" + (hanipState.sel + 1) + " / " + list.length + "</span>" +
+        '<button type="button" data-hanip-step="1"' + (hanipState.sel >= list.length - 1 ? " disabled" : "") + ">다음 →</button>" +
+      "</div>" +
+      '<div class="hanip-tools">' +
+        '<div class="hanip-trow">' +
+          hanipSeg("pen", HANIP_PENS, hanipCfg.pen, o => '<i style="--c:var(--p-' + o[0] + ')"></i>', "hanip-pens") +
+          hanipSeg("width", HANIP_WIDTHS.map(o => [o[0], o[1], o[2]]), hanipCfg.width, o => '<i style="height:' + o[2] + 'px"></i>', "hanip-wids") +
+        "</div>" +
+        '<div class="hanip-tacts">' +
+          '<button type="button" data-hanip-eraser="1" aria-pressed="' + (hanipState.erasing ? "true" : "false") + '">지우개</button>' +
+          '<button type="button" data-hanip-undo="1">되돌리기</button>' +
+        "</div>" +
+      "</div>" +
+      "</div>";
+  }
+  h += '<p class="hanip-note">쓴 글씨는 이 기기에만 저장돼요 · 학습지 인쇄도 할 수 있어요</p>';
+  h += "</div>";
+  pvPanelEl.innerHTML = h;
+  hanipBindCells();
+  hanipSyncActs();
+}
+function hanipRenderCells() {
+  if (!hanipState.open || !pvPanelEl) return;
+  const d = hanipCurrentList()[hanipState.sel];
+  const box = pvPanelEl.querySelector(".hanip-cells");
+  if (!d || !box) return;
+  box.innerHTML = hanipChars(d.name).map((ch, i) => hanipCellSVG(ch, d, i)).join("");
+  hanipBindCells();
+}
+function hanipBindCells() {
+  const d = hanipCurrentList()[hanipState.sel];
+  if (!d || !pvPanelEl) return;
+  [...pvPanelEl.querySelectorAll(".hanip-cells svg")].forEach((svg, i) => hanipBind(svg, d, i));
+}
+function hanipUpdateChips() {
+  const box = pvPanelEl && pvPanelEl.querySelector(".hanip-chips");
+  if (!box) return;
+  const list = hanipCurrentList();
+  [...box.children].forEach((b, i) => {
+    const x = list[i];
+    if (!x) return;
+    const n = hanipChars(x.name).length;
+    const done = Object.values(x.ink || {}).filter(a => a && a.length).length;
+    const s = b.querySelector("small");
+    if (s) s.textContent = done ? n + "칸 중 " + done + "칸" : n + "칸";
+  });
+}
+function hanipSyncActs() {
+  if (!pvPanelEl) return;
+  const d = hanipCurrentList()[hanipState.sel];
+  const undo = pvPanelEl.querySelector("[data-hanip-undo]");
+  const clr = pvPanelEl.querySelector("[data-hanip-clear]");
+  const er = pvPanelEl.querySelector("[data-hanip-eraser]");
+  const h = d && hanipState.history[d.id];
+  if (undo) undo.disabled = !(h && h.length);
+  if (clr) clr.disabled = !(d && Object.values(d.ink || {}).some(a => a && a.length));
+  if (er) er.setAttribute("aria-pressed", hanipState.erasing ? "true" : "false");
+}
+
+/* ---------- 손으로 쓰기 ---------- */
+function hanipBind(svg, d, i) {
+  const ink = svg.querySelector(".hanip-ink");
+  let pid = null, stroke = null, node = null, erased = false;
+  const at = e => {
+    const r = svg.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top].map((v, k) =>
+      Math.round(Math.max(0, Math.min(1000, v / (k ? r.height : r.width) * 1000))));
+  };
+  const rub = ([x, y]) => {
+    const near = s => {
+      const p = s.p;
+      for (let k = 0; k < p.length; k += 2) {
+        const ax = p[k], ay = p[k + 1], bx = p[k + 2] == null ? ax : p[k + 2], by = p[k + 3] == null ? ay : p[k + 3];
+        const l = (bx - ax) ** 2 + (by - ay) ** 2;
+        const t = l ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l)) : 0;
+        if (Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)) < 40 + s.w / 2) return true;
+      }
+      return false;
+    };
+    const keep = (d.ink[i] || []).filter(s => !near(s));
+    if (keep.length !== (d.ink[i] || []).length) {
+      if (!erased) hanipRemember(d);
+      erased = true;
+      d.ink[i] = keep;
+      ink.innerHTML = hanipInkSVG(keep);
+    }
+  };
+  svg.onpointerdown = e => {
+    if (pid !== null || e.button) return;
+    e.preventDefault();
+    pid = e.pointerId;
+    try { svg.setPointerCapture(pid); } catch (err) {}
+    const p = at(e);
+    if (hanipState.erasing) { erased = false; rub(p); return; }
+    hanipRemember(d);
+    stroke = { c: hanipCfg.pen, w: hanipCfg.width, p };
+    (d.ink[i] || (d.ink[i] = [])).push(stroke);
+    ink.insertAdjacentHTML("beforeend", hanipInkSVG([stroke]));
+    node = ink.lastChild;
+  };
+  svg.onpointermove = e => {
+    if (e.pointerId !== pid) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of evs.length ? evs : [e]) {
+      const p = at(ev);
+      if (!stroke) { rub(p); continue; }
+      const q = stroke.p, n = q.length;
+      if (Math.hypot(p[0] - q[n - 2], p[1] - q[n - 1]) >= 6) {
+        q.push(...p);
+        node.setAttribute("d", (n === 2 ? "M" + q[0] + " " + q[1] : node.getAttribute("d")) + "L" + p[0] + " " + p[1]);
+      }
+    }
+  };
+  svg.onpointerup = svg.onpointercancel = e => {
+    if (e.pointerId !== pid) return;
+    const did = stroke || erased;
+    pid = stroke = node = null;
+    erased = false;
+    if (did) hanipChanged();
+  };
+}
+function hanipPick(i) {
+  const list = hanipCurrentList();
+  if (!list.length) return;
+  hanipState.sel = Math.max(0, Math.min(i, list.length - 1));
+  hanipState.erasing = false;
+  hanipRenderAll();
+  const on = pvPanelEl && pvPanelEl.querySelector(".hanip-chip.on");
+  if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
+}
+function hanipToggleMode() {
+  hanipSaveCurrent();
+  hanipState.mode = hanipState.mode === "words" ? "meal" : "words";
+  hanipState.sel = 0;
+  hanipState.erasing = false;
+  hanipState.history = {};
+  hanipRenderAll();
+}
+function hanipReplay() {
+  if (hanipCfg.guide !== "order") { hanipCfg.guide = "order"; hanipSaveCfg(); }
+  hanipRenderCells();
+  hanipSyncActs();
+  if (pvPanelEl) [...pvPanelEl.querySelectorAll("[data-hanip-guide]")].forEach(b => {
+    b.setAttribute("aria-pressed", b.getAttribute("data-hanip-guide") === "order" ? "true" : "false");
+  });
+}
+function hanipUndo() {
+  const d = hanipCurrentList()[hanipState.sel];
+  const h = d && hanipState.history[d.id];
+  if (!h || !h.length) return;
+  d.ink = JSON.parse(h.pop());
+  hanipRenderCells();
+  hanipChanged();
+}
+function hanipClearAll() {
+  const d = hanipCurrentList()[hanipState.sel];
+  if (!d) return;
+  hanipRemember(d);
+  d.ink = {};
+  hanipRenderCells();
+  hanipChanged();
+  showToast("지웠어요 · 되돌리기로 살릴 수 있어요");
+}
+function hanipMoveInk(from, to, ink) {
+  const a = hanipChars(from), b = hanipChars(to), out = {};
+  let p = 0, s = 0;
+  while (p < a.length && p < b.length && a[p] === b[p]) { if (ink[p]) out[p] = ink[p]; p++; }
+  while (s < a.length - p && s < b.length - p && a[a.length - 1 - s] === b[b.length - 1 - s]) {
+    if (ink[a.length - 1 - s]) out[b.length - 1 - s] = ink[a.length - 1 - s];
+    s++;
+  }
+  return out;
+}
+
+/* ---------- 목록 고치기 ---------- */
+function hanipOpenEditor() {
+  let dlg = document.getElementById("hanipEditor");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.id = "hanipEditor";
+    dlg.className = "hanip-dlg";
+    dlg.setAttribute("aria-label", "낱말 목록 고치기");
+    document.body.appendChild(dlg);
+    dlg.addEventListener("click", e => {
+      if (e.target.closest("[data-hanip-eclose]")) { dlg.close(); return; }
+      if (e.target.closest("[data-hanip-eadd]")) { hanipEditorAddRow(); return; }
+      if (e.target.closest("[data-hanip-ereload]")) { hanipEditorReload(); return; }
+      const up = e.target.closest("[data-hanip-eup]");
+      if (up) { hanipEditorMove(Number(up.getAttribute("data-hanip-eup"))); return; }
+      const del = e.target.closest("[data-hanip-edel]");
+      if (del) { hanipEditorRemove(Number(del.getAttribute("data-hanip-edel"))); return; }
+    });
+    dlg.addEventListener("change", e => {
+      const inp = e.target.closest("[data-hanip-ename]");
+      if (!inp) return;
+      const i = Number(inp.getAttribute("data-hanip-ename"));
+      const d = hanipCurrentList()[i];
+      if (!d) return;
+      const v = inp.value.trim();
+      d.ink = hanipMoveInk(d.name, v, d.ink || {});
+      d.name = v;
+      delete hanipState.history[d.id];
+      hanipSaveCurrent();
+      hanipRenderAll();
+    });
+  }
+  hanipDrawRows(dlg);
+  if (!dlg.open) dlg.showModal();
+}
+function hanipDrawRows(dlg) {
+  const list = hanipCurrentList();
+  dlg.innerHTML = '<div class="hanip-dlghead"><h3>목록 고치기</h3><button type="button" data-hanip-eclose="1">다 했어요</button></div>' +
+    list.map((d, i) =>
+      '<div class="hanip-erow"><input type="text" maxlength="14" value="' + pvEsc(d.name) + '" data-hanip-ename="' + i +
+      '" aria-label="' + (i + 1) + '번째 낱말">' +
+      '<button type="button" data-hanip-eup="' + i + '" aria-label="' + pvEsc(d.name) + ' 위로"' + (i ? "" : " disabled") + ">↑</button>" +
+      '<button type="button" data-hanip-edel="' + i + '" aria-label="' + pvEsc(d.name) + ' 빼기">빼기</button></div>').join("") +
+    '<div class="hanip-erow" style="margin-top:10px"><button type="button" data-hanip-eadd="1">한 줄 더하기</button>' +
+    (hanipState.mode === "meal" ? '<button type="button" data-hanip-ereload="1">식단 다시 받기</button>' : "") + "</div>" +
+    '<p class="hanip-dlghint">이름을 고쳐도 바뀌지 않은 글자의 글씨는 그대로 남아요.</p>';
+}
+function hanipEditorAddRow() {
+  const list = hanipCurrentList();
+  list.push(hanipDish("새 낱말"));
+  hanipState.sel = list.length - 1;
+  hanipSaveCurrent();
+  const dlg = document.getElementById("hanipEditor");
+  if (dlg) hanipDrawRows(dlg);
+  hanipRenderAll();
+  const d = document.getElementById("hanipEditor");
+  const inp = d && d.querySelector('[data-hanip-ename="' + (list.length - 1) + '"]');
+  if (inp) { inp.focus(); inp.select(); }
+}
+function hanipEditorRemove(i) {
+  const list = hanipCurrentList();
+  const d = list[i];
+  if (!d) return;
+  if (Object.values(d.ink || {}).some(s => s && s.length) && !confirm("'" + d.name + "'에 쓴 글씨도 함께 지워집니다. 뺄까요?")) return;
+  list.splice(i, 1);
+  hanipState.sel = Math.max(0, Math.min(hanipState.sel, list.length - 1));
+  delete hanipState.history[d.id];
+  hanipSaveCurrent();
+  const dlg = document.getElementById("hanipEditor");
+  if (dlg) hanipDrawRows(dlg);
+  hanipRenderAll();
+}
+function hanipEditorMove(i) {
+  const list = hanipCurrentList();
+  if (!i || !list[i]) return;
+  const keep = list[i];
+  list[i] = list[i - 1];
+  list[i - 1] = keep;
+  hanipState.sel = i - 1;
+  hanipSaveCurrent();
+  const dlg = document.getElementById("hanipEditor");
+  if (dlg) hanipDrawRows(dlg);
+  hanipRenderAll();
+}
+function hanipEditorReload() {
+  if (hanipState.mode !== "meal") return;
+  if (!confirm("이날 고친 목록과 쓴 글씨를 모두 지우고 급식 식단을 다시 담을까요?")) return;
+  hanipState.items = hanipMenuFor(hanipState.who, hanipState.ymd).map(m => hanipDish(m.n, m.al));
+  hanipState.sel = 0;
+  hanipState.history = {};
+  hanipSaveCurrent();
+  const dlg = document.getElementById("hanipEditor");
+  if (dlg) hanipDrawRows(dlg);
+  hanipRenderAll();
+  if (!hanipState.items.length) hanipFetchMenu();
+}
+
+/* ---------- 인쇄 (숨은 iframe 하나만 쓴다 — #vocabPrint와 무관) ---------- */
+function hanipSheetHTML(withInk) {
+  const head = hanipState.mode === "words"
+    ? "자유 낱말"
+    : hanipState.who + " " + pvMmdd(hanipState.ymd) + "(" + pvDowOf(hanipState.ymd) + ") 급식";
+  const body = hanipCurrentList().map(d =>
+    "<section><h2>" + pvEsc(d.name) + "</h2><div>" +
+    hanipChars(d.name).map((ch, i) =>
+      '<svg viewBox="0 0 1000 1000">' + hanipGridSVG(hanipCfg.grid) + hanipGuideSVG(ch, hanipCfg.guide, false) +
+      (withInk ? hanipInkSVG(d.ink && d.ink[i]) : "") + "</svg>").join("") +
+    "</div></section>").join("");
+  return '<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>' + pvEsc(head) + " 글씨 학습지</title><style>" +
+    "@page{size:A4;margin:14mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+    ":root{--hg-grid:#b5c1c4;--hg-rule:#e3a79c;--hg-guide:#d3dadc;--hg-num:#c8371f;--hg-numtext:#fff;" +
+    "--p-ink:#1d292d;--p-red:#d23a22;--p-orange:#db7a08;--p-green:#2b8050;--p-purple:#74459f}" +
+    "body{margin:0;background:#fff;color:#1d292d;font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}" +
+    "header{display:flex;justify-content:space-between;align-items:end;margin-bottom:7mm;font-size:11pt}header b{font-size:15pt}" +
+    "section{break-inside:avoid;margin-bottom:6mm}h2{font-size:12pt;margin:0 0 2mm}div{display:flex;flex-wrap:wrap;gap:2.5mm}" +
+    "div>svg{width:27.5mm;height:27.5mm;border:.4mm solid #8b999d;border-radius:1.5mm}" +
+    "</style><header><b>" + pvEsc(head) + "</b><span>이름 ____________________</span></header>" + body + "</html>";
+}
+function hanipPrint(withInk) {
+  if (!hanipCurrentList().length) { showToast("인쇄할 낱말이 없어요"); return; }
+  const old = document.getElementById("hanipSheet");
+  if (old) old.remove();
+  const fr = document.createElement("iframe");
+  fr.id = "hanipSheet";
+  fr.setAttribute("title", "글씨 학습지 인쇄");
+  fr.style.cssText = "position:fixed;left:-9999px;top:0;width:210mm;height:297mm;border:0";
+  fr.srcdoc = hanipSheetHTML(withInk);
+  fr.onload = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) {} };
+  document.body.appendChild(fr);
+  showToast(withInk ? "내 글씨 학습지를 인쇄합니다" : "빈 학습지를 인쇄합니다");
+}
+
 /* ---- 이벤트 ---- */
 if (pvFormEl) pvFormEl.addEventListener("submit", pvUnlock);
 if (pvLockBtnEl) pvLockBtnEl.addEventListener("click", () => { pvLockNow(); });
@@ -8611,6 +9560,30 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
 });
 if (pvPanelEl) {
   pvPanelEl.addEventListener("click", e => {
+    /* v4.4 — 한입글씨(글씨쓰기): 열기·돌아가기·낱말 고르기·펜·안내·인쇄 */
+    const hOpen = e.target.closest("[data-hanip-open]");
+    if (hOpen) { hanipOpen(hOpen.getAttribute("data-hanip-open")); return; }
+    if (e.target.closest("[data-hanip-back]")) { hanipClose(); pvRenderPanel(); return; }
+    if (e.target.closest("[data-hanip-mode]")) { hanipToggleMode(); return; }
+    const hPick = e.target.closest("[data-hanip-pick]");
+    if (hPick) { hanipPick(Number(hPick.getAttribute("data-hanip-pick"))); return; }
+    const hStep = e.target.closest("[data-hanip-step]");
+    if (hStep) { hanipPick(hanipState.sel + Number(hStep.getAttribute("data-hanip-step"))); return; }
+    if (e.target.closest("[data-hanip-replay]")) { hanipReplay(); return; }
+    if (e.target.closest("[data-hanip-clear]")) { hanipClearAll(); return; }
+    if (e.target.closest("[data-hanip-eraser]")) { hanipState.erasing = !hanipState.erasing; hanipSyncActs(); return; }
+    if (e.target.closest("[data-hanip-undo]")) { hanipUndo(); return; }
+    if (e.target.closest("[data-hanip-edit]")) { hanipOpenEditor(); return; }
+    const hPrint = e.target.closest("[data-hanip-print]");
+    if (hPrint) { hanipPrint(hPrint.getAttribute("data-hanip-print") === "ink"); return; }
+    const hGuide = e.target.closest("[data-hanip-guide]");
+    if (hGuide) { hanipCfg.guide = hGuide.getAttribute("data-hanip-guide"); hanipSaveCfg(); hanipRenderAll(); return; }
+    const hGrid = e.target.closest("[data-hanip-grid]");
+    if (hGrid) { hanipCfg.grid = hGrid.getAttribute("data-hanip-grid"); hanipSaveCfg(); hanipRenderAll(); return; }
+    const hPen = e.target.closest("[data-hanip-pen]");
+    if (hPen) { hanipCfg.pen = hPen.getAttribute("data-hanip-pen"); hanipSaveCfg(); hanipRenderAll(); return; }
+    const hWidth = e.target.closest("[data-hanip-width]");
+    if (hWidth) { hanipCfg.width = Number(hWidth.getAttribute("data-hanip-width")) || 52; hanipSaveCfg(); hanipRenderAll(); return; }
     /* v3.4 — 단어: 읽기 · 추가/수정/삭제 · 인쇄 */
     /* v3.7 — 단어·뜻·예문 각각의 스피커 아이콘으로 그 부분만 읽기 */
     const vPart = e.target.closest("[data-vocab-part]");
@@ -8687,6 +9660,21 @@ if (pvPanelEl) {
   });
   pvPanelEl.addEventListener("input", e => {
     if (e.target && e.target.id === "pvMemo") pvMemoInput();
+  });
+  /* v4.4 — 자유 낱말 담기 */
+  pvPanelEl.addEventListener("submit", e => {
+    if (!e.target.closest(".hanip-addw")) return;
+    e.preventDefault();
+    const inp = e.target.querySelector("input");
+    const v = inp ? inp.value.trim() : "";
+    if (!v) return;
+    if (hanipState.mode !== "words") { hanipSaveCurrent(); hanipState.mode = "words"; }
+    hanipWords.items.unshift(hanipDish(v));
+    hanipState.sel = 0;
+    hanipState.erasing = false;
+    hanipState.history = {};
+    hanipSaveCurrent();
+    hanipRenderAll();
   });
   pvPanelEl.addEventListener("toggle", e => {
     /* v4.1 — 읽기 설정(⚙) 펼침 상태 기억 */
@@ -8804,6 +9792,7 @@ function renderStatus() {
 function setView(v) {
   if (v === "private" && !setMeOn) return; /* v2.11 — 기본 주소에서는 부장 화면으로 갈 수 없다 */
   if (v === curView) return;
+  if (v !== "private" && hanipState.open) hanipClose(); /* v4.4 — 부장 탭을 떠나면 글씨쓰기 판을 정리 */
   curView = v;
   const isAtt = v === "attendance";
   const isMs = v === "misong";
