@@ -8954,7 +8954,7 @@ const hanipWords = hanipWordsRaw && Array.isArray(hanipWordsRaw.items) ? hanipWo
 const hanipState = { open: false, mode: "meal", who: "서아", ymd: "", items: [], sel: 0, erasing: false, history: {} };
 const hanipChars = s => [...String(s == null ? "" : s)].filter(c => c.trim());
 const hanipUid = () => "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-const hanipDish = (name, al) => ({ id: hanipUid(), name: String(name == null ? "" : name), al: Array.isArray(al) ? al : [], ink: {} });
+const hanipDish = (name, al) => ({ id: hanipUid(), name: String(name == null ? "" : name), al: Array.isArray(al) ? al.join(".") : String(al == null ? "" : al), ink: {} });
 const hanipCurrentList = () => (hanipState.mode === "words" ? hanipWords.items : hanipState.items);
 
 /* ---------- 한글 획 (원본 그대로: 0~100 상자 안의 꺾은선) ---------- */
@@ -9135,7 +9135,7 @@ function hanipOpen(who) {
     hanipState.items = saved.items.map(x => ({
       id: String((x && x.id) || hanipUid()),
       name: String((x && x.name) || ""),
-      al: x && Array.isArray(x.al) ? x.al : [],
+      al: x ? (Array.isArray(x.al) ? x.al.join(".") : String(x.al == null ? "" : x.al)) : "",
       ink: x && x.ink && typeof x.ink === "object" ? x.ink : {}
     })).filter(x => x.name);
   }
