@@ -10,6 +10,10 @@
 </style>
 </head>
 <body>
-<iframe class="phone" id="phone" src="./index.html?me=sh81b"></iframe>
+<iframe class="phone" id="phone" title="SET 390 미리보기"></iframe>
+<script>
+  var cb = new URLSearchParams(location.search).get("cb");
+  document.getElementById("phone").src = "./index.html?me=sh81b" + (cb ? "&cb=" + cb : "");
+</script>
 </body>
 </html>
