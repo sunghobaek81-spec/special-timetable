@@ -7507,9 +7507,10 @@ function pvMealCard(o) {
       ).join("") + "</ul>"
     : '<div class="pv-mempty">' + pvEsc(o.miss) + "</div>";
   const note = o.note ? '<span class="pv-mnote">' + pvEsc(o.note) + "</span>" : "";
-  /* v4.4 — 카드 하단 '글씨쓰기': 그 아이·그 날 식단으로 한입글씨 판을 연다(부장 → 식단 안에서만). */
-  const writeBtn = '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
-    (o.kg ? "건우" : "서아") + '">글씨쓰기</button></div>';
+  /* v4.4 — 카드 하단 '글씨쓰기': 그 아이·그 날 식단으로 한입글씨 판을 연다(부장 → 식단 안에서만).
+     o.write 가 있을 때만 그린다 — 미송(공용)·다른 탭의 같은 카드에는 나오지 않는다. */
+  const writeBtn = o.write ? '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
+    (o.kg ? "건우" : "서아") + '">글씨쓰기</button></div>' : "";
   return '<div class="pv-mcard' + (o.kg ? " kg" : "") + '">' +
     '<div class="pv-mhead">' +
       '<div class="pv-mtop"><span class="pv-mbadge">' + pvEsc(o.who) + "</span>" + note + "</div>" +
@@ -7556,8 +7557,8 @@ function pvRenderMeal() {
   pvPanelEl.innerHTML = '<div class="pv-stack">' + bar +
     '<div class="pv-mgrid">' +
       pvMealCard({ who: "서아", where: "인천송명초 · 4학년", data: sm, miss: smMiss,
-        note: sm && sm.k ? sm.k + " kcal" : "중식" }) +
-      pvMealCard({ who: "건우", where: "인천송도꿈유치원", data: kg, miss: kgMiss, note: "중식", kg: true }) +
+        note: sm && sm.k ? sm.k + " kcal" : "중식", write: true }) +
+      pvMealCard({ who: "건우", where: "인천송도꿈유치원", data: kg, miss: kgMiss, note: "중식", kg: true, write: true }) +
     "</div>" +
     '<p class="pv-src pv-src-foot">서아(나이스 실시간) · 건우(유치원 홈페이지 12월 중식)</p>' +
     '<p class="pv-src pv-src-foot pv-mlead">카드 아래 글씨쓰기를 누르면 그 아이 식단으로 바로 열려요</p>' +
