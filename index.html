@@ -7461,9 +7461,8 @@ function pvMealCard(o) {
       ).join("") + "</ul>"
     : '<div class="pv-mempty">' + pvEsc(o.miss) + "</div>";
   const note = o.note ? '<span class="pv-mnote">' + pvEsc(o.note) + "</span>" : "";
-  /* v4.4 — 카드 하단 '글씨쓰기': 그 아이·그 날 식단으로 한입글씨 판을 연다(부장 → 식단 안에서만).
-     o.write 가 있을 때만 그린다 — 미송(공용)·다른 탭의 같은 카드에는 나오지 않는다.
-     v4.5 — o.write 에 이름을 주면 그 이름의 식단으로 연다(미송). */
+  /* v4.4 — 카드 하단 '글씨쓰기': 그 날 식단으로 한입글씨 판을 연다(그 카드가 있는 화면 안에서).
+     o.write 가 있을 때만 그린다 — true면 서야·건우, 이름을 주면 그 식단으로 연다(v4.5: 미송). */
   const writeWho = o.write === true ? (o.kg ? "건우" : "서아")
     : (typeof o.write === "string" && o.write ? o.write : "");
   const writeBtn = writeWho ? '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
