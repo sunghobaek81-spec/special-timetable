@@ -2798,14 +2798,19 @@
     font-variant-numeric: tabular-nums;
   }
   .pv-mchip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .pv-mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: start; }
+  .pv-mgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; align-items: stretch; }
   .pv-mcard {
     min-width: 0;
     overflow: hidden;
     background: var(--card);
     border: 1.5px solid #f0cdbb;
     border-radius: 16px;
+    display: flex;
+    flex-direction: column;
   }
+  /* v4.4 — 두 카드 높이를 맞춰 '글씨쓰기' 버튼이 같은 줄에 서게 한다 */
+  .pv-mrows { flex: 1 1 auto; }
+  .pv-mempty { flex: 1 1 auto; }
   .pv-mcard.kg { border-color: #c6e2d1; }
   .pv-mhead { padding: 11px 11px 9px; background: #fff5ee; }
   .pv-mcard.kg .pv-mhead { background: #eff8f3; }
