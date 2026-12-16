@@ -3821,7 +3821,8 @@
     border: 1.5px solid #c3ced1;
     border-radius: 11px;
     background: #fff;
-    touch-action: none;
+    /* v4.7 — 칸 테두리(15%)에서 시작한 손은 화면 스크롤로, 안쪽 쓰는 자리만 긋기로 쓴다 */
+    touch-action: pan-y;
     user-select: none;
     -webkit-user-select: none;
     cursor: crosshair;
@@ -3957,7 +3958,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v4.6</span>
+    <span class="version-tag">v4.7</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -5804,8 +5805,6 @@ function msmHTML() {
   return '<div class="pv-stack">' + bar +
     pvMealCard({ who: "미송", where: "인천미송초등학교 · 중식", data: data, miss: miss,
       note: data && data.k ? data.k + " kcal" : "중식", ms: true, write: "미송" }) + retry +
-    '<p class="pv-src pv-src-foot">인천미송초 · 나이스(NEIS) 실시간</p>' +
-    '<p class="pv-src pv-src-foot pv-mlead">카드 아래 글씨쓰기를 누르면 그날 식단 낱말로 쓰기 판이 열려요</p>' +
   "</div>";
 }
 
@@ -7516,8 +7515,6 @@ function pvRenderMeal() {
         note: sm && sm.k ? sm.k + " kcal" : "중식", write: true }) +
       pvMealCard({ who: "건우", where: "인천송도꿈유치원", data: kg, miss: kgMiss, note: "중식", kg: true, write: true }) +
     "</div>" +
-    '<p class="pv-src pv-src-foot">서아(나이스 실시간) · 건우(유치원 홈페이지 12월 중식)</p>' +
-    '<p class="pv-src pv-src-foot pv-mlead">카드 아래 글씨쓰기를 누르면 그 아이 식단으로 바로 열려요</p>' +
   "</div>";
 }
 
@@ -7936,7 +7933,7 @@ function vocabList() { return pvData.vocab.slice(); }
            ② 없으면 ElevenLabs(text-to-speech)로 mp3를 받아 캐시에 넣고 재생
            ③ 키가 없거나 API가 실패하면 이 기기의 한국어 음성(speechSynthesis)
    v4.6 — 식단 메뉴는 ① 미리 만들어 둔 한국어 원어민 MP3(tts/meal/*.mp3 · edge-tts InJoon)
-          → ② 없으면 이 기기의 한국어 음성. ElevenLabs 목소리를 직접 골라 둔 경우만 그 목소리를 쓴다.
+          → ② 없으면 이 기기의 한국어 음성. (v4.7부터 설정한 목소리와 상관없이 ①을 먼저 쓴다.)
    · 키는 부장 보관함(pvData.elevenKey) 안에만 있다. 공개 소스에는 없다. */
 const VOCAB_EL_API = "https://api.elevenlabs.io/v1/text-to-speech/";
 const VOCAB_EL_MODEL = "eleven_flash_v2_5"; /* 한국어가 자연스럽고 빠름(0.4초 안에 응답) */
@@ -8099,7 +8096,7 @@ function ttsSpkMemoBtn(size) {
    tools/gen_meal_tts.py 가 edge-tts(ko-KR-InJoonNeural)로 tts/meal/<hash>.mp3 를 만들고
    아래 표(메뉴 이름 → 파일)를 갱신한다. 표에 있는 메뉴는 그 MP3를 바로 재생하고,
    표에 없는 새 메뉴(먼 날짜·새 식단)는 v4.5까지처럼 이 기기의 한국어 음성으로 읽는다.
-   ⚙ 설정에서 ElevenLabs 목소리를 직접 골라 둔 경우에만 그 목소리를 그대로 쓴다. */
+   ⚙ 설정에서 어떤 목소리를 골라 두었든(v4.7) 식단 메뉴는 이 MP3를 먼저 쓴다. */
 const TTS_MEAL_DIR = "tts/meal/";
 /* TTS_MEAL_MAP:BEGIN */
 const TTS_MEAL_MAP = {"10곡잡곡밥":"1dihond.mp3","가마보꼬어묵국":"6lrseb.mp3","가자미고추장구이":"isqlz.mp3","가자미살카레구이":"1nvky1b.mp3","가지부각":"66aavm.mp3","감귤주스":"1htz1yf.mp3","감자채볶음":"454aqv.mp3","감자채파프리카볶음":"13ifzvb.mp3","강황밥":"1hbej0p.mp3","강황쌀밥":"1jrdcsp.mp3","건새우된장찌개":"12gbkr1.mp3","건새우아욱국":"1jyc9s3.mp3","건새우아욱된장국":"1sk7owj.mp3","겉절이김치":"ewh8iz.mp3","고구마닭안심살양념볶음":"1uc9azk.mp3","고구마돈육강정":"1rp07sw.mp3","고구마밥":"1pblywl.mp3","고사리들깨볶음-자율":"1hqh9r0.mp3","골드키위":"13gxkz3.mp3","골드파인애플":"1y1vlko.mp3","과일샐러드":"1raahzi.mp3","과일찹쌀떡":"fkvrck.mp3","구슬아이스크림":"1tc1s6v.mp3","구운곱창김":"tkzqz2.mp3","구운야채-자율":"1kr05y7.mp3","구이김":"19p3uo.mp3","군고구마":"1o5aen8.mp3","궁중떡볶음":"utk5am.mp3","귀리밥":"iy85k7.mp3","귤":"372szg.mp3","근대무침":"1clk3m5.mp3","기장밥":"1xe3ci6.mp3","김계란조랭이떡국":"13hhr68.mp3","김밥볶음밥":"ly9ph.mp3","김자반":"4dbmrb.mp3","깍두기":"cxa5tf.mp3","꼬마돈까스":"1pv7s16.mp3","꼬치어묵국":"4y0y0s.mp3","꼬치없는떡꼬치":"1wd1f2p.mp3","꽃게탕":"1ff4rmm.mp3","꽃떡국":"1fcpxy7.mp3","꿀자몽블랙티":"14f811v.mp3","나박김치":"1if9e78.mp3","나시고랭볶음밥":"1ciy6xv.mp3","노티드소다팡팡초코케이크":"1q4nfvn.mp3","누룽지찹쌀꿔바로우/파인애플소스":"99o1gk.mp3","눈꽃치즈오믈렛":"al6gc9.mp3","느타리참나물초무침":"kvlc2z.mp3","다진쇠고기메추리알장조림":"bsq0p5.mp3","단감":"jaymp3.mp3","단무지무침":"gaqi2j.mp3","달걀찜":"k1zl8y.mp3","달걀후라이":"1hh161b.mp3","달래양념간장":"o3uc60.mp3","닭다리살오븐구이":"72t6sy.mp3","닭보쌈":"15ycbvw.mp3","닭봉구이":"w875e0.mp3","닭찜":"jaqceg.mp3","대구매운탕(미더덕)":"1eirqvw.mp3","더블치즈스테이크":"1d53em4.mp3","도라지오이생채":"1r99xru.mp3","도토리묵/양념장":"1lzcogg.mp3","도토리묵김치무침":"1bg9wgd.mp3","도토리묵야채무침":"1mme4i7.mp3","돈마호크스테이크":"27z2kj.mp3","돈목살간장양념구이":"u2gh3l.mp3","돈육간장불고기":"16d679b.mp3","돈육고추장불고기":"199nwie.mp3","돼지고기목살스테이크":"1w8w4c.mp3","돼지고기보쌈":"c81s2x.mp3","돼지등뼈감자탕":"iyaflf.mp3","된장찌개":"fzmxj7.mp3","두바이쫀득쿠키 (피스타치오)":"w752cq.mp3","두부새우젓국":"os2q3i.mp3","두부쌈장":"4u1yul.mp3","들깨수제비국":"1237a5m.mp3","들깨시래기된장국":"bhqdw4.mp3","등갈비김치찜":"iow3yu.mp3","등갈비양념조림":"y9sltd.mp3","딸기":"jkuekg.mp3","딸기곡물과자":"u007ms.mp3","딸기생크림와플":"1j7001v.mp3","딸기요구르트":"1bxshro.mp3","레몬버터 곰마들렌":"ejrw61.mp3","레몬에이드":"14s7b4x.mp3","로제떡볶이":"3upss4.mp3","마늘간장소스닭봉구이":"1ntnp14.mp3","마라탕":"1olp01c.mp3","마파두부":"1hck5zv.mp3","매실양념깻잎":"15ebydr.mp3","매운돼지갈비찜":"1htxh6g.mp3","매콤떡볶이":"ih8vhr.mp3","머쉬룸스프":"1j73mew.mp3","메밀막국수":"1ttrx43.mp3","메이플피칸파이":"1cr9k2r.mp3","메추리알새송이조림":"z7iej0.mp3","멸치찹쌀콩볶음 (해바라기씨)":"oh49eu.mp3","멸치후리카케밥":"14x6mby.mp3","명엽채볶음":"1fzygtp.mp3","모둠떡볶음":"15l4795.mp3","모시조개탕":"11gwg3b.mp3","목살삼겹살구이*쌈장":"15cea71.mp3","무쌈(자율)":"sewc1x.mp3","미나리무침":"k8847b.mp3","미니떡갈비":"1dw3nd5.mp3","미니붕어빵":"yf1nlc.mp3","미니찹쌀밥":"6n4ky2.mp3","미니초콜릿":"o00jmm.mp3","미니칙필레버거":"1ty1l4k.mp3","미니햄버거":"1t489fc.mp3","미소된장국":"n3bp25.mp3","미역줄기볶음":"132hu8i.mp3","미트스파게티":"3ri07f.mp3","바지락냉이된장국":"1ldqtak.mp3","바지락살시금치된장국":"t8645a.mp3","바쿠테(돼지갈비탕)":"975ueo.mp3","발아현미밥":"1pk04lo.mp3","밤밥":"kezv50.mp3","방울토마토":"1x936m5.mp3","배추겉절이":"1t4a9tc.mp3","배추김치":"hl18n2.mp3","백김치":"9pvay9.mp3","백순대야채볶음":"1j8auf3.mp3","버섯카로틴밥":"r0tiuc.mp3","버터떡":"kbycf1.mp3","별미콩나물무침":"1qsuyk9.mp3","별이내리는명태가스/유자당근타르타르소스":"yyx8sa.mp3","병아리콩밥":"w4a0vq.mp3","보쌈김치":"vs1di7.mp3","볶음김치":"r943l4.mp3","봄동달래무침":"1a9mbe4.mp3","부대찌개":"q1sma1.mp3","부추계란볶음":"uxqgjx.mp3","부추양념장":"1fayvro.mp3","브로콜리깨무침":"1io6u9h.mp3","브로콜리두부무침":"1frw1bt.mp3","블루베리유기농그릭요거트":"xtlhbv.mp3","비엔나소세지케찹볶음":"1cubwra.mp3","뽀로로요구르트":"7ppgbr.mp3","쁘띠쿨":"13lq7h9.mp3","사과":"gb5402.mp3","삼겹살오븐구이":"1vg5pk9.mp3","삼색나물":"1pniznf.mp3","삼치살데리야끼구이":"1gea576.mp3","상추쌈-자율":"1kowcsa.mp3","새송이굴소스볶음":"mwiuj4.mp3","샤인머스캣":"hplxaj.mp3","석박지":"zgoh11.mp3","섞박지":"11eg2pi.mp3","설렁탕":"16mead4.mp3","소고기사태떡찜(파인애플,배)":"5ie2be.mp3","소고기야채죽":"yo2trq.mp3","소불고기":"1yxto19.mp3","소시지&야채구이":"61s3pb.mp3","쇠고기감자국":"3l8wwf.mp3","쇠고기된장국":"13ygabb.mp3","쇠고기무국":"1clg3kk.mp3","쇠고기무콩나물국":"1maj1wm.mp3","쇠고기뭇국":"1cn496u.mp3","쇠고기미역국":"mlhb4d.mp3","쇠고기콩나물국":"johx9x.mp3","수원왕갈비바싹불고기(파채)":"yzv0gg.mp3","수제고구마튀김":"1hi2rhv.mp3","수제요거트(그래놀라,골드키위,딸기)":"1h2ymam.mp3","숙주나물무침-자율":"1199448.mp3","숙주맛살무침":"b25614.mp3","순두부백탕":"7xctx7.mp3","순두부버섯들깨탕":"vqh8j0.mp3","순살감자탕":"17lidkk.mp3","순살삼치구이":"ts0ky6.mp3","순살코다리간장조림":"1ll1sf6.mp3","숭늉-자율":"11og5hv.mp3","스파게티":"1k7kjgo.mp3","스프카레":"1a9wgew.mp3","시금치(섬초)무침":"b167rm.mp3","시금치들깨무침":"r52js0.mp3","시금치무침":"wkc7d3.mp3","시래기나물볶음":"87onmw.mp3","시리얼새우":"1wqbndk.mp3","실곤약야채무침":"1wkzzh.mp3","쌈장":"g118xm.mp3","쑥갓두부무침":"olk2y5.mp3","아미노황금쌀밥":"1x8tah7.mp3","아이스슈'":"fdo60m.mp3","애느타리버섯청경채무침":"11j5y0p.mp3","애호박볶음":"cyepyk.mp3","애호박전":"q6gtp3.mp3","야쿠르트":"euj786.mp3","얇은피 고기만두찜":"omklb1.mp3","양상추샐러드-자율":"963o9m.mp3","양지쌀국수":"81bsnf.mp3","얼갈이무침":"2kt3mi.mp3","엔요":"gi6bbc.mp3","연두부":"6z5x7d.mp3","열무김치":"1j9eqh3.mp3","열무비빔면":"16g66sf.mp3","영양닭죽":"2pdsdg.mp3","오렌지":"1racy2h.mp3","오리주물럭":"1hsaurp.mp3","오븐숯불닭구이/소스":"xp8hvc.mp3","오이부추무침":"1cpfefh.mp3","오이스틱&당근스틱":"2zcsvi.mp3","오이지무침":"14owpqt.mp3","오이토마토깨무침":"1oxluo1.mp3","오징어무국(미더덕)":"131qns.mp3","오징어브로컬리숙회":"61t1io.mp3","오징어야채무침(사과,배)":"hmgh4m.mp3","옥수수밥":"1nwl6fe.mp3","온두부*볶음김치":"1ap2fft.mp3","완두콩밥":"1nw2xy0.mp3","요구르트":"o971gx.mp3","요플레":"vgntu9.mp3","우거지갈비탕":"c5iws.mp3","우동장국":"1vwo2pn.mp3","우리밀슈크림붕어빵":"184k2v.mp3","유부장국":"x0kdm5.mp3","육전":"gcu16k.mp3","이오요쿠르트":"ok60h0.mp3","자메이카닭봉구이":"mlnorc.mp3","자장면":"q0p67a.mp3","자장밥":"q0p5zi.mp3","잔치국수":"1r2luhs.mp3","잡채":"geeu8f.mp3","조각케이크":"1ybqiwm.mp3","조각피자":"7mttb8.mp3","진미채초무침":"1q2kcgh.mp3","쫀득이복만두찜":"6d7abp.mp3","찐순대":"1ouyvcm.mp3","찜닭":"fs6eso.mp3","차돌박이순두부찌개":"1or5zcb.mp3","차돌박이쌀국수":"an4lp8.mp3","차수수밥":"vunvdb.mp3","차슈덮밥":"1l1ou4p.mp3","차조밥":"pfeg5u.mp3","찰기장밥":"14vkn6.mp3","찰보리밥":"3hudju.mp3","찰옥수수밥":"1nnca2u.mp3","찰옥수수알밥":"itnuer.mp3","찰흑미밥":"1w4j32i.mp3","참나물사과무침":"upbggy.mp3","참치마요덮밥":"1wkiobg.mp3","찹쌀밥":"1n5sbxa.mp3","찹쌀밥(적은밥)":"vj08m5.mp3","청경채찜":"gljdnu.mp3","청국장찌개":"hlwr7p.mp3","청포묵김가루무침":"1fc827h.mp3","총각김치":"154bdhh.mp3","추가밥":"5gs51r.mp3","치킨까스":"1cb670y.mp3","칠리깐쇼새우":"pl8j44.mp3","카레라이스":"1dgnyi2.mp3","칼국수":"1vl1o3m.mp3","칼슘강화밥":"mxu7xf.mp3","콩가루배추국":"u21hbk.mp3","콩나물무침":"nrhpqx.mp3","콩나물밥/양념장":"1tzesbo.mp3","콩비지찌개":"w4lmwm.mp3","크리스마스케이크":"akkyj9.mp3","크림스프":"13yflpn.mp3","크림치즈꽈배기":"fuhhbh.mp3","클램차우더(조갯살감자스프)":"k9majo.mp3","클로렐라밥":"z1g6xw.mp3","키위":"fo4ihm.mp3","토마코펜밥":"r048zy.mp3","토마토스파게티":"tsjaz0.mp3","통새우왕만두":"1i8ep4g.mp3","트리플치즈크러스트피자":"1wj1tvn.mp3","파래자반스틱":"1sryxv5.mp3","파인애플":"1qxzd3h.mp3","파인애플소스 연어스테이크":"1o0h3kf.mp3","푸실리샐러드":"bt2n8g.mp3","피카추지파이(시즈닝)":"ybpzft.mp3","하겐다즈":"dxtx63.mp3","한라봉":"q51al9.mp3","한식잡채":"zvnxsh.mp3","한입군만두":"2rvcwj.mp3","핫초코":"16aynz7.mp3","해물짬뽕국":"8do01w.mp3","해물콩나물찜":"1xw1cio.mp3","현미밥":"120j65y.mp3","호두참나물무침":"8xtele.mp3","호박두부새우젓국":"1i85k59.mp3","혼합잡곡밥":"hqimh4.mp3","홍국밥":"1hjebbk.mp3","홍합살미역국":"yt7gbz.mp3","황금향":"1mx6f8c.mp3","황태미역국(들기름)":"1l0sh8k.mp3","황태채무국":"1453rle.mp3","회오리감자":"17ciw5j.mp3","후루룩떡볶이":"yo3bwh.mp3","후리가케밥":"iytpmq.mp3","흑미밥":"12pu5mu.mp3","흔들어먹는한라봉":"51ge78.mp3","흰우유":"7f96z7.mp3"};
@@ -8147,9 +8144,10 @@ function ttsPlay(btn) {
   if (!text) { showToast(isMemo ? "메모가 비어 있어요" : "읽을 내용이 없어요"); return; }
   if (btn.classList.contains("is-playing")) { vocabStop(); return; }
   const spoken = vocabSentence(text);
-  /* v4.6 — 식단 메뉴는 미리 만든 한국어 원어민 MP3를 먼저 쓴다. */
+  /* v4.7 — 식단 메뉴는 설정한 목소리와 상관없이 미리 만든 한국어 원어민 MP3를 먼저 쓴다.
+     (단어·뜻·예문·메모는 ⚙에서 고른 목소리 그대로) */
   const meal = isMemo ? "" : ttsMealFile(text);
-  if (meal && !vocabUseEleven()) { ttsPlayMeal(btn, meal, spoken); return; }
+  if (meal) { ttsPlayMeal(btn, meal, spoken); return; }
   /* vocabSpeak 첫 줄의 vocabStop()이 표시를 지우므로 재생을 건 뒤에 켠다. */
   vocabSpeak(spoken, [spoken], "", "plain");
   btn.classList.add("is-playing");
@@ -8943,6 +8941,10 @@ const HANIP_PENS = [["ink", "연필"], ["red", "빨강"], ["orange", "주황"], 
 const HANIP_WIDTHS = [[28, "가늘게", 4], [52, "보통", 8], [80, "굵게", 12], [120, "아주 굵게", 17]];
 const HANIP_GUIDES = [["faint", "흐린 글자"], ["order", "획순"], ["none", "안내 없음"]];
 const HANIP_GRIDS = [["cross", "십자"], ["lines", "줄"], ["blank", "빈칸"]];
+/* v4.7 — 칸 가장자리 15%(0~150 / 850~1000)는 긋지 않는 ― 손이 닿으면 화면이 스크롤된다 */
+const HANIP_ZONE = 150;
+const hanipInZone = p => p[0] >= HANIP_ZONE && p[0] <= 1000 - HANIP_ZONE &&
+  p[1] >= HANIP_ZONE && p[1] <= 1000 - HANIP_ZONE;
 const HANIP_ALLERGY = ["", "난류", "우유", "메밀", "땅콩", "대두", "밀", "고등어", "게", "새우", "돼지고기", "복숭아", "토마토", "아황산류", "호두", "닭고기", "쇠고기", "오징어", "조개류", "잣"];
 
 const hanipStore = {
@@ -9097,8 +9099,13 @@ const hanipInkSVG = strokes => (strokes || []).map(s => {
   return '<path d="' + d + '" stroke="var(--p-' + s.c + ')" stroke-width="' + s.w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
 }).join("");
 function hanipCellSVG(ch, d, i) {
+  /* v4.7 — 칸 바깥 15% 테두리는 긋지 않고 화면 스크롤에 맡긴다. 그 안쪽만 쓰는 자리임을
+     연한 점선 사각형으로 보여 준다(점선은 안내 글씨 아래에 깔린다). */
+  const z = HANIP_ZONE, zw = 1000 - z * 2;
   return '<svg viewBox="0 0 1000 1000" role="img" aria-label="' + pvEsc(ch) + ' 쓰는 칸">' +
     hanipGridSVG(hanipCfg.grid) +
+    '<rect x="' + z + '" y="' + z + '" width="' + zw + '" height="' + zw + '" rx="34" fill="none"' +
+      ' stroke="var(--hg-grid)" stroke-width="7" stroke-dasharray="26 20" opacity=".6"/>' +
     "<g>" + hanipGuideSVG(ch, hanipCfg.guide, true) + "</g>" +
     '<g class="hanip-ink">' + hanipInkSVG(d.ink && d.ink[i]) + "</g></svg>";
 }
@@ -9257,14 +9264,12 @@ function hanipRenderAll() {
         : "이날은 담을 급식 메뉴가 없어요.<br>목록 고치기에서 직접 적을 수 있어요.") +
       "</div>";
   } else {
-    const alNums = String(d.al || "").split(/[^\d]+/).map(Number).filter(n => HANIP_ALLERGY[n]);
     const cells = hanipChars(d.name).map((ch, i) => hanipCellSVG(ch, d, i)).join("");
     h += '<div class="hanip-desk">' +
       '<div class="hanip-dhead"><h3>' + pvEsc(d.name || "이름 없는 낱말") + "</h3>" +
         '<button type="button" data-hanip-replay="1">획순 보기</button>' +
         '<button type="button" data-hanip-clear="1">모두 지우기</button>' +
       "</div>" +
-      (alNums.length ? '<p class="hanip-al">알레르기 유발 식품: ' + pvEsc(alNums.map(n => HANIP_ALLERGY[n]).join(", ")) + "</p>" : "") +
       '<div class="hanip-opts">' +
         hanipSeg("guide", HANIP_GUIDES, hanipCfg.guide) +
         hanipSeg("grid", HANIP_GRIDS, hanipCfg.grid) +
@@ -9365,10 +9370,12 @@ function hanipBind(svg, d, i) {
   };
   svg.onpointerdown = e => {
     if (pid !== null || e.button) return;
+    const p = at(e);
+    /* v4.7 — 칸 테두리(15%)에서 시작한 손은 긋지 않는다 — 그 자리는 화면 스크롤에 맡긴다 */
+    if (!hanipInZone(p)) return;
     e.preventDefault();
     pid = e.pointerId;
     try { svg.setPointerCapture(pid); } catch (err) {}
-    const p = at(e);
     if (hanipState.erasing) { erased = false; rub(p); return; }
     hanipRemember(d);
     stroke = { c: hanipCfg.pen, w: hanipCfg.width, p };
@@ -9396,6 +9403,15 @@ function hanipBind(svg, d, i) {
     erased = false;
     if (did) hanipChanged();
   };
+  /* v4.7 — 쓰는 자리(안쪽)에서 시작한 손만 스크롤을 막는다. 테두리에서 시작하면 그대로 스크롤된다. */
+  svg.addEventListener("touchstart", e => {
+    const t = e.touches && e.touches[0];
+    if (!t) return;
+    const r = svg.getBoundingClientRect();
+    const p = [(t.clientX - r.left) / (r.width || 1) * 1000,
+               (t.clientY - r.top) / (r.height || 1) * 1000];
+    if (hanipInZone(p) && e.cancelable) e.preventDefault();
+  }, { passive: false });
 }
 function hanipPick(i) {
   const list = hanipCurrentList();
