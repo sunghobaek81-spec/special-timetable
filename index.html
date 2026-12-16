@@ -3628,6 +3628,17 @@
   .pv-mcard.kg .pv-mwrite { border-color: #2a7b56; background: #f1f8f3; color: #226144; }
   .pv-mwrite:active { transform: translateY(1px); }
   .pv-mlead { text-align: center; margin: 0; }
+  /* ===== v4.5 — 미송 → 식단(공용)도 부장 → 식단과 같은 카드, 학교 색은 앱 기본 초록 ===== */
+  .pv-mcard.ms { border-color: #bfd8cb; }
+  .pv-mcard.ms .pv-mhead { background: #eef4f0; }
+  .pv-mcard.ms .pv-mbadge { background: #1f4d3a; }
+  .pv-mcard.ms .pv-mnote { background: #dbe9e1; color: #1f4d3a; }
+  .pv-mcard.ms .pv-mwhere { color: #55705f; }
+  .pv-mcard.ms .pv-mrows li { border-top-color: #e3ece6; }
+  .pv-mcard.ms .pv-mtag { background: #e2efe7; color: #1f4d3a; }
+  .pv-mcard.ms .pv-mwrite { border-color: #1f4d3a; background: #f1f7f3; color: #1f4d3a; }
+  .pv-mcard.ms .pv-mempty { flex: 0 0 auto; }
+  .msm-retrywrap { display: flex; justify-content: center; margin-top: 2px; }
 
   /* ===== v4.4 — 한입글씨(글씨쓰기) 판 =====
      원본 '한입글씨' 앱의 모양·기능을 SET 안으로 옮겼다. 모든 클래스는 hanip- 로 시작하고,
@@ -3946,7 +3957,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v4.4</span>
+    <span class="version-tag">v4.5</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -5735,13 +5746,15 @@ function renderMsMeal() {
   msmPaint();
   if (!msmCache.has(ymd)) {
     msmFetch(ymd).then(v => {
-      if (!v || v.ok === false) msmProFail.add(ymd); else msmProFail.delete(ymd);
+      if (!v || v.ok === false) msmFail.add(ymd); else msmFail.delete(ymd);
       if (msSub === "meal" && msMealYmd === ymd) msmPaint();
     });
   }
 }
 
 function msmPaint() {
+  /* v4.5 — 글씨쓰기 판이 이 자리에 열려 있는 동안에는 덮어쓰지 않는다 */
+  if (hanipState.open && hanipHostEl === msMealSec) return;
   msMealSec.innerHTML = msmHTML();
 }
 
@@ -5750,18 +5763,20 @@ function msmPaint() {
 function msIsPro() {
   try { return document.documentElement.getAttribute("data-me") === "1"; } catch (e) { return false; }
 }
-const msmProFail = new Set();   /* 전용 화면: 받아 오기에 실패한 날짜(공용 화면은 쓰지 않는다) */
-function msmProVal(ymd) {
+const msmFail = new Set();   /* 받아 오기에 실패한 날짜(공용·전용 함께 쓴다) */
+function msmVal(ymd) {
   const v = msmCache.get(ymd);
   if (!v) return null;              /* 아직 안 받음 · 받는 중 */
   if (v.ok === false) return { fail: true };
   if (v.empty) return { empty: true };
   return { d: (v.dishes || []).map(x => [x.n, x.a]), k: v.kcal || "" };
 }
-function msmProHTML() {
+/* v4.5 — 공용 기본 주소도 같은 모습으로: 메뉴 옆 알레르기 숫자를 걷어 내고,
+   밥·국·주찬·반찬·김치·후식 태그로 정렬한 카드 + 메뉴별 듣기 + 글씨쓰기. */
+function msmHTML() {
   const ymd = msMealYmd;
   const isToday = ymd === msmSeoulToday();
-  const val = msmProVal(ymd);
+  const val = msmVal(ymd);
   const mon = pvMealWeekMon(ymd);
   const chips = [0, 1, 2, 3, 4].map(i => {
     const d = msmShift(mon, i);
@@ -5782,79 +5797,20 @@ function msmProHTML() {
   let miss = "식단을 불러오는 중…";
   if (val && val.empty) miss = !pvIsWeekday(ymd) ? "주말이라 급식이 없어요" : "이날은 나이스에 등록된 급식이 없어요";
   else if (val && val.fail) miss = "식단을 불러오지 못했어요";
-  else if (!val && msmProFail.has(ymd)) miss = "식단을 불러오지 못했어요";
+  else if (!val && msmFail.has(ymd)) miss = "식단을 불러오지 못했어요";
   const data = val && val.d ? val : null;
+  const failed = (val && val.fail) || (!val && msmFail.has(ymd));
+  const retry = failed ? '<div class="msm-retrywrap"><button type="button" class="msm-retry" data-msm="retry">다시 시도</button></div>' : "";
   return '<div class="pv-stack">' + bar +
     pvMealCard({ who: "미송", where: "인천미송초등학교 · 중식", data: data, miss: miss,
-      note: data && data.k ? data.k + " kcal" : "중식" }) +
+      note: data && data.k ? data.k + " kcal" : "중식", ms: true, write: "미송" }) + retry +
     '<p class="pv-src pv-src-foot">인천미송초 · 나이스(NEIS) 실시간</p>' +
+    '<p class="pv-src pv-src-foot pv-mlead">카드 아래 글씨쓰기를 누르면 그날 식단 낱말로 쓰기 판이 열려요</p>' +
   "</div>";
 }
 
-function msmHTML() {
-  /* v3.10 — 전용 화면(?me=sh81b)에서는 부장 → 식단(서아·건우)과 같은 UI로 보여 준다. 공용 주소는 아래 기존 모습 그대로 */
-  if (msIsPro()) return msmProHTML();
-  const ymd = msMealYmd;
-  const isToday = ymd === msmSeoulToday();
-  const dt = msmDate(ymd);
-  const label = (dt.getUTCMonth() + 1) + "월 " + dt.getUTCDate() + "일 (" + MSM_DOW[dt.getUTCDay()] + ")";
-  const dateCard =
-    '<div class="msm-datebar">' +
-      '<button type="button" class="msm-nav" data-msm="prev" aria-label="이전 날 식단">◀</button>' +
-      '<div class="msm-datelab">' + label + '</div>' +
-      '<button type="button" class="msm-todaybtn" data-msm="today">오늘</button>' +
-      '<button type="button" class="msm-nav" data-msm="next" aria-label="다음 날 식단">▶</button>' +
-    '</div>';
-  return dateCard + msmMealCard(ymd, isToday, msmCache.get(ymd)) + msmWeekCard(ymd);
-}
-
-function msmMealCard(ymd, isToday, data) {
-  const title = isToday ? "오늘의 중식" : (Number(ymd.slice(4, 6)) + "." + ymd.slice(6, 8) + " 중식");
-  let body;
-  if (!data) {
-    body = '<div class="msm-load"><span class="msm-spin" aria-hidden="true"></span>식단을 불러오는 중…</div>';
-  } else if (!data.ok) {
-    body = '<div class="msm-empty"><span class="em">📡</span>식단을 불러오지 못했어요' +
-      '<button type="button" class="msm-retry" data-msm="retry">다시 시도</button></div>';
-  } else if (data.empty) {
-    body = '<div class="msm-empty"><span class="em">🍽️</span>이날은 등록된 급식이 없어요' +
-      '<span class="sub">주말·공휴일·방학일 수 있어요</span></div>';
-  } else {
-    const rows = data.dishes.map(d =>
-      '<div class="msm-row"><span class="msm-dot" aria-hidden="true"></span>' +
-      '<span class="msm-nm">' + msEsc(d.n) + '</span>' +
-      (d.a ? '<span class="msm-al">' + msEsc(d.a) + '</span>' : '') +
-      '</div>'
-    ).join("");
-    body = '<div class="msm-list">' + rows + '</div>';
-  }
-  const kcal = data && data.ok && !data.empty && data.kcal
-    ? '<span class="msc-badge msm-kcal">' + msEsc(data.kcal) + ' kcal</span>' : "";
-  return '<div class="msc-card"><div class="msc-head"><h2 class="msc-title">' + title + '</h2>' +
-    kcal + '</div>' + body + '</div>';
-}
-
-function msmWeekCard(ymd) {
-  const dt = msmDate(ymd);
-  const dow = dt.getUTCDay();
-  const monday = msmShift(ymd, dow === 0 ? -6 : 1 - dow);
-  const pills = [0, 1, 2, 3, 4].map(i => {
-    const d = msmShift(monday, i);
-    const dd = msmDate(d);
-    const on = d === ymd;
-    return '<button type="button" class="msm-day' + (on ? " on" : "") + '" data-msm="day" data-ymd="' + d +
-      '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + (dd.getUTCMonth() + 1) + '월 ' + dd.getUTCDate() +
-      '일 식단"><span class="w">' + MSM_DOW[dd.getUTCDay()] + '</span><span class="d">' + dd.getUTCDate() + '</span></button>';
-  }).join("");
-  return '<div class="msc-card">' +
-    '<div class="msc-head"><h2 class="msc-title">이번 주 식단 빠르게 보기</h2></div>' +
-    '<div class="msm-week">' + pills + '</div>' +
-    '<p class="msm-foot">· 매일 나이스(NEIS)에서 인천미송초 식단을 자동으로 불러와요</p>' +
-    '</div>';
-}
-
 msMealSec.addEventListener("click", e => {
-  /* v3.10 — 전용 식단의 메뉴 읽기 · 날짜 이동 */
+  /* v3.10 — 식단의 메뉴 읽기 · 날짜 이동 (v4.5: 공용·전용 같은 마크업) */
   const ttsBtn = e.target.closest("[data-tts],[data-tts-memo]");
   if (ttsBtn) { ttsPlay(ttsBtn); return; }
   const pnav = e.target.closest("[data-pv-mnav]");
@@ -5868,12 +5824,13 @@ msMealSec.addEventListener("click", e => {
   const b = e.target.closest("[data-msm]");
   if (!b) return;
   const act = b.getAttribute("data-msm");
-  if (act === "prev") msmGo(msmShift(msMealYmd, -1));
-  else if (act === "next") msmGo(msmShift(msMealYmd, 1));
+  /* v4.5 — 전용 화면은 급식일만 건너뛰고, 공용은 하루씩(주말도 그대로 보여 준다) */
+  if (act === "prev") msmGo(msIsPro() ? pvMealStep(msMealYmd, -1) : msmShift(msMealYmd, -1));
+  else if (act === "next") msmGo(msIsPro() ? pvMealStep(msMealYmd, 1) : msmShift(msMealYmd, 1));
   else if (act === "today") msmGo(msmSeoulToday());
-  else if (act === "day") msmGo(b.getAttribute("data-ymd"));
   else if (act === "retry") {
     msmCache.delete(msMealYmd);
+    msmFail.delete(msMealYmd);
     try { localStorage.removeItem(MSM_LS + msMealYmd); } catch (err) {}
     renderMsMeal();
   }
@@ -6346,6 +6303,7 @@ msContactsSec.addEventListener("keydown", e => {
 msSubbarEl.addEventListener("click", e => {
   const b = e.target.closest("[data-sub]");
   if (!b) return;
+  if (hanipState.open) { hanipClose(); hanipHostEl = null; } /* v4.5 — 글씨쓰기 판은 먼저 접는다 */
   msSub = b.getAttribute("data-sub");
   renderMisong();
 });
@@ -7508,10 +7466,13 @@ function pvMealCard(o) {
     : '<div class="pv-mempty">' + pvEsc(o.miss) + "</div>";
   const note = o.note ? '<span class="pv-mnote">' + pvEsc(o.note) + "</span>" : "";
   /* v4.4 — 카드 하단 '글씨쓰기': 그 아이·그 날 식단으로 한입글씨 판을 연다(부장 → 식단 안에서만).
-     o.write 가 있을 때만 그린다 — 미송(공용)·다른 탭의 같은 카드에는 나오지 않는다. */
-  const writeBtn = o.write ? '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
-    (o.kg ? "건우" : "서아") + '">글씨쓰기</button></div>' : "";
-  return '<div class="pv-mcard' + (o.kg ? " kg" : "") + '">' +
+     o.write 가 있을 때만 그린다 — 미송(공용)·다른 탭의 같은 카드에는 나오지 않는다.
+     v4.5 — o.write 에 이름을 주면 그 이름의 식단으로 연다(미송). */
+  const writeWho = o.write === true ? (o.kg ? "건우" : "서아")
+    : (typeof o.write === "string" && o.write ? o.write : "");
+  const writeBtn = writeWho ? '<div class="pv-mfoot"><button type="button" class="pv-mwrite" data-hanip-open="' +
+    writeWho + '">글씨쓰기</button></div>' : "";
+  return '<div class="pv-mcard' + (o.kg ? " kg" : "") + (o.ms ? " ms" : "") + '">' +
     '<div class="pv-mhead">' +
       '<div class="pv-mtop"><span class="pv-mbadge">' + pvEsc(o.who) + "</span>" + note + "</div>" +
       '<div class="pv-mwhere">' + pvEsc(o.where) + "</div>" +
@@ -8932,7 +8893,7 @@ async function pvSaveMemo(manual) {
    인쇄는 숨은 iframe(#hanipSheet)으로 해서 단어 인쇄(#vocabPrint)와 섞이지 않게 했다. */
 const HANIP_CFG_KEY = "hanip:set:cfg";
 const HANIP_WORDS_KEY = "hanip:set:words";
-const HANIP_PAGE_KEY = (who, ymd) => "hanip:set:page:" + (who === "건우" ? "kg" : "sm") + ":" + ymd;
+const HANIP_PAGE_KEY = (who, ymd) => "hanip:set:page:" + (who === "건우" ? "kg" : who === "미송" ? "ms" : "sm") + ":" + ymd;
 const HANIP_PENS = [["ink", "연필"], ["red", "빨강"], ["orange", "주황"], ["green", "초록"], ["purple", "보라"]];
 const HANIP_WIDTHS = [[28, "가늘게", 4], [52, "보통", 8], [80, "굵게", 12], [120, "아주 굵게", 17]];
 const HANIP_GUIDES = [["faint", "흐린 글자"], ["order", "획순"], ["none", "안내 없음"]];
@@ -8953,6 +8914,15 @@ const hanipSaveCfg = () => hanipStore.set(HANIP_CFG_KEY, hanipCfg);
 const hanipWordsRaw = hanipStore.get(HANIP_WORDS_KEY, null);
 const hanipWords = hanipWordsRaw && Array.isArray(hanipWordsRaw.items) ? hanipWordsRaw : { items: [] };
 const hanipState = { open: false, mode: "meal", who: "서아", ymd: "", items: [], sel: 0, erasing: false, history: {} };
+/* v4.5 — 글씨쓰기 판을 그리는 자리: null이면 부장(#pvPanel), 미송에서 열면 #msMealSec */
+let hanipHostEl = null;
+const hanipBox = () => hanipHostEl || pvPanelEl;
+/* 탭 줄: 부장은 글씨쓰기 판에서 6탭을 접고(v4.4), 미송은 4탭을 그대로 두어
+   주간·안내·연락처로 넘어가면 판이 접히게 한다(v4.5). */
+function hanipChrome() {
+  if (pvTabsEl && !hanipHostEl) pvTabsEl.hidden = !!hanipState.open;
+  if (msSubbarEl) msSubbarEl.hidden = false;
+}
 const hanipChars = s => [...String(s == null ? "" : s)].filter(c => c.trim());
 const hanipUid = () => "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const hanipDish = (name, al) => ({ id: hanipUid(), name: String(name == null ? "" : name), al: Array.isArray(al) ? al.join(".") : String(al == null ? "" : al), ink: {} });
@@ -9100,6 +9070,7 @@ function hanipMenuItems(data) {
 function hanipMenuFor(who, ymd) {
   let data = null;
   if (who === "건우") data = KID_MEAL_KG[ymd] ? pvMealKG(ymd) : (kidMealCache.get(ymd) || null);
+  else if (who === "미송") data = msmVal(ymd); /* v4.5 — 인천미송초 중식(msmCache) */
   else data = pvMealSM(ymd);
   return hanipMenuItems(data);
 }
@@ -9118,12 +9089,18 @@ function hanipRemember(d) {
 function hanipChanged() { hanipSaveCurrent(); hanipUpdateChips(); hanipSyncActs(); }
 
 /* ---------- 열기 / 닫기 ---------- */
+/* v4.5 — 부장 식단(host 없음)과 미송 식단(host = #msMealSec) 두 군데서 연다 */
+function hanipOpenAt(who, host) {
+  hanipHostEl = host && host === msMealSec ? msMealSec : null;
+  hanipOpen(who);
+  if (!hanipState.open) hanipHostEl = null;
+}
 function hanipOpen(who) {
-  if (pvSub !== "meal") return;
+  if (hanipHostEl ? msSub !== "meal" : pvSub !== "meal") return;
   hanipState.open = true;
   hanipState.mode = "meal";
-  hanipState.who = who === "건우" ? "건우" : "서아";
-  hanipState.ymd = pvMealYmd;
+  hanipState.who = who === "건우" || who === "미송" ? who : "서아";
+  hanipState.ymd = hanipHostEl ? msMealYmd : pvMealYmd;
   hanipState.sel = 0;
   hanipState.history = {};
   hanipState.erasing = false;
@@ -9149,14 +9126,18 @@ function hanipOpen(who) {
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function hanipFetchMenu() {
-  if (hanipState.mode !== "meal" || hanipState.who !== "서아" || !hanipState.ymd) return;
+  const who = hanipState.who;
+  if (hanipState.mode !== "meal" || !hanipState.ymd) return;
+  if (who !== "서아" && who !== "미송") return;
   const ymd = hanipState.ymd;
-  pvMealFetch(ymd).then(v => {
-    if (!v || !hanipState.open || hanipState.mode !== "meal" || hanipState.ymd !== ymd || hanipState.who !== "서아") return;
+  const loading = who === "미송" ? msmFetch(ymd) : pvMealFetch(ymd);
+  loading.then(v => {
+    if (!v || !hanipState.open || hanipState.mode !== "meal" || hanipState.ymd !== ymd || hanipState.who !== who) return;
     if (hanipState.items.length) return;
-    hanipState.items = hanipMenuFor("서아", ymd).map(m => hanipDish(m.n, m.al));
-    if (!hanipState.items.length) return;
-    hanipStore.set(HANIP_PAGE_KEY("서아", ymd), { items: hanipState.items });
+    const items = hanipMenuFor(who, ymd).map(m => hanipDish(m.n, m.al));
+    if (!items.length) return;
+    hanipState.items = items;
+    hanipStore.set(HANIP_PAGE_KEY(who, ymd), { items: items });
     hanipRenderAll();
   }).catch(() => {});
 }
@@ -9172,6 +9153,15 @@ function hanipClose() {
   const sheet = document.getElementById("hanipSheet");
   if (sheet) sheet.remove();
   if (pvTabsEl) pvTabsEl.hidden = false;
+  if (msSubbarEl) msSubbarEl.hidden = false;
+}
+/* v4.5 — '← 식단': 열었던 자리(부장 카드 / 미송 식단)로 돌아간다 */
+function hanipBack() {
+  const fromMisong = !!hanipHostEl;
+  hanipClose();
+  hanipHostEl = null;
+  if (fromMisong) renderMsMeal();
+  else pvRenderPanel();
 }
 
 /* ---------- 화면 ---------- */
@@ -9181,8 +9171,9 @@ function hanipSeg(attr, opts, cur, body, extra) {
     '" aria-label="' + o[1] + '" title="' + o[1] + '">' + (body ? body(o) : o[1]) + "</button>").join("") + "</div>";
 }
 function hanipRenderAll() {
-  if (!hanipState.open || !pvPanelEl) return;
-  if (pvTabsEl) pvTabsEl.hidden = true;
+  const box = hanipBox();
+  if (!hanipState.open || !box) return;
+  hanipChrome();
   const list = hanipCurrentList();
   hanipState.sel = Math.max(0, Math.min(hanipState.sel, list.length - 1));
   const d = list[hanipState.sel] || null;
@@ -9253,25 +9244,28 @@ function hanipRenderAll() {
   }
   h += '<p class="hanip-note">쓴 글씨는 이 기기에만 저장돼요 · 학습지 인쇄도 할 수 있어요</p>';
   h += "</div>";
-  pvPanelEl.innerHTML = h;
+  hanipBox().innerHTML = h;
   hanipBindCells();
   hanipSyncActs();
 }
 function hanipRenderCells() {
-  if (!hanipState.open || !pvPanelEl) return;
+  const box0 = hanipBox();
+  if (!hanipState.open || !box0) return;
   const d = hanipCurrentList()[hanipState.sel];
-  const box = pvPanelEl.querySelector(".hanip-cells");
+  const box = box0.querySelector(".hanip-cells");
   if (!d || !box) return;
   box.innerHTML = hanipChars(d.name).map((ch, i) => hanipCellSVG(ch, d, i)).join("");
   hanipBindCells();
 }
 function hanipBindCells() {
   const d = hanipCurrentList()[hanipState.sel];
-  if (!d || !pvPanelEl) return;
-  [...pvPanelEl.querySelectorAll(".hanip-cells svg")].forEach((svg, i) => hanipBind(svg, d, i));
+  const box = hanipBox();
+  if (!d || !box) return;
+  [...box.querySelectorAll(".hanip-cells svg")].forEach((svg, i) => hanipBind(svg, d, i));
 }
 function hanipUpdateChips() {
-  const box = pvPanelEl && pvPanelEl.querySelector(".hanip-chips");
+  const root = hanipBox();
+  const box = root && root.querySelector(".hanip-chips");
   if (!box) return;
   const list = hanipCurrentList();
   [...box.children].forEach((b, i) => {
@@ -9284,11 +9278,12 @@ function hanipUpdateChips() {
   });
 }
 function hanipSyncActs() {
-  if (!pvPanelEl) return;
+  const root = hanipBox();
+  if (!root) return;
   const d = hanipCurrentList()[hanipState.sel];
-  const undo = pvPanelEl.querySelector("[data-hanip-undo]");
-  const clr = pvPanelEl.querySelector("[data-hanip-clear]");
-  const er = pvPanelEl.querySelector("[data-hanip-eraser]");
+  const undo = root.querySelector("[data-hanip-undo]");
+  const clr = root.querySelector("[data-hanip-clear]");
+  const er = root.querySelector("[data-hanip-eraser]");
   const h = d && hanipState.history[d.id];
   if (undo) undo.disabled = !(h && h.length);
   if (clr) clr.disabled = !(d && Object.values(d.ink || {}).some(a => a && a.length));
@@ -9363,7 +9358,7 @@ function hanipPick(i) {
   hanipState.sel = Math.max(0, Math.min(i, list.length - 1));
   hanipState.erasing = false;
   hanipRenderAll();
-  const on = pvPanelEl && pvPanelEl.querySelector(".hanip-chip.on");
+  const on = hanipBox() && hanipBox().querySelector(".hanip-chip.on");
   if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {} }
 }
 function hanipToggleMode() {
@@ -9378,7 +9373,7 @@ function hanipReplay() {
   if (hanipCfg.guide !== "order") { hanipCfg.guide = "order"; hanipSaveCfg(); }
   hanipRenderCells();
   hanipSyncActs();
-  if (pvPanelEl) [...pvPanelEl.querySelectorAll("[data-hanip-guide]")].forEach(b => {
+  if (hanipBox()) [...hanipBox().querySelectorAll("[data-hanip-guide]")].forEach(b => {
     b.setAttribute("aria-pressed", b.getAttribute("data-hanip-guide") === "order" ? "true" : "false");
   });
 }
@@ -9542,6 +9537,57 @@ function hanipPrint(withInk) {
   showToast(withInk ? "내 글씨 학습지를 인쇄합니다" : "빈 학습지를 인쇄합니다");
 }
 
+/* ---------- 글씨쓰기 판 클릭·담기 (v4.5 — 부장 식단과 미송 식단이 같은 함수를 쓴다) ---------- */
+function hanipClick(e) {
+  const t = e.target;
+  if (!t || !t.closest) return false;
+  const hOpen = t.closest("[data-hanip-open]");
+  if (hOpen) {
+    /* v4.5 — 어느 화면에서 누르는지(부장 식단·미송 식단)에 따라 판을 그릴 자리를 정한다 */
+    hanipOpenAt(hOpen.getAttribute("data-hanip-open"), t.closest("#msMealSec") ? msMealSec : null);
+    return true;
+  }
+  if (t.closest("[data-hanip-back]")) { hanipBack(); return true; }
+  if (t.closest("[data-hanip-mode]")) { hanipToggleMode(); return true; }
+  const hPick = t.closest("[data-hanip-pick]");
+  if (hPick) { hanipPick(Number(hPick.getAttribute("data-hanip-pick"))); return true; }
+  const hStep = t.closest("[data-hanip-step]");
+  if (hStep) { hanipPick(hanipState.sel + Number(hStep.getAttribute("data-hanip-step"))); return true; }
+  if (t.closest("[data-hanip-replay]")) { hanipReplay(); return true; }
+  if (t.closest("[data-hanip-clear]")) { hanipClearAll(); return true; }
+  if (t.closest("[data-hanip-eraser]")) { hanipState.erasing = !hanipState.erasing; hanipSyncActs(); return true; }
+  if (t.closest("[data-hanip-undo]")) { hanipUndo(); return true; }
+  if (t.closest("[data-hanip-edit]")) { hanipOpenEditor(); return true; }
+  const hPrint = t.closest("[data-hanip-print]");
+  if (hPrint) { hanipPrint(hPrint.getAttribute("data-hanip-print") === "ink"); return true; }
+  const hGuide = t.closest("[data-hanip-guide]");
+  if (hGuide) { hanipCfg.guide = hGuide.getAttribute("data-hanip-guide"); hanipSaveCfg(); hanipRenderAll(); return true; }
+  const hGrid = t.closest("[data-hanip-grid]");
+  if (hGrid) { hanipCfg.grid = hGrid.getAttribute("data-hanip-grid"); hanipSaveCfg(); hanipRenderAll(); return true; }
+  const hPen = t.closest("[data-hanip-pen]");
+  if (hPen) { hanipCfg.pen = hPen.getAttribute("data-hanip-pen"); hanipSaveCfg(); hanipRenderAll(); return true; }
+  const hWidth = t.closest("[data-hanip-width]");
+  if (hWidth) { hanipCfg.width = Number(hWidth.getAttribute("data-hanip-width")) || 52; hanipSaveCfg(); hanipRenderAll(); return true; }
+  return false;
+}
+/* 자유 낱말 담기 */
+function hanipSubmit(e) {
+  const form = e.target && e.target.closest ? e.target.closest(".hanip-addw") : null;
+  if (!form) return false;
+  e.preventDefault();
+  const inp = form.querySelector("input");
+  const v = inp ? inp.value.trim() : "";
+  if (!v) return true;
+  if (hanipState.mode !== "words") { hanipSaveCurrent(); hanipState.mode = "words"; }
+  hanipWords.items.unshift(hanipDish(v));
+  hanipState.sel = 0;
+  hanipState.erasing = false;
+  hanipState.history = {};
+  hanipSaveCurrent();
+  hanipRenderAll();
+  return true;
+}
+
 /* ---- 이벤트 ---- */
 if (pvFormEl) pvFormEl.addEventListener("submit", pvUnlock);
 if (pvLockBtnEl) pvLockBtnEl.addEventListener("click", () => { pvLockNow(); });
@@ -9566,30 +9612,8 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
 });
 if (pvPanelEl) {
   pvPanelEl.addEventListener("click", e => {
-    /* v4.4 — 한입글씨(글씨쓰기): 열기·돌아가기·낱말 고르기·펜·안내·인쇄 */
-    const hOpen = e.target.closest("[data-hanip-open]");
-    if (hOpen) { hanipOpen(hOpen.getAttribute("data-hanip-open")); return; }
-    if (e.target.closest("[data-hanip-back]")) { hanipClose(); pvRenderPanel(); return; }
-    if (e.target.closest("[data-hanip-mode]")) { hanipToggleMode(); return; }
-    const hPick = e.target.closest("[data-hanip-pick]");
-    if (hPick) { hanipPick(Number(hPick.getAttribute("data-hanip-pick"))); return; }
-    const hStep = e.target.closest("[data-hanip-step]");
-    if (hStep) { hanipPick(hanipState.sel + Number(hStep.getAttribute("data-hanip-step"))); return; }
-    if (e.target.closest("[data-hanip-replay]")) { hanipReplay(); return; }
-    if (e.target.closest("[data-hanip-clear]")) { hanipClearAll(); return; }
-    if (e.target.closest("[data-hanip-eraser]")) { hanipState.erasing = !hanipState.erasing; hanipSyncActs(); return; }
-    if (e.target.closest("[data-hanip-undo]")) { hanipUndo(); return; }
-    if (e.target.closest("[data-hanip-edit]")) { hanipOpenEditor(); return; }
-    const hPrint = e.target.closest("[data-hanip-print]");
-    if (hPrint) { hanipPrint(hPrint.getAttribute("data-hanip-print") === "ink"); return; }
-    const hGuide = e.target.closest("[data-hanip-guide]");
-    if (hGuide) { hanipCfg.guide = hGuide.getAttribute("data-hanip-guide"); hanipSaveCfg(); hanipRenderAll(); return; }
-    const hGrid = e.target.closest("[data-hanip-grid]");
-    if (hGrid) { hanipCfg.grid = hGrid.getAttribute("data-hanip-grid"); hanipSaveCfg(); hanipRenderAll(); return; }
-    const hPen = e.target.closest("[data-hanip-pen]");
-    if (hPen) { hanipCfg.pen = hPen.getAttribute("data-hanip-pen"); hanipSaveCfg(); hanipRenderAll(); return; }
-    const hWidth = e.target.closest("[data-hanip-width]");
-    if (hWidth) { hanipCfg.width = Number(hWidth.getAttribute("data-hanip-width")) || 52; hanipSaveCfg(); hanipRenderAll(); return; }
+    /* v4.4 — 한입글씨(글씨쓰기): 열기·돌아가기·낱말 고르기·펜·안내·인쇄 (v4.5: 미송 식단과 같은 처리) */
+    if (hanipClick(e)) return;
     /* v3.4 — 단어: 읽기 · 추가/수정/삭제 · 인쇄 */
     /* v3.7 — 단어·뜻·예문 각각의 스피커 아이콘으로 그 부분만 읽기 */
     const vPart = e.target.closest("[data-vocab-part]");
@@ -9667,21 +9691,8 @@ if (pvPanelEl) {
   pvPanelEl.addEventListener("input", e => {
     if (e.target && e.target.id === "pvMemo") pvMemoInput();
   });
-  /* v4.4 — 자유 낱말 담기 */
-  pvPanelEl.addEventListener("submit", e => {
-    if (!e.target.closest(".hanip-addw")) return;
-    e.preventDefault();
-    const inp = e.target.querySelector("input");
-    const v = inp ? inp.value.trim() : "";
-    if (!v) return;
-    if (hanipState.mode !== "words") { hanipSaveCurrent(); hanipState.mode = "words"; }
-    hanipWords.items.unshift(hanipDish(v));
-    hanipState.sel = 0;
-    hanipState.erasing = false;
-    hanipState.history = {};
-    hanipSaveCurrent();
-    hanipRenderAll();
-  });
+  /* v4.4 — 자유 낱말 담기 (v4.5: 함수로 빼서 미송 식단도 함께 쓴다) */
+  pvPanelEl.addEventListener("submit", e => { hanipSubmit(e); });
   pvPanelEl.addEventListener("toggle", e => {
     /* v4.1 — 읽기 설정(⚙) 펼침 상태 기억 */
     const d = e.target;
@@ -9717,6 +9728,12 @@ if (pvPanelEl) {
       if (f) vocabSaveEdit(f.getAttribute("data-vocab-editform"));
     }
   });
+}
+
+/* v4.5 — 미송 → 식단(공용) 안에서도 글씨쓰기 판을 쓴다. 화면이 다시 그려져도 문서에 한 번만 건다. */
+if (msMealSec) {
+  msMealSec.addEventListener("click", e => { hanipClick(e); });
+  msMealSec.addEventListener("submit", e => { hanipSubmit(e); });
 }
 
 /* 새로고침해도 같은 탭(세션) 안에서는 다시 잠기지 않게 — 세션에만 키를 남긴다.
@@ -9798,7 +9815,7 @@ function renderStatus() {
 function setView(v) {
   if (v === "private" && !setMeOn) return; /* v2.11 — 기본 주소에서는 부장 화면으로 갈 수 없다 */
   if (v === curView) return;
-  if (v !== "private" && hanipState.open) hanipClose(); /* v4.4 — 부장 탭을 떠나면 글씨쓰기 판을 정리 */
+  if (hanipState.open) { hanipClose(); hanipHostEl = null; } /* v4.4 — 부장 탭을 떠나면 글씨쓰기 판을 정리 (v4.5: 미송 식단 판 포함, 다른 탭으로 가면 항상 닫한다) */
   curView = v;
   const isAtt = v === "attendance";
   const isMs = v === "misong";
