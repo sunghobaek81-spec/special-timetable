@@ -5966,9 +5966,15 @@ function mswRowsOf(gd, cls) {
 
 function mswDayDetails(gd) {
   return MSW_DAYS.map((d, di) => {
+    let holDone = false;
     const items = gd.schedule.map(p => {
       const raw = p.subj[di] || "";
       if (!raw) return "";
+      if (raw === "성탄절") {
+        if (holDone) return "";
+        holDone = true;
+        return "<li><b>성탄절</b></li>";
+      }
       const cont = p.content[di] || "";
       const page = p.page[di] || "";
       const name = raw.replace(/^(이야기|기억)\d-\d$/, "$1");
@@ -6033,7 +6039,7 @@ function renderMsWeek() {
   const rows = mswRowsOf(gd, mswClass).slice();
   while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
   let total = 0;
-  rows.forEach(r => { total += r.filter(Boolean).length; });
+  rows.forEach(r => { total += r.filter(c => c && c[0] && c[0] !== "성탄절").length; });
 
   let table = '<table class="msw-table"><colgroup><col style="width:26px"><col><col><col><col><col></colgroup>' +
     '<thead><tr><th class="p">교시</th>' + MSW_DAYS.map(d => "<th>" + d + "</th>").join("") + "</tr></thead><tbody>";
@@ -7529,7 +7535,7 @@ function pvRenderWeek() {
   const rows = mswRowsOf(gd, cls).slice();
   while (rows.length > 1 && rows[rows.length - 1].every(c => !c || !c[0])) rows.pop();
   let total = 0;
-  rows.forEach(r => { total += r.filter(Boolean).length; });
+  rows.forEach(r => { total += r.filter(c => c && c[0] && c[0] !== "성탄절").length; });
   let table = '<table class="msw-table"><colgroup><col style="width:30px"><col><col><col><col><col></colgroup>' +
     '<thead><tr><th class="p">교시</th>' + MSW_DAYS.map(d => "<th>" + d + "</th>").join("") + "</tr></thead><tbody>";
   rows.forEach((r, i) => {
