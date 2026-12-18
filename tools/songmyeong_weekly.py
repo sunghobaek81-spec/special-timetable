@@ -89,7 +89,7 @@ def g1_detail(page):
                 continue
             body = items[1:]
             page_txt = ""
-            if body and body[-1].rstrip().endswith("쪽"):
+            if body and (body[-1].rstrip().endswith("쪽") or body[-1].strip() in ("-", "－")):
                 page_txt = body[-1].strip()
                 body = body[:-1]
             subj.append(items[0].replace(" ", ""))
@@ -105,13 +105,37 @@ def g1_detail(page):
         t = t.replace("가정", "").replace("통신", "").strip()
         if t:
             bullets.append(t)
+    # 12/25(금) 성탄절처럼 금요일 열이 세로 글씨 공휴일 안내면 종일 공휴일로 정리한다
+    fri_txt = "".join(x["text"] for (p, d), arr in cells.items() if d == 4 for x in arr)
+    is_holiday_fri = ("크리스마스" in fri_txt) or any(("성탄절" in b and "25일" in b) for b in bullets)
+    if is_holiday_fri:
+        for row in sched:
+            row["subj"][4] = "성탄절"
+            row["content"][4] = ""
+            row["page"][4] = ""
     return sched, bullets
 
 
 def g1_classes(page):
-    """2쪽 반별 시간표 → {'1': [[[과목, ''], ...5일], ...5교시]} (단어 좌표 기반)"""
+    """2쪽 반별 시간표 → {'1': [[[과목, ''], ...5일], ...5교시]} (글자 좌표 기반).
+
+    같은 줄에 붙어 나오는 이웃 칸 글자(예: '국어'+'창(진)')를 칸 경계로 나누기 위해
+    단어가 아니라 글자(rawdict) 단위로 각 요일 칸·교시 칸에 배정한다. 금요일 열이
+    '크리스마스'처럼 세로 글씨 공휴일이면 그 열은 '성탄절'로 채운다.
+    """
     ws = page.get_text("words")
     ws.sort(key=lambda w: (round(w[1], 1), w[0]))
+    raw = page.get_text("rawdict")
+    chars = []
+    for blk in raw.get("blocks", []):
+        for ln in blk.get("lines", []):
+            for sp in ln.get("spans", []):
+                for ch in sp.get("chars", []):
+                    c = ch.get("c", "")
+                    if c.strip():
+                        x0, y0, x1, y1 = ch["bbox"]
+                        chars.append((c, x0, y0, x1, y1))
+
     blocks = []
     for i, w in enumerate(ws):
         if w[4] == "1학년":
@@ -121,29 +145,85 @@ def g1_classes(page):
                     break
     out = {}
     for b in blocks:
-        heads = [w for w in ws if w[4] in DAYS and abs(w[1] - (b["y"] + 37.2)) < 10
-                 and b["x"] - 35 <= w[0] <= b["x"] + 120]
+        heads = [w for w in ws if w[4] in DAYS and abs(w[1] - (b["y"] + 37.2)) < 12
+                 and b["x"] - 40 <= w[0] <= b["x"] + 140]
         heads.sort(key=lambda w: w[0])
         if len(heads) < 5:
             continue
         centers = [(w[0] + w[2]) / 2 for w in heads[:5]]
-        row_y = {}
+        bounds = [centers[0] - (centers[1] - centers[0]) / 2]
+        for k in range(4):
+            bounds.append((centers[k] + centers[k + 1]) / 2)
+        bounds.append(centers[4] + (centers[4] - centers[3]) / 2)
+
+        rowlab = {}
         for w in ws:
-            if not (b["y"] + 45 < w[1] < b["y"] + 165):
+            if re.match(r"^[1-5]$", w[4]) and w[0] < centers[0] - 12 and w[0] > b["x"] - 60 \
+                    and b["y"] + 35 < w[1] < b["y"] + 180:
+                rowlab.setdefault(int(w[4]), (w[1] + w[3]) / 2)
+        if len(rowlab) < 5:
+            continue
+        rc = [rowlab[k] for k in range(1, 6)]
+        rb = [rc[0] - (rc[1] - rc[0]) / 2]
+        for k in range(4):
+            rb.append((rc[k] + rc[k + 1]) / 2)
+        rb.append(rc[4] + (rc[4] - rc[3]) / 2)
+
+        cell = {}
+        fri_raw = []
+        for (c, x0, y0, x1, y1) in chars:
+            xc, yc = (x0 + x1) / 2, (y0 + y1) / 2
+            if yc < rb[0] or yc > rb[5]:
                 continue
-            if w[4] in ("1", "2", "3", "4", "5") and w[0] < centers[0] - 12:
-                row_y[int(w[4])] = w[1]
+            p = None
+            for k in range(5):
+                if rb[k] <= yc < rb[k + 1]:
+                    p = k + 1
+                    break
+            if p is None:
+                continue
+            d = None
+            for k in range(5):
+                if bounds[k] <= xc < bounds[k + 1]:
+                    d = k
+                    break
+            if d is None:
+                continue
+            if d == 4:
+                fri_raw.append(c)
+            cell.setdefault((p, d), []).append((c, x0, y0, x1))
+
+        def cell_text(p, d):
+            arr = cell.get((p, d), [])
+            if not arr:
+                return ""
+            arr.sort(key=lambda t: (round(t[2] / 3), t[1]))
+            lines, cur, cy = [], [], None
+            for c, x0, y0, x1 in arr:
+                if cy is None or abs(y0 - cy) < 4:
+                    cur.append(c)
+                    cy = y0 if cy is None else cy
+                else:
+                    lines.append("".join(cur)); cur = [c]; cy = y0
+            if cur:
+                lines.append("".join(cur))
+            return " ".join(lines).strip()
+
+        holiday_fri = ("크리스마스" in "".join(fri_raw)) or ("성탄절" in "".join(fri_raw))
         rows = []
         for p in range(1, 6):
-            row = [None] * 5
-            ry = row_y.get(p)
-            if ry is not None:
-                for w in ws:
-                    if abs(w[1] - ry) < 5 and w[0] > centers[0] - 12:
-                        c = (w[0] + w[2]) / 2
-                        d = min(range(5), key=lambda i: abs(centers[i] - c))
-                        if abs(centers[d] - c) < 16:
-                            row[d] = [w[4].replace(" ", ""), ""]
+            row = []
+            for d in range(5):
+                if d == 4 and holiday_fri:
+                    row.append(None)
+                    continue
+                t = cell_text(p, d).replace(" ", "")
+                if t in ("", "-", "－", "X", "×"):
+                    row.append(None)
+                else:
+                    row.append([t, ""])
+            if holiday_fri and any(row[k] for k in range(4)):
+                row[4] = ["성탄절", ""]
             rows.append(row)
         out[b["cls"]] = rows
     return out
@@ -186,6 +266,97 @@ def hwpx_tables(path):
     return tables
 
 
+def hwpx_class_grids(path):
+    """4학년 HWPX의 '교육과정운영 주간계획' 표에서 반별 시간표 중첩 표를 격자로 읽는다.
+    rowSpan·colSpan을 펼쳐 병합 칸(예: 금요일 '성탄절')이 모든 행에 들어오게 한다."""
+    NS = {"hp": "http://www.hancom.co.kr/hwpml/2011/paragraph"}
+    TXT = "{http://www.hancom.co.kr/hwpml/2011/paragraph}t"
+    TBL = "{http://www.hancom.co.kr/hwpml/2011/paragraph}tbl"
+    z = zipfile.ZipFile(path)
+    root = ET.fromstring(z.read("Contents/section0.xml"))
+
+    def grid(tbl):
+        g = {}
+        for tr in tbl.findall("hp:tr", NS):
+            for tc in tr.findall("hp:tc", NS):
+                addr = tc.find("hp:cellAddr", NS)
+                span = tc.find("hp:cellSpan", NS)
+                if addr is None:
+                    continue
+                r = int(addr.get("rowAddr"))
+                c = int(addr.get("colAddr"))
+                rs = int(span.get("rowSpan")) if span is not None else 1
+                cs = int(span.get("colSpan")) if span is not None else 1
+                txt = "\n".join(t.text or "" for t in tc.iter(TXT))
+                for dr in range(rs):
+                    for dc in range(cs):
+                        g[(r + dr, c + dc)] = txt.strip()
+        return g
+
+    out = {}
+    for tbl in root.iter(TBL):
+        trs = tbl.findall("hp:tr", NS)
+        if not trs:
+            continue
+        head = "".join(t.text or "" for t in trs[0].iter(TXT))
+        if "교육과정운영" not in head:
+            continue
+        for ri in range(len(trs) - 1):
+            names = {}
+            for tc in trs[ri].findall("hp:tc", NS):
+                addr = tc.find("hp:cellAddr", NS)
+                txt = "".join(t.text or "" for t in tc.iter(TXT)).strip()
+                m = re.match(r"^4학년\s*(\d+)반$", txt)
+                if m and addr is not None:
+                    names[int(addr.get("colAddr"))] = m.group(1)
+            if not names:
+                continue
+            for tc in trs[ri + 1].findall("hp:tc", NS):
+                addr = tc.find("hp:cellAddr", NS)
+                if addr is None:
+                    continue
+                col = int(addr.get("colAddr"))
+                if col not in names:
+                    continue
+                nt = tc.find(".//hp:tbl", NS)
+                if nt is not None:
+                    out[names[col]] = grid(nt)
+    return out
+
+
+def parse_class_grid(g):
+    """반별 시간표 격자 → [[[과목, ''], ...5일], ...] (6교시까지, 빈 칸·'-'는 None)"""
+    maxr = max(r for r, c in g)
+    maxc = max(c for r, c in g)
+    hdr = None
+    for r in range(maxr + 1):
+        if any(DAYS[d] in (g.get((r, d + 1), "") or "") for d in range(5)):
+            hdr = r
+            break
+    if hdr is None:
+        return []
+    rows = []
+    for r in range(hdr + 1, maxr + 1):
+        if not re.match(r"^[1-6]$", (g.get((r, 0), "") or "").strip()):
+            continue
+        row = []
+        for d in range(5):
+            t = (g.get((r, d + 1), "") or "").strip()
+            t = t.replace("\n", "")
+            if t in ("", "-", "－"):
+                row.append(None)
+            elif t in ("성탄절", "크리스마스"):
+                row.append(["성탄절", ""])
+            else:
+                row.append([t, ""])
+        rows.append(row)
+    # 공휴일(성탄절) 열은 월~목 수업이 있는 행에만 채우고, 빈 6교시 행 등은 그대로 둔다
+    for row in rows:
+        if row[4] is not None and row[4][0] == "성탄절" and not any(row[k] for k in range(4)):
+            row[4] = None
+    return rows
+
+
 def parse_class_body(body):
     toks = [t.strip() for t in body.split("\n") if t.strip()]
     vals = []
@@ -221,7 +392,7 @@ def parse_class_body(body):
 
 def g4_weekly(path):
     tabs = hwpx_tables(path)
-    detail_rows, class_bodies, notice = None, [], ""
+    detail_rows, notice = None, ""
     for rows in tabs:
         head = " ".join(c["t"].replace("\n", "") for r in rows for c in r)
         for r in rows:
@@ -231,16 +402,6 @@ def g4_weekly(path):
         if "과 목" in head and "학  습  내  용" in head:
             detail_rows = rows
             continue
-        txt_all = "\n".join(c["t"] for r in rows for c in r)
-        if "교육과정운영" in txt_all:
-            for i, r in enumerate(rows):
-                names = [c["t"].replace("\n", "").replace(" ", "") for c in r]
-                hits = [bool(re.match(r"^4학년\d+반$", n)) for n in names]
-                if sum(hits) >= 2:
-                    bodies = rows[i + 1]
-                    for j, n in enumerate(names):
-                        if hits[j] and j < len(bodies):
-                            class_bodies.append((n.replace("4학년", "").replace("반", ""), bodies[j]["t"]))
 
     # 주간학습안내 상세 (colAddr 0=과목,1=단원,2=학습내용,4=쪽수,5=차시,6=비고)
     grouped, cur = [], None
@@ -269,8 +430,8 @@ def g4_weekly(path):
         })
 
     classes = {}
-    for nm, body in class_bodies:
-        classes[nm] = parse_class_body(body)
+    for nm, g in hwpx_class_grids(path).items():
+        classes[nm] = parse_class_grid(g)
 
     # 문항 내 줄바꿈은 '-' 로 시작하는 하위 항목이므로 줄 단위로 살린다
     notice_items = []
@@ -286,13 +447,13 @@ def main():
     sched, classes1, notice1 = g1_weekly(g1_pdf)
     grouped4, classes4, notice4 = g4_weekly(g4_hwpx)
     data = {
-        "week": "12월 19주",
-        "range": "12.14(월) ~ 12.18(금)",
+        "week": "12월 20주",
+        "range": "12.21(월) ~ 12.25(금)",
         "posted": "2026-12-11",
         "grades": {
             "1": {
                 "kind": "class",
-                "title": "2026학년도 1학년 2학기 주간학습안내 12월14일-12월18일(19주)",
+                "title": "2026학년도 1학년 2학기 주간학습안내 12월21일-12월25일(20주)",
                 "classes": classes1,
                 "schedule": sched,
                 "notice": notice1,
@@ -300,7 +461,7 @@ def main():
             },
             "4": {
                 "kind": "class",
-                "title": "4학년 2학기 12월 19주 주간학습안내(12월14일-12월18일)",
+                "title": "4학년 2학기 12월 20주 주간학습안내(12월21일-12월25일)",
                 "classes": classes4,
                 "subjects": grouped4,
                 "notice": notice4,
