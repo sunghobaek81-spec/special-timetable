@@ -53,8 +53,22 @@ def lines_of_page(page):
     return out
 
 
+def _holiday_of(text):
+    """세로 글씨·줄바꿈으로 흩어진 공휴일 이름을 찾는다."""
+    t = (text or "").replace(" ", "").replace("\n", "")
+    if "겨울방학" in t:
+        return "겨울방학"
+    if "성탄절" in t or "크리스마스" in t:
+        return "성탄절"
+    return ""
+
+
 def g1_detail(page):
-    """1쪽 학년 공통 주간학습안내 → (교시별 표, 가정통신 문항)"""
+    """1쪽 학년 공통 주간학습안내 → (교시별 표, 가정통신 문항)
+
+    교시 라벨 위아래 위치가 주마다 달라도 되도록, 라벨 중심 사이의 중간값으로
+    교시 블록을 나눈다. 목·금 열에 세로 글씨 공휴일(겨울방학 등)이 있으면 두 열을
+    모두 그 공휴일로 채우고, 금요일만 공휴일(성탄절)인 주는 금요일만 채운다."""
     ls = lines_of_page(page)
     heads = [l for l in ls if l["text"].startswith(DAYS[0]) and "(" in l["text"]]
     if len(heads) == 5:
@@ -68,19 +82,66 @@ def g1_detail(page):
             label_y.append((int(t[0]), l["y"] + 5))
     label_y.sort()
 
+    top = 152
+    bottom = None
+    for l in ls:
+        if l["y"] > (label_y[-1][1] if label_y else 600) and (
+                l["text"].lstrip().startswith("★") or l["text"].startswith("♠")
+                or (l["x0"] < 100 and l["text"].replace(" ", "") in ("가정", "통신", "가정통신"))):
+            bottom = l["y"] - 2
+            break
+    if bottom is None:
+        bottom = 672
+
+    cuts = [top]
+    for k in range(len(label_y) - 1):
+        cuts.append((label_y[k][1] + label_y[k + 1][1]) / 2)
+    cuts.append(bottom + 1)
+
     cells = {}
     for l in ls:
-        if l["y"] < 155 or l["y"] > 672 or l["x0"] < 100:
+        if l["y"] < top or l["y"] > bottom or l["x0"] < 100:
             continue
         day = min(range(5), key=lambda d: abs(centers[d] - (l["x0"] + l["x1"]) / 2))
-        # 교시 라벨 세로 중심에 가장 가까운 교시로 배정(셀 내용은 라벨 중심에 세로 정렬)
-        period = min(label_y, key=lambda py: abs(py[1] - (l["y"] + 5)))[0]
+        period = 5
+        for k in range(5):
+            if cuts[k] <= l["y"] < cuts[k + 1]:
+                period = k + 1
+                break
         cells.setdefault((period, day), []).append(l)
+
+    # 가정통신 영역은 좌측 라벨(가정/통신)을 빼고 통째로 읽어 '★' 단위로 나눈다
+    box = page.get_textbox(pymupdf.Rect(100, bottom - 4, 560, 815))
+    bullets = []
+    for chunk in box.split("★"):
+        t = norm("".join(chunk.split("\n")))
+        t = t.replace("가정", "").replace("통신", "").strip()
+        if t:
+            bullets.append(t)
+
+    # 목/금 열의 세로 글씨 공휴일(겨울방학 등) 판별
+    d3_txt = "".join(x["text"] for (p, d), arr in cells.items() if d == 3 for x in arr)
+    d4_txt = "".join(x["text"] for (p, d), arr in cells.items() if d == 4 for x in arr)
+    hol3, hol4 = _holiday_of(d3_txt), _holiday_of(d4_txt)
+    if not hol3 and _holiday_of(d3_txt + d4_txt) == "겨울방학":
+        hol3 = "겨울방학"
+    if not hol3 and not hol4 and any(("성탄절" in b and "25일" in b) for b in bullets):
+        hol4 = "성탄절"
+    hol_days = {}
+    if hol3:
+        hol_days = {3: hol3, 4: hol3}
+    elif hol4:
+        hol_days = {4: hol4}
 
     sched = []
     for p in range(1, 6):
         subj, content, pg = [], [], []
         for d in range(5):
+            if d in hol_days:
+                subj.append(hol_days[d])
+                content.append("")
+                pg.append("")
+                continue
             items = [x["text"] for x in cells.get((p, d), [])]
             if not items:
                 subj.append("")
@@ -96,23 +157,6 @@ def g1_detail(page):
             content.append(norm(" ".join(body)))
             pg.append(page_txt)
         sched.append({"p": p, "subj": subj, "content": content, "page": pg})
-
-    # 가정통신 영역은 좌측 라벨(가정/통신)을 빼고 통째로 읽어 '★' 단위로 나눈다
-    box = page.get_textbox(pymupdf.Rect(100, 676, 560, 815))
-    bullets = []
-    for chunk in box.split("★"):
-        t = norm("".join(chunk.split("\n")))
-        t = t.replace("가정", "").replace("통신", "").strip()
-        if t:
-            bullets.append(t)
-    # 12/25(금) 성탄절처럼 금요일 열이 세로 글씨 공휴일 안내면 종일 공휴일로 정리한다
-    fri_txt = "".join(x["text"] for (p, d), arr in cells.items() if d == 4 for x in arr)
-    is_holiday_fri = ("크리스마스" in fri_txt) or any(("성탄절" in b and "25일" in b) for b in bullets)
-    if is_holiday_fri:
-        for row in sched:
-            row["subj"][4] = "성탄절"
-            row["content"][4] = ""
-            row["page"][4] = ""
     return sched, bullets
 
 
@@ -170,7 +214,7 @@ def g1_classes(page):
         rb.append(rc[4] + (rc[4] - rc[3]) / 2)
 
         cell = {}
-        fri_raw = []
+        hol_raw = {3: [], 4: []}
         for (c, x0, y0, x1, y1) in chars:
             xc, yc = (x0 + x1) / 2, (y0 + y1) / 2
             if yc < rb[0] or yc > rb[5]:
@@ -189,8 +233,8 @@ def g1_classes(page):
                     break
             if d is None:
                 continue
-            if d == 4:
-                fri_raw.append(c)
+            if d in hol_raw:
+                hol_raw[d].append(c)
             cell.setdefault((p, d), []).append((c, x0, y0, x1))
 
         def cell_text(p, d):
@@ -209,12 +253,15 @@ def g1_classes(page):
                 lines.append("".join(cur))
             return " ".join(lines).strip()
 
-        holiday_fri = ("크리스마스" in "".join(fri_raw)) or ("성탄절" in "".join(fri_raw))
+        h3 = _holiday_of("".join(hol_raw[3]))
+        h4 = _holiday_of("".join(hol_raw[4]))
+        if not h3 and _holiday_of("".join(hol_raw[3] + hol_raw[4])) == "겨울방학":
+            h3 = "겨울방학"
         rows = []
         for p in range(1, 6):
             row = []
             for d in range(5):
-                if d == 4 and holiday_fri:
+                if (h3 and d in (3, 4)) or (not h3 and h4 and d == 4):
                     row.append(None)
                     continue
                 t = cell_text(p, d).replace(" ", "")
@@ -222,8 +269,12 @@ def g1_classes(page):
                     row.append(None)
                 else:
                     row.append([t, ""])
-            if holiday_fri and any(row[k] for k in range(4)):
-                row[4] = ["성탄절", ""]
+            if h3:
+                if any(row[k] for k in range(3)):
+                    row[3] = [h3, ""]
+                    row[4] = [h3, ""]
+            elif h4 and any(row[k] for k in range(4)):
+                row[4] = [h4, ""]
             rows.append(row)
         out[b["cls"]] = rows
     return out
@@ -243,6 +294,36 @@ def hwpx_tables(path):
     root = ET.fromstring(z.read("Contents/section0.xml"))
     tables = []
 
+    def cell_text(tc):
+        """셀 안의 문단을 한 줄씩 이어 붙인다(문단 안에서 나뉜 <hp:t> 조각은 붙여 읽는다).
+        셀 안에 중첩된 표(tbl)의 글자는 빼고 이 셀의 문단만 읽는다."""
+        paras = []
+
+        def collect(e, out):
+            for ch in e:
+                tag = ch.tag.split("}")[-1]
+                if tag == "tbl":
+                    continue
+                if tag == "t":
+                    out.append(ch.text or "")
+                else:
+                    collect(ch, out)
+
+        def walk_paras(e):
+            for ch in e:
+                tag = ch.tag.split("}")[-1]
+                if tag == "tbl":
+                    continue
+                if tag == "p":
+                    buf = []
+                    collect(ch, buf)
+                    paras.append("".join(buf))
+                else:
+                    walk_paras(ch)
+
+        walk_paras(tc)
+        return "\n".join(paras)
+
     def walk(elem):
         for child in elem:
             if child.tag.split("}")[1] == "tbl":
@@ -250,7 +331,7 @@ def hwpx_tables(path):
                 for tr in child.findall("hp:tr", NS):
                     cells = []
                     for tc in tr.findall("hp:tc", NS):
-                        txt = "\n".join((t.text or "") for t in tc.iter("{%s}t" % NS["hp"]))
+                        txt = cell_text(tc)
                         span = tc.find("hp:cellSpan", NS)
                         addr = tc.find("hp:cellAddr", NS)
                         cells.append({
@@ -324,8 +405,21 @@ def hwpx_class_grids(path):
     return out
 
 
+def _holiday_word(t):
+    tt = (t or "").replace(" ", "").replace("\n", "")
+    if "겨울방학" in tt:
+        return "겨울방학"
+    if "성탄절" in tt or "크리스마스" in tt:
+        return "성탄절"
+    return ""
+
+
 def parse_class_grid(g):
-    """반별 시간표 격자 → [[[과목, ''], ...5일], ...] (6교시까지, 빈 칸·'-'는 None)"""
+    """반별 시간표 격자 → [[[과목, ''], ...5일], ...] (6교시까지, 빈 칸·'-'는 None)
+
+    짧은 주에는 원문이 요일 열을 줄여 쓰기도 한다(예: 월·화·수·겨울방학).
+    요일 이름 대신 공휴일 이름이 적힌 열은 앞선 요일 다음의 남은 요일 모두에
+    그 공휴일을 펼쳐 넣는다(겨울방학 → 목·금)."""
     maxr = max(r for r, c in g)
     maxc = max(c for r, c in g)
     hdr = None
@@ -335,25 +429,45 @@ def parse_class_grid(g):
             break
     if hdr is None:
         return []
+    col_days, seen_days = {}, {}
+    for c in range(1, maxc + 1):
+        h = (g.get((hdr, c), "") or "").replace("\n", "").replace(" ", "")
+        for d, name in enumerate(DAYS):
+            if h.startswith(name):
+                seen_days[name] = d
+                col_days[c] = [d]
+                break
+        else:
+            hw = _holiday_word(h)
+            if hw:
+                used = sorted(seen_days.values())
+                start = (used[-1] + 1) if used else 0
+                col_days[c] = list(range(start, 5))
+                for d in col_days[c]:
+                    seen_days[DAYS[d]] = d
     rows = []
     for r in range(hdr + 1, maxr + 1):
         if not re.match(r"^[1-6]$", (g.get((r, 0), "") or "").strip()):
             continue
-        row = []
-        for d in range(5):
-            t = (g.get((r, d + 1), "") or "").strip()
-            t = t.replace("\n", "")
-            if t in ("", "-", "－"):
-                row.append(None)
-            elif t in ("성탄절", "크리스마스"):
-                row.append(["성탄절", ""])
-            else:
-                row.append([t, ""])
+        row = [None] * 5
+        for c in range(1, maxc + 1):
+            t = (g.get((r, c), "") or "").strip().replace("\n", "")
+            if t in ("", "-", "－", "."):
+                continue
+            hw = _holiday_word(t)
+            if hw:
+                for d in col_days.get(c, []):
+                    row[d] = [hw, ""]
+                continue
+            name = re.sub(r"\s+", "", t)
+            for d in col_days.get(c, []):
+                row[d] = [name, ""]
         rows.append(row)
-    # 공휴일(성탄절) 열은 월~목 수업이 있는 행에만 채우고, 빈 6교시 행 등은 그대로 둔다
+    # 공휴일(성탄절·겨울방학) 열은 월~목 수업이 있는 행에만 채우고, 빈 6교시 행 등은 그대로 둔다
     for row in rows:
-        if row[4] is not None and row[4][0] == "성탄절" and not any(row[k] for k in range(4)):
-            row[4] = None
+        for d in (3, 4):
+            if row[d] and row[d][0] in ("성탄절", "겨울방학") and not any(row[k] for k in range(d)):
+                row[d] = None
     return rows
 
 
@@ -447,13 +561,13 @@ def main():
     sched, classes1, notice1 = g1_weekly(g1_pdf)
     grouped4, classes4, notice4 = g4_weekly(g4_hwpx)
     data = {
-        "week": "12월 20주",
-        "range": "12.21(월) ~ 12.25(금)",
+        "week": "12월 21주",
+        "range": "12.28(월) ~ 12.30(수)",
         "posted": "2026-12-11",
         "grades": {
             "1": {
                 "kind": "class",
-                "title": "2026학년도 1학년 2학기 주간학습안내 12월21일-12월25일(20주)",
+                "title": "2026학년도 1학년 2학기 주간학습안내 12월28일-12월30일(21주)",
                 "classes": classes1,
                 "schedule": sched,
                 "notice": notice1,
@@ -461,7 +575,7 @@ def main():
             },
             "4": {
                 "kind": "class",
-                "title": "4학년 2학기 12월 20주 주간학습안내(12월21일-12월25일)",
+                "title": "4학년 2학기 12월 21주 주간학습안내(12월28일-12월30일)",
                 "classes": classes4,
                 "subjects": grouped4,
                 "notice": notice4,
