@@ -55,6 +55,8 @@
     --c4-bg: #daf2dc; --c4-tx: #1b5624; --c4-bd: #a9deb0;
     --lunch-bg: #eef2ef;
     --status-head: #f0f4f1;
+    --v5-pin-bg: #fffdf6; --v5-pin-bd: #ecd9a4; --v5-pin-strong: #edd28a; --v5-pin-line: #eadcb8; --v5-pin-glow: #f3eedb;
+    --v5-chip-bg: #eef6f1; --v5-chip-bd: #c9e0d2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -73,6 +75,8 @@
       --c4-bg: #1c3d23; --c4-tx: #cdeed2; --c4-bd: #2b5c36;
       --lunch-bg: #202723;
       --status-head: #202723;
+      --v5-pin-bg: #221f14; --v5-pin-bd: #6f5a22; --v5-pin-strong: #8a7028; --v5-pin-line: #5b4a1e; --v5-pin-glow: #2a2517;
+      --v5-chip-bg: #1d3228; --v5-chip-bd: #2f5544;
     }
     .tab { color: #9dbfae; }
     .tab.active { background: #eef5f1; color: #193b2d; }
@@ -3940,6 +3944,187 @@
   .hanip-erow button:disabled { opacity: .4; cursor: default; }
   .hanip-dlghint { margin: 8px 0 0; font-size: 11px; font-weight: 600; line-height: 1.5; color: #6b7a72; }
 
+  /* ===== v5.0 — 기록: 학교 메모 · 한 줄 접힘형 아코디언 =====
+     A안(기록 탭에 '학교' 필터 추가, 부장 서브탭 6개 유지) · 승인 시안 set_v50_compact_A.png 기준 */
+  .pv-reccard .pv-h { margin-bottom: 10px; }
+  .pv-recpills { margin-bottom: 10px; }
+  .pv-recsearch { display: flex; gap: 6px; align-items: center; }
+  .pv-recsearch .pv-in { flex: 1 1 auto; min-width: 0; padding: 10px 12px; border-radius: 10px; -webkit-appearance: none; appearance: none; }
+  .pv-recsearch .pv-in::-webkit-search-cancel-button, .pv-recsearch .pv-in::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+  .pv-recaddbtn { padding: 11px 15px; border-radius: 11px; font-size: 13.5px; }
+
+  .pv-rec-listhead { display: flex; align-items: baseline; gap: 5px; margin: 2px 2px 8px; min-width: 0; }
+  .pv-rec-lhm { font-size: 13.5px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); white-space: nowrap; }
+  .pv-rec-lhs { font-size: 12px; font-weight: 600; letter-spacing: -0.3px; color: var(--muted); white-space: nowrap; }
+  .pv-rec-lhh { margin-left: auto; font-size: 12px; font-weight: 600; letter-spacing: -0.3px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .pv-acc-list { display: flex; flex-direction: column; gap: 8px; }
+  .pv-acc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color .2s, background .2s;
+  }
+  .pv-acc.pinned { background: var(--v5-pin-bg); border-color: var(--v5-pin-bd); }
+  .pv-acc.is-open { background: var(--v5-pin-bg); border-color: var(--v5-pin-strong); border-radius: 16px; box-shadow: 0 0 0 2px var(--v5-pin-glow); }
+  .pv-acc-top { display: flex; align-items: center; gap: 9px; padding: 0 14px 0 16px; min-height: 50px; }
+  .pv-acc-top .pv-check { width: 22px; height: 22px; font-size: 13px; border-radius: 6px; }
+  .pv-acc-head {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: center; gap: 6px;
+    border: 0; background: transparent; color: inherit;
+    font-family: inherit; text-align: left;
+    padding: 13px 0; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pv-acc-pin { flex: 0 0 auto; font-size: 13px; line-height: 1; }
+  .pv-acc-title {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 14.5px; font-weight: 800; letter-spacing: -0.45px; line-height: 1.3;
+    color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pv-acc-title.done { text-decoration: line-through; color: var(--muted); }
+  .pv-acc-date {
+    flex: 0 0 auto;
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.2px;
+    color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+  .pv-acc.is-open .pv-acc-date { color: var(--accent); font-weight: 800; }
+  .pv-acc-cv {
+    flex: 0 0 auto; width: 14px; text-align: center;
+    font-size: 12px; line-height: 1; color: var(--muted);
+    transition: transform .22s ease;
+  }
+  .pv-acc.is-open .pv-acc-cv { transform: rotate(180deg); color: var(--accent); }
+
+  .pv-acc-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s ease; }
+  .pv-acc.is-open .pv-acc-wrap { grid-template-rows: 1fr; }
+  .pv-acc-detail { min-height: 0; overflow: hidden; }
+  .pv-acc-detail-in { border-top: 1px solid var(--border); padding: 11px 16px 14px; }
+  .pv-acc.pinned .pv-acc-detail-in, .pv-acc.is-open .pv-acc-detail-in { border-top-color: var(--v5-pin-line); }
+  .pv-acc-note {
+    margin: 0;
+    font-size: 12.5px; font-weight: 500; letter-spacing: -0.25px; line-height: 1.5;
+    color: var(--muted);
+    white-space: pre-wrap; word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .pv-acc-meta {
+    margin: 3px 0 0;
+    font-size: 11px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.45;
+    color: var(--muted);
+  }
+  .pv-acc-note + .pv-acc-dates, .pv-acc-meta + .pv-acc-dates, .pv-acc-dates:first-child { margin-top: 9px; }
+  .pv-acc-dates { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .pv-datechip {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--v5-chip-bg);
+    border: 1px solid var(--v5-chip-bd);
+    color: var(--accent);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pv-acc-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 11px; }
+  .pv-acc-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.3px;
+    padding: 8px 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .pv-acc-btn.is-primary { background: var(--accent-soft); border-color: #c7ded2; color: var(--accent); }
+  .pv-acc-btn.is-danger { color: #b23a2c; }
+  @media (prefers-color-scheme: dark) {
+    .pv-acc-btn.is-primary { border-color: #2f5544; }
+    .pv-acc-btn.is-danger { color: #ff9c8f; }
+  }
+
+  /* v5.0 — 기록 사진 확대 모달 */
+  .pv-photo-mask {
+    position: fixed; inset: 0; z-index: 97;
+    background: rgba(8, 14, 11, 0.86);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .pv-photo-mask[hidden] { display: none; }
+  .pv-photo-box { max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .pv-photo-box img { max-width: 94vw; max-height: 78vh; border-radius: 12px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); background: #fff; }
+  .pv-photo-close {
+    border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .12); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 22px; border-radius: 999px; cursor: pointer;
+  }
+
+  /* v5.0 — 기록 추가·수정 모달 (아래에서 올라오는 시트) */
+  .pv-modal-mask {
+    position: fixed; inset: 0; z-index: 96;
+    background: rgba(14, 22, 18, 0.45);
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 0 10px calc(14px + env(safe-area-inset-bottom));
+  }
+  .pv-modal-mask[hidden] { display: none; }
+  .pv-modal {
+    width: 100%; max-width: 430px; max-height: 88vh;
+    display: flex; flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 -10px 34px rgba(0, 0, 0, .22);
+    overflow: hidden;
+  }
+  .pv-modal-h {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px 10px;
+    font-size: 15.5px; font-weight: 900; letter-spacing: -0.5px;
+  }
+  .pv-modal-x {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    width: 32px; height: 32px; border-radius: 999px; cursor: pointer; line-height: 1;
+  }
+  .pv-modal-body {
+    padding: 0 16px 16px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    display: flex; flex-direction: column;
+  }
+  .pv-mtypes { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .pv-mlab {
+    display: block; margin: 9px 0 5px;
+    font-size: 12px; font-weight: 700; letter-spacing: -0.2px; color: var(--muted);
+  }
+  .pv-modal-body .pv-in { width: 100%; font-size: 16px; padding: 11px 12px; border-radius: 11px; }
+  .pv-mtext { resize: vertical; min-height: 84px; line-height: 1.55; font-family: inherit; }
+  .pv-mrow { display: flex; gap: 6px; margin-top: 11px; }
+  .pv-mtog {
+    flex: 1 1 0; min-width: 0;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.3px;
+    padding: 10px 6px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  .pv-mtog.on { background: var(--v5-chip-bg); border-color: var(--v5-chip-bd); color: var(--accent); }
+  .pv-mprev { margin-top: 9px; display: flex; align-items: center; gap: 10px; }
+  .pv-mprev[hidden] { display: none; }
+  .pv-mprev img { width: 74px; height: 74px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+  .pv-mprev button {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .pv-macts { display: flex; gap: 6px; margin-top: 15px; }
+  .pv-mcancel {
+    flex: 0 0 auto; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 11px; cursor: pointer;
+  }
+  .pv-msave { flex: 1 1 auto; font-size: 14px; padding: 11px 16px; border-radius: 11px; }
+
   @media print {
     @page { size: A4; margin: 0; }
     html, body { background: #fff !important; }
@@ -3958,7 +4143,7 @@
     <button class="tab" id="tabPrivate" type="button" role="tab" aria-selected="false" aria-controls="privateView" aria-label="부장 전용 (잠금)">부장</button>
   </div>
   <div class="topbar-right">
-    <span class="version-tag">v4.9</span>
+    <span class="version-tag">v5.0</span>
     <button class="refresh-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M20.5 12a8.5 8.5 0 1 1-2.7-6.2" />
@@ -4099,6 +4284,20 @@
   </div>
   <p class="vpp-hint">프린트 창이 안 뜨면 공유(↑) → 프린트를 눌러 주세요.</p>
   <div class="vpp-body"><div class="vpp-fit" id="vocabPreviewFit"><div id="vocabPreviewDoc" class="vp-printdoc"></div></div></div>
+</div>
+
+<!-- v5.0 — 기록: 사진 확대 모달 · 추가/수정 모달 -->
+<div class="pv-photo-mask" id="pvPhotoMask" hidden>
+  <div class="pv-photo-box" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <img id="pvPhotoImg" alt="첨부 사진">
+    <button type="button" class="pv-photo-close" id="pvPhotoClose">닫기</button>
+  </div>
+</div>
+<div class="pv-modal-mask" id="pvRecModal" hidden>
+  <div class="pv-modal" role="dialog" aria-modal="true" aria-label="기록 추가·수정">
+    <div class="pv-modal-h"><span id="pvRecModalTitle">기록 추가</span><button type="button" class="pv-modal-x" id="pvRecModalX" aria-label="닫기">✕</button></div>
+    <div class="pv-modal-body" id="pvRecModalBody"></div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -6878,7 +7077,7 @@ let pvData = pvEmptyState();
 
 const pvEnc = new TextEncoder();
 
-function pvEmptyState() { return { journal: [], todos: [], memo: "", budget: { total: 0, items: [] }, vocab: [], vocabClean: false, geminiKey: "", elevenKey: "", elevenVoice: "", elevenVoiceV37: false, ttsEngine: "device", ttsSel: "" }; }
+function pvEmptyState() { return { journal: [], todos: [], memo: "", memoTs: 0, school: [], schoolSeed: false, budget: { total: 0, items: [] }, vocab: [], vocabClean: false, geminiKey: "", elevenKey: "", elevenVoice: "", elevenVoiceV37: false, ttsEngine: "device", ttsSel: "" }; }
 function pvEsc(s) { return msEsc(s); }
 function pvUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function pvToday() {
@@ -6960,6 +7159,20 @@ function pvNorm(raw) {
     }));
   }
   out.memo = typeof raw.memo === "string" ? raw.memo : "";
+  out.memoTs = Number(raw.memoTs) || 0;
+  /* v5.0 — 학교 메모(한 줄 접힘형 기록). 기존 일지·할일·메모 구조는 그대로 둔다. */
+  if (Array.isArray(raw.school)) {
+    out.school = raw.school.filter(x => x && (String(x.title || "").trim() || String(x.body || "").trim())).map(x => ({
+      id: String(x.id || ("s" + pvUid())),
+      title: String(x.title || "").trim().slice(0, 60),
+      body: String(x.body || "").slice(0, 2000),
+      dates: Array.isArray(x.dates) ? x.dates.map(d => String(d)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).slice(0, 60) : [],
+      pinned: !!x.pinned,
+      img: typeof x.img === "string" ? x.img : "",
+      ts: Number(x.ts) || 0
+    }));
+  }
+  out.schoolSeed = !!raw.schoolSeed;
   if (raw.budget && typeof raw.budget === "object") {
     out.budget.total = Math.max(0, Math.round(Number(raw.budget.total) || 0));
   }
@@ -7049,6 +7262,19 @@ async function pvLoadVault() {
     pvData.vocabClean = true;
     if (canSave) pvQueueSave(600);
   }
+  /* v5.0 — 첫 학교 메모 씨앗(손선자 방중 근무일)은 보관함에 한 번도 넣지 않았을 때만 1회.
+     사용자가 지우면 schoolSeed 깃발 때문에 다시 들어오지 않는다. 읽기 실패·복호화 실패 때는 넣지 않는다. */
+  if (!readFailed && !pvData.schoolSeed) {
+    if (!pvData.school.some(x => x.title === "손선자 방중 근무일")) {
+      pvData.school.push({
+        id: "schoolv50seed", title: "손선자 방중 근무일", body: "손선자 선생님 겨울방학 중 근무일",
+        dates: ["2027-01-04", "2027-01-05", "2027-01-21", "2027-02-23", "2027-02-24", "2027-02-25"],
+        pinned: true, img: "", ts: Date.now()
+      });
+    }
+    pvData.schoolSeed = true;
+    if (canSave) pvQueueSave(600);
+  }
 }
 
 async function pvSave() {
@@ -7084,6 +7310,7 @@ function pvError(msg) {
 
 function pvSetUnlocked(on) {
   pvUnlocked = !!on;
+  if (!pvUnlocked) { pvRecModalClose(); pvPhotoClose(); }
   if (pvLockCardEl) pvLockCardEl.hidden = pvUnlocked;
   if (pvBodyEl) pvBodyEl.hidden = !pvUnlocked;
   if (tabPrivateEl) {
@@ -7144,6 +7371,7 @@ async function pvUnlock(ev) {
 async function pvLockNow() {
   vocabStop();
   hanipClose(); /* v4.4 — 잠그면 글씨쓰기 판도 함께 닫는다 */
+  pvRecModalClose(); pvPhotoClose(); /* v5.0 — 기록 모달도 함께 닫는다 */
   if (pvUnlocked && pvKey) {
     const area = pvPanelEl ? pvPanelEl.querySelector("#pvMemo") : null;
     if (area) pvData.memo = area.value;
@@ -7304,6 +7532,9 @@ const KID_DAYS = ["월", "화", "수", "목", "금", "토"];
 let pvKidDay = "";
 let pvMealYmd = "";
 let pvRec = "all";
+let pvRecQ = ""; /* v5.0 기록 검색어 */
+let pvAccOpen = ""; /* v5.0 한 줄 접힘형: 지금 펼친 줄의 열쇠(kind:id) */
+let pvRecForm = null; /* v5.0 기록 추가·수정 모달의 입력 상태 */
 const PV_WEEK_CLS = "3"; /* v3.1 — 서아는 송명초 4학년 3반 고정 */
 
 const KID_MEAL_LS = "set.kidmeal.sm.";
@@ -7570,88 +7801,569 @@ function pvRenderWeek() {
   "</div>";
 }
 
-/* ---- 4. 기록 (일지 · 할일 · 메모 통합) ---- */
+/* ===== v5.0 — 기록: 학교 메모 · 한 줄 접힘형 아코디언 =====
+   A안 승인 시안(set_v50_compact_A.png) — 부장 서브탭 6개는 그대로 두고
+   '기록' 탭 안에 학교 칩·검색·추가·한 줄 접힘 목록을 더한다.
+   · 데이터: pvData.school = [{ id, title, body, dates:[YYYY-MM-DD], pinned, img(dataURL), ts }]
+   · 기존 할일(pvData.todos)·일지(pvData.journal)·메모(pvData.memo)는 구조 그대로 호환.
+   · 저장은 기존 privateVault(PBKDF2+AES-GCM) 암호문 그대로 — 사진도 그 안에 들어간다. */
+const PV_REC_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+const pvRecModalHeaderEl = document.getElementById("pvRecModalTitle");
+const pvRecModalBodyEl = document.getElementById("pvRecModalBody");
+const pvRecModalMaskEl = document.getElementById("pvRecModal");
+const pvPhotoMaskEl = document.getElementById("pvPhotoMask");
+const pvPhotoImgEl = document.getElementById("pvPhotoImg");
+
 function pvRecCounts() {
-  return { todo: pvData.todos.length, journal: pvData.journal.length, memo: String(pvData.memo || "").trim() ? 1 : 0 };
+  return { school: pvData.school.length, todo: pvData.todos.length, journal: pvData.journal.length, memo: String(pvData.memo || "").trim() ? 1 : 0 };
 }
-function pvRecMeta(x) {
-  if (x.kind === "todo") return "할일";
-  const d = pvFmtDay(x.it.date);
-  return "일지" + (d ? " · " + d : "") + (x.it.student ? " · " + pvEsc(x.it.student) : "");
+function pvRecYmd(ts) {
+  const n = Number(ts) || 0;
+  if (!n) return "";
+  const d = new Date(n);
+  if (isNaN(d.getTime())) return "";
+  const p = v => String(v).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
 }
-function pvRecItemHTML(x) {
+function pvRecMd(ts) {
+  const s = pvRecYmd(ts);
+  return s ? Number(s.slice(5, 7)) + "/" + Number(s.slice(8, 10)) : "";
+}
+function pvYmdMd(ymd) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? Number(m[2]) + "/" + Number(m[3]) : "";
+}
+function pvYmdDow(ymd) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  return PV_REC_DOW[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+}
+function pvDateChip(ymd) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(ymd || "");
+  return (+m[2]) + "/" + (+m[3]) + "(" + pvYmdDow(ymd) + ")";
+}
+/* 날짜 글자에서 날짜 찾기 — 2027-01-04 · 2027.1.4 · 2027/1/4 · 1/4 · 1월 4일 (뒤의 (월)은 있어도 없어도 됨).
+   연도가 없으면 오늘 기준 30일보다 오래된 날짜는 다음 해로 본다. */
+function pvParseDates(txt, todayYmd) {
+  const s = String(txt || "");
+  const base = String(todayYmd || pvToday());
+  const by = Number(base.slice(0, 4)) || 2026, bm = Number(base.slice(5, 7)) || 1, bd = Number(base.slice(8, 10)) || 1;
+  const baseUtc = Date.UTC(by, bm - 1, bd);
+  const out = [], seen = {};
+  const push = (y, mo, d) => {
+    if (!(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return;
+    const chk = new Date(Date.UTC(y, mo - 1, d));
+    if (chk.getUTCMonth() !== mo - 1 || chk.getUTCDate() !== d) return;
+    const ymd = y + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+    if (!seen[ymd]) { seen[ymd] = true; out.push(ymd); }
+  };
+  let m;
+  const reFull = /(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g;
+  while ((m = reFull.exec(s))) push(+m[1], +m[2], +m[3]);
+  const reKo = /(?:(\d{4})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+  while ((m = reKo.exec(s))) {
+    let y = m[1] ? +m[1] : by;
+    if (!m[1] && Date.UTC(y, +m[2] - 1, +m[3]) < baseUtc - 30 * 86400000) y += 1;
+    push(y, +m[2], +m[3]);
+  }
+  const reSlash = /(^|[^\d])(\d{1,2})\s*\/\s*(\d{1,2})(?!\d)/g;
+  while ((m = reSlash.exec(s))) {
+    let y = by;
+    if (Date.UTC(y, +m[2] - 1, +m[3]) < baseUtc - 30 * 86400000) y += 1;
+    push(y, +m[2], +m[3]);
+  }
+  out.sort();
+  return out;
+}
+function pvRecPinned(x) { return x.kind === "school" && !!x.it.pinned; }
+function pvRecItems() {
+  const out = [];
+  if (pvRec === "all" || pvRec === "school") pvData.school.forEach(it => out.push({ kind: "school", it: it }));
+  if (pvRec === "all" || pvRec === "todo") pvData.todos.forEach(it => out.push({ kind: "todo", it: it }));
+  if (pvRec === "all" || pvRec === "journal") pvData.journal.forEach(it => out.push({ kind: "journal", it: it }));
+  if (pvRec === "all" && String(pvData.memo || "").trim()) {
+    out.push({ kind: "memo", it: { id: "memo", text: pvData.memo, ts: Number(pvData.memoTs) || 0 } });
+  }
+  return out;
+}
+function pvRecMatch(x, q) {
+  if (!q) return true;
   const it = x.it;
-  const isTodo = x.kind === "todo";
-  const done = isTodo && it.done;
-  return '<div class="pv-item">' +
-    (isTodo
-      ? '<button type="button" class="pv-check' + (done ? " on" : "") + '" data-pv-check="' + pvEsc(it.id) +
-        '" role="checkbox" aria-checked="' + (done ? "true" : "false") + '" aria-label="완료 표시">' + (done ? "✓" : "") + "</button>"
-      : "") +
-    '<div class="pv-tx' + (done ? " done" : "") + '"><span class="pv-meta">' + pvRecMeta(x) + "</span>" +
-      '<button type="button" class="pv-txbtn" data-pv-redit="' + x.kind + ":" + pvEsc(it.id) + '" aria-label="내용 고치기">' +
-      pvEsc(it.text) + "</button></div>" +
-    '<button type="button" class="pv-del" data-pv-del="' + x.kind + '" data-id="' + pvEsc(it.id) + '" aria-label="삭제">✕</button>' +
+  let hay = "";
+  if (x.kind === "school") hay = [it.title, it.body, (it.dates || []).map(d => d + " " + pvDateChip(d)).join(" ")].join(" ");
+  else if (x.kind === "journal") hay = [it.text, it.student, it.date, pvFmtDay(it.date)].join(" ");
+  else hay = String(it.text || "");
+  return hay.toLowerCase().indexOf(q) >= 0;
+}
+function pvAccBtn(attrs, label, cls) {
+  return '<button type="button" class="pv-acc-btn' + (cls ? " " + cls : "") + '" ' + attrs + ">" + label + "</button>";
+}
+function pvAccDetailHTML(x) {
+  const it = x.it, kind = x.kind;
+  if (kind === "school") {
+    const dates = it.dates || [];
+    const parts = [];
+    if (it.img) parts.push("사진 1장");
+    const saved = pvRecYmd(it.ts);
+    if (saved) parts.push(saved + " 저장");
+    let h = "";
+    if (String(it.body || "").trim()) h += '<p class="pv-acc-note">' + pvEsc(it.body) + "</p>";
+    if (parts.length) h += '<p class="pv-acc-meta">' + pvEsc(parts.join(" · ")) + "</p>";
+    if (dates.length) {
+      h += '<div class="pv-acc-dates">' + dates.map(d => '<span class="pv-datechip">' + pvEsc(pvDateChip(d)) + "</span>").join("") + "</div>";
+    } else {
+      h += '<p class="pv-acc-meta">날짜 없음 — 수정에서 날짜를 넣을 수 있어요</p>';
+    }
+    let acts = "";
+    if (it.img) acts += pvAccBtn('data-pv-rec-photo="' + pvEsc(it.id) + '"', "사진 보기", "is-primary");
+    if (dates.length) acts += pvAccBtn('data-pv-rec-cal="' + pvEsc(it.id) + '"', "캘린더 추가");
+    acts += pvAccBtn('data-pv-rec-edit="school:' + pvEsc(it.id) + '"', "수정");
+    acts += pvAccBtn('data-pv-rec-pin="' + pvEsc(it.id) + '"', it.pinned ? "고정 해제" : "고정");
+    acts += pvAccBtn('data-pv-del="school" data-id="' + pvEsc(it.id) + '"', "삭제", "is-danger");
+    h += '<div class="pv-acc-acts">' + acts + "</div>";
+    return h;
+  }
+  if (kind === "todo") {
+    const md = pvRecMd(it.ts);
+    return '<p class="pv-acc-meta">' + (it.done ? "완료 · " : "") + "할일" + (md ? " · " + md + " 추가" : "") + "</p>" +
+      '<div class="pv-acc-acts">' + pvAccBtn('data-pv-rec-edit="todo:' + pvEsc(it.id) + '"', "수정") +
+      pvAccBtn('data-pv-del="todo" data-id="' + pvEsc(it.id) + '"', "삭제", "is-danger") + "</div>";
+  }
+  if (kind === "journal") {
+    const d = pvFmtDay(it.date);
+    const meta = "일지" + (d ? " · " + pvEsc(d) : "") + (it.student ? " · " + pvEsc(it.student) : "");
+    return '<p class="pv-acc-meta">' + meta + "</p>" +
+      '<div class="pv-acc-acts">' + pvAccBtn('data-pv-rec-edit="journal:' + pvEsc(it.id) + '"', "수정") +
+      pvAccBtn('data-pv-del="journal" data-id="' + pvEsc(it.id) + '"', "삭제", "is-danger") + "</div>";
+  }
+  const memoText = String(it.text || "");
+  return '<p class="pv-acc-note">' + pvEsc(memoText.slice(0, 600)) + (memoText.length > 600 ? "…" : "") + "</p>" +
+    '<div class="pv-acc-acts">' + pvAccBtn('data-pv-rec="memo"', "메모 열기", "is-primary") + "</div>";
+}
+function pvAccRowHTML(x) {
+  const it = x.it, kind = x.kind;
+  const key = kind + ":" + it.id;
+  const open = pvAccOpen === key;
+  const pinned = kind === "school" && !!it.pinned;
+  const title = kind === "school" ? (it.title || "(제목 없음)") : kind === "memo" ? "개인 메모" : (it.text || "");
+  const dateTxt = kind === "journal" ? (pvYmdMd(it.date) || pvRecMd(it.ts)) : pvRecMd(it.ts);
+  return '<div class="pv-acc pv-acc-' + kind + (pinned ? " pinned" : "") + (open ? " is-open" : "") + '" data-acc-key="' + pvEsc(key) + '">' +
+    '<div class="pv-acc-top">' +
+      (kind === "todo"
+        ? '<button type="button" class="pv-check' + (it.done ? " on" : "") + '" data-pv-check="' + pvEsc(it.id) +
+          '" role="checkbox" aria-checked="' + (it.done ? "true" : "false") + '" aria-label="완료 표시">' + (it.done ? "✓" : "") + "</button>"
+        : "") +
+      '<button type="button" class="pv-acc-head" data-pv-acc-toggle="' + pvEsc(key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (pinned ? '<span class="pv-acc-pin" aria-hidden="true">📌</span>' : "") +
+        '<span class="pv-acc-title' + (kind === "todo" && it.done ? " done" : "") + '">' + pvEsc(title) + "</span>" +
+        (dateTxt ? '<span class="pv-acc-date">' + pvEsc(dateTxt) + "</span>" : "") +
+        '<span class="pv-acc-cv" aria-hidden="true">▾</span>' +
+      "</button>" +
+    "</div>" +
+    '<div class="pv-acc-wrap"' + (open ? "" : " inert") + '><div class="pv-acc-detail"><div class="pv-acc-detail-in">' + pvAccDetailHTML(x) + "</div></div></div>" +
   "</div>";
+}
+function pvRecListHTML() {
+  const q = String(pvRecQ || "").trim().toLowerCase();
+  let items = pvRecItems();
+  if (q) items = items.filter(x => pvRecMatch(x, q));
+  items.sort((a, b) => (Number(pvRecPinned(b)) - Number(pvRecPinned(a))) || ((Number(b.it.ts) || 0) - (Number(a.it.ts) || 0)));
+  const label = pvRec === "all" ? "전체" : pvRec === "school" ? "학교 메모" : pvRec === "todo" ? "할일" : pvRec === "journal" ? "일지" : "메모";
+  const sub = q ? "· 검색 결과" : ((pvRec === "all" || pvRec === "school") ? "· 고정 먼저" : "");
+  let h = '<div class="pv-rec-listhead"><span class="pv-rec-lhm">' + label + " " + items.length + "건</span>" +
+    (sub ? '<span class="pv-rec-lhs">' + sub + "</span>" : "") +
+    '<span class="pv-rec-lhh">제목을 누르면 상세가 열려요</span></div>';
+  if (items.length) {
+    h += '<div class="pv-acc-list">' + items.map(pvAccRowHTML).join("") + "</div>";
+  } else {
+    const empty = q ? "검색 결과가 없어요"
+      : pvRec === "school" ? "아직 적어 둔 학교 메모가 없어요 — + 추가로 적어 보세요"
+      : pvRec === "todo" ? "아직 등록한 할일이 없어요"
+      : pvRec === "journal" ? "아직 적어 둔 일지가 없어요" : "아직 적어 둔 기록이 없어요";
+    h += '<div class="pv-empty">' + empty + "</div>";
+  }
+  return h;
+}
+function pvRenderRecList() {
+  const box = pvPanelEl ? pvPanelEl.querySelector("#pvRecList") : null;
+  if (box) box.innerHTML = pvRecListHTML();
+}
+function pvRecTodoAddHTML() {
+  const left = pvData.todos.filter(t => !t.done).length;
+  return '<div class="pv-card">' +
+    '<div class="pv-h"><span>할일 추가</span><span class="n">' + (left ? left + "개 남음" : "0개 남음") + "</span></div>" +
+    '<div class="pv-row"><input class="pv-in" id="pvTodoText" type="text" maxlength="120" enterkeyhint="done" placeholder="할일을 적고 추가" aria-label="할일 내용">' +
+    '<button type="button" class="pv-add" data-pv-add="todo">추가</button></div></div>';
+}
+function pvRecJournalAddHTML() {
+  return '<div class="pv-card">' +
+    '<div class="pv-h"><span>일지 쓰기</span><span class="n">' + pvEsc(pvPill) + "</span></div>" +
+    '<div class="pv-pills">' + ["전체"].concat(PV_STUDENTS, ["기타"]).map(s =>
+      '<button type="button" class="pv-pill' + (pvPill === s ? " on" : "") + '" data-pv-pill="' + pvEsc(s) + '">' + pvEsc(s) + "</button>"
+    ).join("") + "</div>" +
+    '<div class="pv-row">' +
+      '<input class="pv-in pv-date" id="pvJDate" type="date" value="' + pvEsc(pvJDate || pvToday()) + '" aria-label="날짜">' +
+      '<input class="pv-in" id="pvJText" type="text" maxlength="200" enterkeyhint="done" placeholder="한 줄로 적기" aria-label="일지 내용">' +
+      '<button type="button" class="pv-add" data-pv-add="journal">추가</button></div></div>';
 }
 function pvRenderRecord() {
   const c = pvRecCounts();
-  const chips = [["all", "전체"], ["todo", "할일"], ["journal", "일지"], ["memo", "메모"]].map(pair => {
+  const chips = [["all", "전체"], ["school", "학교"], ["todo", "할일"], ["journal", "일지"], ["memo", "메모"]].map(pair => {
     const id = pair[0], label = pair[1];
-    const n = id === "all" ? (c.todo + c.journal + c.memo) : c[id];
+    const n = id === "all" ? (c.school + c.todo + c.journal + c.memo) : c[id];
     return '<button type="button" class="pv-pill' + (pvRec === id ? " on" : "") + '" data-pv-rec="' + id +
-      '" aria-pressed="' + (pvRec === id ? "true" : "false") + '">' + label + (n ? " " + n : "") + "</button>";
+      '" aria-pressed="' + (pvRec === id ? "true" : "false") + '">' + label + " " + n + "</button>";
   }).join("");
+  const ph = pvRec === "school" ? "학교 메모 검색..."
+    : pvRec === "todo" ? "할일 검색..."
+    : pvRec === "journal" ? "일지 검색..."
+    : pvRec === "memo" ? "메모 검색..." : "제목·본문·날짜 검색...";
+  const filterCard = '<div class="pv-card pv-reccard">' +
+    '<div class="pv-h"><span>기록</span><span class="n">일지 · 할일 · 메모 · 학교</span></div>' +
+    '<div class="pv-pills pv-recpills">' + chips + "</div>" +
+    '<div class="pv-recsearch">' +
+      '<input class="pv-in" id="pvRecSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + pvEsc(ph) + '" aria-label="기록 검색" value="' + pvEsc(pvRecQ) + '">' +
+      '<button type="button" class="pv-add pv-recaddbtn" data-pv-rec-add="1">+ 추가</button>' +
+    "</div></div>";
 
-  let add = "";
+  let body = "";
   if (pvRec === "memo") {
-    add = '<div class="pv-card">' +
+    body = '<div class="pv-card">' +
       '<div class="pv-h"><span>개인 메모</span><span class="pv-hright">' + ttsSpkMemoBtn("sm") + '<span class="n">자동 저장</span></span></div>' +
       '<textarea class="pv-area" id="pvMemo" aria-label="메모" placeholder="자유롭게 적어 두세요">' + pvEsc(pvData.memo) + "</textarea>" +
       '<div class="pv-memofoot"><span class="pv-state" id="pvMemoState">' + (pvData.memo ? "불러옴" : "비어 있음") + "</span>" +
       '<button type="button" class="pv-btn" data-pv-save="memo">저장</button></div></div>';
-  } else if (pvRec === "journal") {
-    add = '<div class="pv-card">' +
-      '<div class="pv-h"><span>일지 쓰기</span><span class="n">' + pvEsc(pvPill) + "</span></div>" +
-      '<div class="pv-pills">' + ["전체"].concat(PV_STUDENTS, ["기타"]).map(s =>
-        '<button type="button" class="pv-pill' + (pvPill === s ? " on" : "") + '" data-pv-pill="' + pvEsc(s) + '">' + pvEsc(s) + "</button>"
-      ).join("") + "</div>" +
-      '<div class="pv-row">' +
-        '<input class="pv-in pv-date" id="pvJDate" type="date" value="' + pvEsc(pvJDate || pvToday()) + '" aria-label="날짜">' +
-        '<input class="pv-in" id="pvJText" type="text" maxlength="200" enterkeyhint="done" placeholder="한 줄로 적기" aria-label="일지 내용">' +
-        '<button type="button" class="pv-add" data-pv-add="journal">추가</button></div></div>';
   } else {
-    const left = pvData.todos.filter(t => !t.done).length;
-    add = '<div class="pv-card">' +
-      '<div class="pv-h"><span>할일 추가</span><span class="n">' + (left ? left + "개 남음" : "0개 남음") + "</span></div>" +
-      '<div class="pv-row"><input class="pv-in" id="pvTodoText" type="text" maxlength="120" enterkeyhint="done" placeholder="할일을 적고 추가" aria-label="할일 내용">' +
-      '<button type="button" class="pv-add" data-pv-add="todo">추가</button></div></div>';
+    if (pvRec === "todo") body += pvRecTodoAddHTML();
+    else if (pvRec === "journal") body += pvRecJournalAddHTML();
+    body += '<div id="pvRecList">' + pvRecListHTML() + "</div>";
   }
-
-  const items = [];
-  if (pvRec === "all" || pvRec === "todo") pvData.todos.forEach(t => items.push({ kind: "todo", it: t }));
-  if (pvRec === "all" || pvRec === "journal") pvData.journal.forEach(j => items.push({ kind: "journal", it: j }));
-  items.sort((a, b) => (Number(b.it.ts) || 0) - (Number(a.it.ts) || 0));
-
-  let memoCard = "";
-  if (pvRec === "all" && c.memo) {
-    const s = String(pvData.memo || "").replace(/\s+/g, " ").trim();
-    memoCard = '<div class="pv-card"><div class="pv-h"><span>메모</span><span class="pv-hright">' + ttsSpkMemoBtn("sm") + '<span class="n">자동 저장</span></span></div>' +
-      '<button type="button" class="pv-memojump" data-pv-rec="memo">' + pvEsc(s.slice(0, 140)) + (s.length > 140 ? "…" : "") + "</button></div>";
+  pvPanelEl.innerHTML = '<div class="pv-stack">' + filterCard + body + "</div>";
+}
+function pvAccToggle(key) {
+  if (!pvPanelEl) return;
+  const rows = pvPanelEl.querySelectorAll(".pv-acc");
+  let target = null;
+  rows.forEach(r => { if (r.getAttribute("data-acc-key") === key) target = r; });
+  if (!target) return;
+  const closing = target.classList.contains("is-open");
+  rows.forEach(r => {
+    const on = (r === target) && !closing;
+    r.classList.toggle("is-open", on);
+    const btn = r.querySelector("[data-pv-acc-toggle]");
+    if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+    const wrap = r.querySelector(".pv-acc-wrap");
+    if (wrap) { if (on) wrap.removeAttribute("inert"); else wrap.setAttribute("inert", ""); }
+  });
+  pvAccOpen = closing ? "" : key;
+}
+function pvRecTogglePin(id) {
+  const it = pvData.school.find(x => x.id === id);
+  if (!it) return;
+  it.pinned = !it.pinned;
+  pvQueueSave(140);
+  pvRenderRecList();
+  showToast(it.pinned ? "상단에 고정했어요" : "고정을 풀었어요");
+}
+function pvPhotoOpen(id) {
+  const it = pvData.school.find(x => x.id === id);
+  if (!it || !it.img || !pvPhotoMaskEl || !pvPhotoImgEl) return;
+  pvPhotoImgEl.src = it.img;
+  pvPhotoMaskEl.hidden = false;
+}
+function pvPhotoClose() {
+  if (pvPhotoMaskEl) pvPhotoMaskEl.hidden = true;
+  if (pvPhotoImgEl) pvPhotoImgEl.removeAttribute("src");
+}
+function pvCalDateRange(ymd) {
+  const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const nx = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + 1));
+  return [m[1] + m[2] + m[3], nx.getUTCFullYear() + String(nx.getUTCMonth() + 1).padStart(2, "0") + String(nx.getUTCDate()).padStart(2, "0")];
+}
+function pvCalGcalUrl(it, ymd) {
+  const r = pvCalDateRange(ymd);
+  if (!r) return "";
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(it.title || "학교 메모") +
+    "&dates=" + r[0] + "/" + r[1] + "&details=" + encodeURIComponent(it.body || "") + "&output=google";
+}
+function pvIcsEscape(s) {
+  return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+}
+function pvRecCalendar(id) {
+  const it = pvData.school.find(x => x.id === id);
+  if (!it) return;
+  const dates = (it.dates || []).slice().sort();
+  if (!dates.length) { showToast("날짜가 없어요 — 수정에서 날짜를 넣어 주세요"); return; }
+  if (dates.length === 1) {
+    const url = pvCalGcalUrl(it, dates[0]);
+    try { window.open(url, "_blank", "noopener,noreferrer"); } catch (e) { location.href = url; }
+    showToast("Google 캘린더 추가 화면을 열었어요");
+    return;
   }
-  const listCard = '<div class="pv-card">' +
-    '<div class="pv-h"><span>' + (pvRec === "all" ? "모아 보기" : pvRec === "todo" ? "할일" : "일지") + "</span>" +
-    '<span class="n">' + items.length + "건</span></div>" +
-    (items.length
-      ? '<div class="pv-list">' + items.map(pvRecItemHTML).join("") + "</div>"
-      : '<div class="pv-empty">' + (pvRec === "todo" ? "아직 등록한 할일이 없어요" : pvRec === "journal" ? "아직 적어 둔 일지가 없어요" : "아직 적어 둔 기록이 없어요") + "</div>") +
-    "</div>";
-
-  pvPanelEl.innerHTML = '<div class="pv-stack">' +
-    '<div class="pv-card"><div class="pv-h"><span>기록</span><span class="n">일지 · 할일 · 메모</span></div>' +
-      '<div class="pv-pills">' + chips + "</div></div>" +
-    add + memoCard + (pvRec === "memo" ? "" : listCard) +
-  "</div>";
+  const now = new Date();
+  const p2 = n => String(n).padStart(2, "0");
+  const stamp = now.getUTCFullYear() + p2(now.getUTCMonth() + 1) + p2(now.getUTCDate()) + "T" + p2(now.getUTCHours()) + p2(now.getUTCMinutes()) + p2(now.getUTCSeconds()) + "Z";
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SET v5.0//School Memo//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  dates.forEach(ymd => {
+    const r = pvCalDateRange(ymd);
+    if (!r) return;
+    lines.push("BEGIN:VEVENT",
+      "UID:setrec-" + it.id + "-" + ymd + "@set",
+      "DTSTAMP:" + stamp,
+      "DTSTART;VALUE=DATE:" + r[0],
+      "DTEND;VALUE=DATE:" + r[1],
+      "SUMMARY:" + pvIcsEscape(it.title || "학교 메모"),
+      "DESCRIPTION:" + pvIcsEscape(it.body || ""),
+      "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  const ics = lines.join("\r\n") + "\r\n";
+  const fname = ((String(it.title || "학교 메모").replace(/[\\\/:*?"<>|]/g, "").trim()) || "학교 메모") + ".ics";
+  try {
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = fname; a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { a.remove(); } catch (e) {} try { URL.revokeObjectURL(url); } catch (e) {} }, 1200);
+    showToast("캘린더 파일(.ics)을 내려받았어요 — 열어서 일정을 추가하세요");
+  } catch (e) {
+    showToast("캘린더 파일을 만들지 못했어요");
+  }
+}
+/* ---- v5.0 기록 추가·수정 모달 ---- */
+function pvRecModalOpen(mode, spec) {
+  if (!pvRecModalMaskEl) return;
+  const initType = pvRec === "todo" ? "todo" : pvRec === "journal" ? "journal" : pvRec === "memo" ? "memo" : "school";
+  const f = {
+    mode: mode === "edit" ? "edit" : "add", type: initType, id: "",
+    title: "", body: "", datesTxt: "", pin: false, img: "",
+    jDate: pvToday(), jStudent: (pvPill && pvPill !== "전체") ? pvPill : "전체"
+  };
+  if (f.mode === "edit" && spec) {
+    const cut = String(spec).indexOf(":");
+    if (cut < 0) return;
+    const kind = spec.slice(0, cut), id = spec.slice(cut + 1);
+    f.type = kind; f.id = id;
+    if (kind === "school") {
+      const it = pvData.school.find(x => x.id === id); if (!it) return;
+      f.title = it.title || ""; f.body = it.body || ""; f.datesTxt = (it.dates || []).join(", "); f.pin = !!it.pinned; f.img = it.img || "";
+    } else if (kind === "todo") {
+      const it = pvData.todos.find(x => x.id === id); if (!it) return;
+      f.title = it.text || "";
+    } else if (kind === "journal") {
+      const it = pvData.journal.find(x => x.id === id); if (!it) return;
+      f.body = it.text || ""; f.jDate = it.date || pvToday(); f.jStudent = it.student || "전체";
+    } else if (kind === "memo") {
+      f.body = pvData.memo || "";
+    } else return;
+  } else if (f.type === "memo") {
+    f.body = pvData.memo || "";
+  }
+  pvRecForm = f;
+  if (pvRecModalHeaderEl) pvRecModalHeaderEl.textContent = f.mode === "edit" ? "기록 수정" : "기록 추가";
+  pvRecModalMaskEl.hidden = false;
+  pvRecModalRender();
+  setTimeout(() => {
+    try {
+      const first = pvRecModalBodyEl ? pvRecModalBodyEl.querySelector("input:not([type=file]), textarea") : null;
+      if (first) first.focus();
+    } catch (e) {}
+  }, 60);
+}
+function pvRecModalClose() {
+  if (pvRecModalMaskEl) pvRecModalMaskEl.hidden = true;
+  if (pvRecModalBodyEl) pvRecModalBodyEl.innerHTML = "";
+  pvRecForm = null;
+}
+function pvRecModalRender() {
+  if (!pvRecModalBodyEl || !pvRecForm) return;
+  const f = pvRecForm;
+  let typeRow = "";
+  if (f.mode === "add") {
+    typeRow = '<div class="pv-mtypes" role="group" aria-label="기록 유형">' + [["school", "학교"], ["todo", "할일"], ["journal", "일지"], ["memo", "메모"]].map(t =>
+      '<button type="button" class="pv-pill' + (f.type === t[0] ? " on" : "") + '" data-pv-mtype="' + t[0] + '" aria-pressed="' + (f.type === t[0] ? "true" : "false") + '">' + t[1] + "</button>").join("") + "</div>";
+  }
+  let fields = "";
+  if (f.type === "school") {
+    fields =
+      '<label class="pv-mlab" for="pvRecFmTitle">한 줄 제목</label>' +
+      '<input class="pv-in" id="pvRecFmTitle" type="text" maxlength="60" enterkeyhint="next" autocomplete="off" placeholder="예: 손선자 방중 근무일" value="' + pvEsc(f.title) + '">' +
+      '<label class="pv-mlab" for="pvRecFmBody">상세 내용</label>' +
+      '<textarea class="pv-in pv-mtext" id="pvRecFmBody" rows="3" maxlength="2000" placeholder="자세히 적어 두세요">' + pvEsc(f.body) + "</textarea>" +
+      '<label class="pv-mlab" for="pvRecFmDates">날짜 (선택 · 본문에 써도 자동 인식)</label>' +
+      '<input class="pv-in" id="pvRecFmDates" type="text" enterkeyhint="done" autocomplete="off" placeholder="예: 2027-01-04, 1/5 — 비워 두면 본문에서 찾아요" value="' + pvEsc(f.datesTxt) + '">' +
+      '<div class="pv-mrow">' +
+        '<button type="button" class="pv-mtog' + (f.pin ? " on" : "") + '" data-pv-mpin="1" aria-pressed="' + (f.pin ? "true" : "false") + '">📌 상단 고정</button>' +
+        '<button type="button" class="pv-mtog' + (f.img ? " on" : "") + '" data-pv-mphoto="pick">📷 ' + (f.img ? "사진 바꾸기" : "사진 첨부") + "</button>" +
+      "</div>" +
+      '<div class="pv-mprev" id="pvRecFmPrev"' + (f.img ? "" : " hidden") + ">" +
+        (f.img ? '<img src="' + pvEsc(f.img) + '" alt="첨부 사진"><button type="button" data-pv-mphoto="clear">사진 빼기</button>' : "") +
+      "</div>" +
+      '<input type="file" id="pvRecFmFile" accept="image/*" hidden>';
+  } else if (f.type === "todo") {
+    fields = '<label class="pv-mlab" for="pvRecFmTitle">할일</label>' +
+      '<input class="pv-in" id="pvRecFmTitle" type="text" maxlength="120" enterkeyhint="done" autocomplete="off" placeholder="할일을 적어 주세요" value="' + pvEsc(f.title) + '">';
+  } else if (f.type === "journal") {
+    fields = '<label class="pv-mlab" for="pvRecFmJDate">날짜</label>' +
+      '<input class="pv-in" id="pvRecFmJDate" type="date" value="' + pvEsc(f.jDate || pvToday()) + '">' +
+      '<div class="pv-mlab">학생</div>' +
+      '<div class="pv-pills pv-mstu">' + ["전체"].concat(PV_STUDENTS, ["기타"]).map(s =>
+        '<button type="button" class="pv-pill' + (f.jStudent === s ? " on" : "") + '" data-pv-mstu="' + pvEsc(s) + '">' + pvEsc(s) + "</button>").join("") + "</div>" +
+      '<label class="pv-mlab" for="pvRecFmBody">일지 내용</label>' +
+      '<textarea class="pv-in pv-mtext" id="pvRecFmBody" rows="2" maxlength="400" placeholder="한 줄로 적기">' + pvEsc(f.body) + "</textarea>";
+  } else {
+    fields = '<label class="pv-mlab" for="pvRecFmBody">개인 메모</label>' +
+      '<textarea class="pv-in pv-mtext" id="pvRecFmBody" rows="5" maxlength="8000" placeholder="자유롭게 적어 두세요">' + pvEsc(f.body) + "</textarea>";
+  }
+  pvRecModalBodyEl.innerHTML = typeRow + fields +
+    '<div class="pv-macts"><button type="button" class="pv-mcancel" data-pv-mcancel="1">취소</button>' +
+    '<button type="button" class="pv-add pv-msave" data-pv-msave="1">' + (f.mode === "edit" ? "수정 저장" : "저장") + "</button></div>";
+}
+function pvRecFormSync() {
+  if (!pvRecForm || !pvRecModalBodyEl) return;
+  const f = pvRecForm;
+  const q = id => pvRecModalBodyEl.querySelector("#" + id);
+  const t = q("pvRecFmTitle"); if (t) f.title = t.value;
+  const b = q("pvRecFmBody"); if (b) f.body = b.value;
+  const d = q("pvRecFmDates"); if (d) f.datesTxt = d.value;
+  const jd = q("pvRecFmJDate"); if (jd) f.jDate = jd.value;
+}
+function pvRecFormPhotoUI() {
+  if (!pvRecModalBodyEl || !pvRecForm) return;
+  const btn = pvRecModalBodyEl.querySelector('[data-pv-mphoto="pick"]');
+  if (btn) {
+    btn.classList.toggle("on", !!pvRecForm.img);
+    btn.textContent = "📷 " + (pvRecForm.img ? "사진 바꾸기" : "사진 첨부");
+  }
+  const prev = pvRecModalBodyEl.querySelector("#pvRecFmPrev");
+  if (prev) {
+    prev.hidden = !pvRecForm.img;
+    prev.innerHTML = pvRecForm.img
+      ? '<img src="' + pvEsc(pvRecForm.img) + '" alt="첨부 사진"><button type="button" data-pv-mphoto="clear">사진 빼기</button>'
+      : "";
+  }
+}
+/* 사진은 가로·세로 최대 640px · JPEG 품질 0.7로 줄여 dataURL로 보관(과도한 용량 방지) */
+function pvRecResizePhoto(im) {
+  const MAX = 640;
+  const w = im.naturalWidth || im.width || MAX;
+  const h = im.naturalHeight || im.height || MAX;
+  const k = Math.min(1, MAX / Math.max(1, w), MAX / Math.max(1, h));
+  const cw = Math.max(1, Math.round(w * k));
+  const ch = Math.max(1, Math.round(h * k));
+  const c = document.createElement("canvas");
+  c.width = cw; c.height = ch;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, cw, ch);
+  ctx.drawImage(im, 0, 0, cw, ch);
+  return c.toDataURL("image/jpeg", 0.7);
+}
+function pvRecPhotoChosen(file) {
+  if (!file) return;
+  if (!/^image\//.test(String(file.type || ""))) { showToast("이미지 파일만 고를 수 있어요"); return; }
+  pvState("사진 처리 중…");
+  const reader = new FileReader();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => { if (!pvRecForm) return; pvRecForm.img = pvRecResizePhoto(im); pvState(""); pvRecFormPhotoUI(); };
+    im.onerror = () => { pvState(""); showToast("사진을 읽지 못했어요"); };
+    im.src = String(reader.result || "");
+  };
+  reader.onerror = () => { pvState(""); showToast("사진을 읽지 못했어요"); };
+  reader.readAsDataURL(file);
+}
+function pvRecModalSave() {
+  if (!pvRecForm) return;
+  pvRecFormSync();
+  const f = pvRecForm;
+  const editing = f.mode === "edit";
+  const type = f.type;
+  let savedKey = "";
+  if (type === "school") {
+    const title = String(f.title || "").trim();
+    if (!title) { showToast("한 줄 제목을 적어 주세요"); const t = pvRecModalBodyEl.querySelector("#pvRecFmTitle"); if (t) t.focus(); return; }
+    const body = String(f.body || "").trim().slice(0, 2000);
+    const dtxt = String(f.datesTxt || "").trim();
+    let dates = dtxt ? pvParseDates(dtxt) : pvParseDates(body);
+    if (!dates.length && dtxt) dates = pvParseDates(body);
+    const id = editing ? f.id : pvUid();
+    const rec = { id: id, title: title.slice(0, 60), body: body, dates: dates, pinned: !!f.pin, img: f.img || "", ts: Date.now() };
+    if (editing) {
+      const it = pvData.school.find(x => x.id === f.id);
+      if (!it) { pvRecModalClose(); return; }
+      it.title = rec.title; it.body = rec.body; it.dates = rec.dates; it.pinned = rec.pinned; it.img = rec.img;
+    } else {
+      pvData.school.push(rec);
+    }
+    savedKey = "school:" + id;
+    pvRecModalClose();
+    pvRecQ = "";
+    pvAccOpen = savedKey;
+    if (pvRec !== "all" && pvRec !== "school") pvRec = "school";
+    pvQueueSave(150);
+    pvRenderRecord();
+    showToast(editing ? "학교 메모를 수정했어요" : "학교 메모에 추가했어요");
+    return;
+  }
+  if (type === "todo") {
+    const text = String(f.title || "").trim();
+    if (!text) { showToast("할일을 적어 주세요"); const t = pvRecModalBodyEl.querySelector("#pvRecFmTitle"); if (t) t.focus(); return; }
+    let id = f.id;
+    if (editing) {
+      const it = pvData.todos.find(x => x.id === id);
+      if (!it) { pvRecModalClose(); return; }
+      it.text = text.slice(0, 120);
+    } else {
+      id = pvUid();
+      pvData.todos.push({ id: id, text: text.slice(0, 120), done: false, ts: Date.now() });
+    }
+    savedKey = "todo:" + id;
+    pvRecModalClose();
+    pvRecQ = "";
+    pvAccOpen = savedKey;
+    if (pvRec !== "all" && pvRec !== "todo") pvRec = "todo";
+    pvQueueSave(150);
+    pvRenderRecord();
+    showToast(editing ? "할일을 수정했어요" : "할일에 추가했어요");
+    return;
+  }
+  if (type === "journal") {
+    const text = String(f.body || "").trim();
+    if (!text) { showToast("일지 내용을 적어 주세요"); const t = pvRecModalBodyEl.querySelector("#pvRecFmBody"); if (t) t.focus(); return; }
+    const date = f.jDate || pvToday();
+    const student = f.jStudent || "전체";
+    let id = f.id;
+    if (editing) {
+      const it = pvData.journal.find(x => x.id === id);
+      if (!it) { pvRecModalClose(); return; }
+      it.text = text.slice(0, 400); it.date = date; it.student = student;
+    } else {
+      id = pvUid();
+      pvData.journal.push({ id: id, student: student, date: date, text: text.slice(0, 400), ts: Date.now() });
+    }
+    savedKey = "journal:" + id;
+    pvRecModalClose();
+    pvRecQ = "";
+    pvAccOpen = savedKey;
+    if (pvRec !== "all" && pvRec !== "journal") pvRec = "journal";
+    pvQueueSave(150);
+    pvRenderRecord();
+    showToast(editing ? "일지를 수정했어요" : "일지에 추가했어요");
+    return;
+  }
+  pvData.memo = String(f.body || "");
+  pvData.memoTs = Date.now();
+  pvRecModalClose();
+  pvRecQ = "";
+  pvRec = "memo";
+  pvQueueSave(250);
+  pvRenderRecord();
+  showToast("개인 메모를 저장했어요");
 }
 function pvRecEdit(spec) {
   const cut = String(spec || "").indexOf(":");
@@ -8912,6 +9624,10 @@ function pvToggleTodo(id) {
 function pvDelete(kind, id) {
   if (kind === "journal") pvData.journal = pvData.journal.filter(x => x.id !== id);
   else if (kind === "todo") pvData.todos = pvData.todos.filter(x => x.id !== id);
+  else if (kind === "school") {
+    pvData.school = pvData.school.filter(x => x.id !== id);
+    if (pvAccOpen === "school:" + id) pvAccOpen = "";
+  }
   else pvData.budget.items = pvData.budget.items.filter(x => x.id !== id);
   pvQueueSave(120);
   pvRenderPanel();
@@ -8921,6 +9637,7 @@ function pvMemoInput() {
   const s = pvPanelEl.querySelector("#pvMemoState");
   if (!a) return;
   pvData.memo = a.value;
+  pvData.memoTs = Date.now();
   pvState("저장 중…");
   if (s) s.textContent = "저장 중…";
   clearTimeout(pvSaveTimer);
@@ -8929,7 +9646,7 @@ function pvMemoInput() {
 async function pvSaveMemo(manual) {
   const a = pvPanelEl.querySelector("#pvMemo");
   const s = pvPanelEl.querySelector("#pvMemoState");
-  if (a) pvData.memo = a.value;
+  if (a) { pvData.memo = a.value; pvData.memoTs = Date.now(); }
   clearTimeout(pvSaveTimer);
   await pvSave();
   if (s) s.textContent = pvStateEl && pvStateEl.textContent === "저장됨" ? "저장됨" : "저장 확인 필요";
@@ -9676,6 +10393,7 @@ if (pvTabsEl) pvTabsEl.addEventListener("click", e => {
   const b = e.target.closest("[data-pv-tab]");
   if (!b) return;
   pvSub = b.getAttribute("data-pv-tab");
+  pvRecModalClose(); pvPhotoClose(); /* v5.0 — 기록 모달 정리 */
   pvRenderHead();
   pvRenderPanel();
 });
@@ -9718,7 +10436,19 @@ if (pvPanelEl) {
     const mday = e.target.closest("[data-pv-mday]");
     if (mday) { pvMealYmd = mday.getAttribute("data-pv-mday"); pvRenderMeal(); return; }
     const rec = e.target.closest("[data-pv-rec]");
-    if (rec) { pvRec = rec.getAttribute("data-pv-rec"); pvRenderRecord(); return; }
+    if (rec) { pvRec = rec.getAttribute("data-pv-rec"); pvRecQ = ""; pvAccOpen = ""; pvRenderRecord(); return; }
+    /* v5.0 — 한 줄 접힘형 아코디언: 줄 펼침 · 추가 모달 · 사진 보기 · 캘린더 추가 · 고정 · 수정 */
+    const accTog = e.target.closest("[data-pv-acc-toggle]");
+    if (accTog) { pvAccToggle(accTog.getAttribute("data-pv-acc-toggle")); return; }
+    if (e.target.closest("[data-pv-rec-add]")) { pvRecModalOpen("add"); return; }
+    const recPhoto = e.target.closest("[data-pv-rec-photo]");
+    if (recPhoto) { pvPhotoOpen(recPhoto.getAttribute("data-pv-rec-photo")); return; }
+    const recCal = e.target.closest("[data-pv-rec-cal]");
+    if (recCal) { pvRecCalendar(recCal.getAttribute("data-pv-rec-cal")); return; }
+    const recPin = e.target.closest("[data-pv-rec-pin]");
+    if (recPin) { pvRecTogglePin(recPin.getAttribute("data-pv-rec-pin")); return; }
+    const recEdit = e.target.closest("[data-pv-rec-edit]");
+    if (recEdit) { pvRecModalOpen("edit", recEdit.getAttribute("data-pv-rec-edit")); return; }
     const redit = e.target.closest("[data-pv-redit]");
     if (redit) { pvRecEdit(redit.getAttribute("data-pv-redit")); return; }
     const del = e.target.closest("[data-pv-del]");
@@ -9759,6 +10489,7 @@ if (pvPanelEl) {
   });
   pvPanelEl.addEventListener("input", e => {
     if (e.target && e.target.id === "pvMemo") pvMemoInput();
+    else if (e.target && e.target.id === "pvRecSearch") { pvRecQ = e.target.value || ""; pvRenderRecList(); }
   });
   /* v4.4 — 자유 낱말 담기 (v4.5: 함수로 빼서 미송 식단도 함께 쓴다) */
   pvPanelEl.addEventListener("submit", e => { hanipSubmit(e); });
@@ -9804,6 +10535,69 @@ if (msMealSec) {
   msMealSec.addEventListener("click", e => { hanipClick(e); });
   msMealSec.addEventListener("submit", e => { hanipSubmit(e); });
 }
+
+/* ===== v5.0 — 기록 추가·수정 모달 · 사진 확대 모달 이벤트 ===== */
+(function pvRecModalWire() {
+  const mask = document.getElementById("pvRecModal");
+  const bodyEl = document.getElementById("pvRecModalBody");
+  const xBtn = document.getElementById("pvRecModalX");
+  if (xBtn) xBtn.addEventListener("click", () => pvRecModalClose());
+  if (mask) {
+    mask.addEventListener("click", e => {
+      if (e.target === mask) { pvRecModalClose(); return; }
+      if (!pvRecForm) return;
+      const mt = e.target.closest("[data-pv-mtype]");
+      if (mt) {
+        pvRecFormSync();
+        const nt = mt.getAttribute("data-pv-mtype");
+        if (nt && nt !== pvRecForm.type) { pvRecForm.type = nt; pvRecModalRender(); }
+        return;
+      }
+      const pin = e.target.closest("[data-pv-mpin]");
+      if (pin) {
+        pvRecFormSync();
+        pvRecForm.pin = !pvRecForm.pin;
+        pin.classList.toggle("on", pvRecForm.pin);
+        pin.setAttribute("aria-pressed", pvRecForm.pin ? "true" : "false");
+        return;
+      }
+      const mph = e.target.closest("[data-pv-mphoto]");
+      if (mph) {
+        if (mph.getAttribute("data-pv-mphoto") === "clear") { pvRecForm.img = ""; pvRecFormPhotoUI(); }
+        else if (bodyEl) { const fi = bodyEl.querySelector("#pvRecFmFile"); if (fi) { try { fi.click(); } catch (err) {} } }
+        return;
+      }
+      const stu = e.target.closest("[data-pv-mstu]");
+      if (stu) {
+        pvRecFormSync();
+        pvRecForm.jStudent = stu.getAttribute("data-pv-mstu");
+        if (bodyEl) bodyEl.querySelectorAll("[data-pv-mstu]").forEach(b => b.classList.toggle("on", b === stu));
+        return;
+      }
+      if (e.target.closest("[data-pv-mcancel]")) { pvRecModalClose(); return; }
+      if (e.target.closest("[data-pv-msave]")) { pvRecModalSave(); return; }
+    });
+    mask.addEventListener("change", e => {
+      const t = e.target;
+      if (t && t.id === "pvRecFmFile") {
+        const fl = t.files && t.files[0];
+        t.value = "";
+        pvRecPhotoChosen(fl);
+      }
+    });
+  }
+  const pm = document.getElementById("pvPhotoMask");
+  if (pm) {
+    pm.addEventListener("click", e => {
+      if (e.target === pm || e.target.closest("#pvPhotoClose")) pvPhotoClose();
+    });
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (pm && !pm.hidden) { pvPhotoClose(); return; }
+    if (mask && !mask.hidden) { pvRecModalClose(); return; }
+  });
+})();
 
 /* 새로고침해도 같은 탭(세션) 안에서는 다시 잠기지 않게 — 세션에만 키를 남긴다.
    v2.10 — 세션에 키가 없으면 '이 기기 기억하기'로 남긴 localStorage 키를 확인해 자동으로 연다. */
