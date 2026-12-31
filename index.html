@@ -8195,7 +8195,7 @@ function pvRecModalRender() {
       '<label class="pv-mlab" for="pvRecFmBody">상세 내용</label>' +
       '<textarea class="pv-in pv-mtext" id="pvRecFmBody" rows="3" maxlength="2000" placeholder="자세히 적어 두세요">' + pvEsc(f.body) + "</textarea>" +
       '<label class="pv-mlab" for="pvRecFmDates">날짜 (선택 · 본문에 써도 자동 인식)</label>' +
-      '<input class="pv-in" id="pvRecFmDates" type="text" enterkeyhint="done" autocomplete="off" placeholder="예: 2027-01-04, 1/5 — 비워 두면 본문에서 찾아요" value="' + pvEsc(f.datesTxt) + '">' +
+      '<input class="pv-in" id="pvRecFmDates" type="text" enterkeyhint="done" autocomplete="off" placeholder="예: 2027-01-04, 1/5" value="' + pvEsc(f.datesTxt) + '">' +
       '<div class="pv-mrow">' +
         '<button type="button" class="pv-mtog' + (f.pin ? " on" : "") + '" data-pv-mpin="1" aria-pressed="' + (f.pin ? "true" : "false") + '">📌 상단 고정</button>' +
         '<button type="button" class="pv-mtog' + (f.img ? " on" : "") + '" data-pv-mphoto="pick">📷 ' + (f.img ? "사진 바꾸기" : "사진 첨부") + "</button>" +
